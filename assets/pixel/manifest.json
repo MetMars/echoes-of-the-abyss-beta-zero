@@ -1,0 +1,919 @@
+{
+  "spec": "docs/art/pixel-art-spec.md",
+  "baseTile": 16,
+  "canvas": {
+    "width": 320,
+    "height": 180,
+    "tilesX": 20,
+    "tilesY": 11.25
+  },
+  "palette": {
+    "void": "#0b0d17",
+    "ink": "#14182a",
+    "stone1": "#1e2238",
+    "stone2": "#2c3252",
+    "stone3": "#414a73",
+    "stone4": "#5f6b9c",
+    "moss1": "#2f5d45",
+    "moss2": "#4c8a5f",
+    "wood1": "#6b4a2f",
+    "wood2": "#9a6b3f",
+    "red1": "#8f2a3a",
+    "red2": "#d94f4f",
+    "red3": "#f2a08a",
+    "skin": "#f2c9a0",
+    "steel1": "#7d8aa6",
+    "steel2": "#c8d4e6",
+    "white": "#f4f6fb",
+    "gold1": "#b8801f",
+    "gold2": "#f5c542",
+    "green1": "#2e8b57",
+    "green2": "#58d68d",
+    "purple1": "#4b348f",
+    "purple2": "#8a6be0",
+    "bone1": "#a89f7d",
+    "bone2": "#e8e2c8",
+    "cyan1": "#2b7a9b",
+    "cyan2": "#6fe3f0"
+  },
+  "assets": [
+    {
+      "path": "assets/pixel/boss/abyss_warden_idle_0.png",
+      "width": 32,
+      "height": 32,
+      "format": "PNG RGBA",
+      "kind": "boss",
+      "role": "abyss_warden",
+      "anim": "idle",
+      "frame": 0,
+      "display_scale": 1,
+      "anchor": {
+        "x": 16,
+        "y": 16,
+        "space": "canvas_px",
+        "note": "画布中心对齐 Boss 中心；绘制左上角 = (round(cx)-16, round(cy)-16)；正面朝下不翻转不旋转"
+      }
+    },
+    {
+      "path": "assets/pixel/boss/abyss_warden_idle_1.png",
+      "width": 32,
+      "height": 32,
+      "format": "PNG RGBA",
+      "kind": "boss",
+      "role": "abyss_warden",
+      "anim": "idle",
+      "frame": 1,
+      "display_scale": 1,
+      "anchor": {
+        "x": 16,
+        "y": 16,
+        "space": "canvas_px",
+        "note": "画布中心对齐 Boss 中心；绘制左上角 = (round(cx)-16, round(cy)-16)；正面朝下不翻转不旋转"
+      }
+    },
+    {
+      "path": "assets/pixel/enemies/bat_0.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "bat",
+      "frame": 0
+    },
+    {
+      "path": "assets/pixel/enemies/bat_1.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "bat",
+      "frame": 1
+    },
+    {
+      "path": "assets/pixel/enemies/skeleton_0.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "skeleton",
+      "frame": 0
+    },
+    {
+      "path": "assets/pixel/enemies/skeleton_1.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "skeleton",
+      "frame": 1
+    },
+    {
+      "path": "assets/pixel/enemies/skeleton_archer_elite_0.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "skeleton_archer",
+      "variant": "elite",
+      "frame": 0,
+      "display_scale": 1.25,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认格子左上角；素材朝右，程序向左时水平翻转；程序按 radiusMult=1.25 最近邻放大为 20x20 后以碰撞圆心居中绘制"
+      }
+    },
+    {
+      "path": "assets/pixel/enemies/skeleton_archer_elite_1.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "skeleton_archer",
+      "variant": "elite",
+      "frame": 1,
+      "display_scale": 1.25,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认格子左上角；素材朝右，程序向左时水平翻转；程序按 radiusMult=1.25 最近邻放大为 20x20 后以碰撞圆心居中绘制"
+      }
+    },
+    {
+      "path": "assets/pixel/enemies/slime_0.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "slime",
+      "frame": 0
+    },
+    {
+      "path": "assets/pixel/enemies/slime_1.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "slime",
+      "frame": 1
+    },
+    {
+      "path": "assets/pixel/enemies/slime_elite_0.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "slime",
+      "variant": "elite",
+      "frame": 0,
+      "display_scale": 1.25,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认格子左上角；素材朝右，程序向左时水平翻转；程序按 radiusMult=1.25 最近邻放大为 20x20 后以碰撞圆心居中绘制"
+      }
+    },
+    {
+      "path": "assets/pixel/enemies/slime_elite_1.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "slime",
+      "variant": "elite",
+      "frame": 1,
+      "display_scale": 1.25,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认格子左上角；素材朝右，程序向左时水平翻转；程序按 radiusMult=1.25 最近邻放大为 20x20 后以碰撞圆心居中绘制"
+      }
+    },
+    {
+      "path": "assets/pixel/enemies/wisp_0.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "wisp",
+      "frame": 0
+    },
+    {
+      "path": "assets/pixel/enemies/wisp_1.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "enemy",
+      "enemy": "wisp",
+      "frame": 1
+    },
+    {
+      "path": "assets/pixel/hero/hero_attack_0.png",
+      "width": 24,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "hero",
+      "anim": "attack",
+      "frame": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "note": "24x16 画布左侧 16 列为主体格，绘制时按主体格左上角对齐"
+      }
+    },
+    {
+      "path": "assets/pixel/hero/hero_attack_1.png",
+      "width": 24,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "hero",
+      "anim": "attack",
+      "frame": 1,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "note": "24x16 画布左侧 16 列为主体格，绘制时按主体格左上角对齐"
+      }
+    },
+    {
+      "path": "assets/pixel/hero/hero_attack_2.png",
+      "width": 24,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "hero",
+      "anim": "attack",
+      "frame": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "note": "24x16 画布左侧 16 列为主体格，绘制时按主体格左上角对齐"
+      }
+    },
+    {
+      "path": "assets/pixel/hero/hero_idle_0.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "hero",
+      "anim": "idle",
+      "frame": 0
+    },
+    {
+      "path": "assets/pixel/hero/hero_idle_1.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "hero",
+      "anim": "idle",
+      "frame": 1
+    },
+    {
+      "path": "assets/pixel/hero/hero_walk_0.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "hero",
+      "anim": "walk",
+      "frame": 0
+    },
+    {
+      "path": "assets/pixel/hero/hero_walk_1.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "hero",
+      "anim": "walk",
+      "frame": 1
+    },
+    {
+      "path": "assets/pixel/hero/hero_walk_2.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "hero",
+      "anim": "walk",
+      "frame": 2
+    },
+    {
+      "path": "assets/pixel/hero/hero_walk_3.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "hero",
+      "anim": "walk",
+      "frame": 3
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_boots.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_boots",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_burn.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_burn",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_crit.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_crit",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_crit_dmg.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_crit_dmg",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_dash_cd.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_dash_cd",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_frost.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_frost",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_magnet.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_magnet",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_pierce.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_pierce",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_sharp.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_sharp",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_swift.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_swift",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_vamp.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_vamp",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_c_vitality.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_c_vitality",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_f_life_crystal.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_f_life_crystal",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_r_berserk.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_r_berserk",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_r_cryo_core.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_r_cryo_core",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_r_dash_blast.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_r_dash_blast",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_r_dash_slash.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_r_dash_slash",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_r_echo_strike.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_r_echo_strike",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_r_multishot.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_r_multishot",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_r_pyro_core.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_r_pyro_core",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/icons/blessing_r_sword_wave.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "icon",
+      "role": "blessing_r_sword_wave",
+      "frame": 0,
+      "display_scale": 2,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认左上角；程序按 2× 绘制进卡面 icon rect [24,37,32,32]"
+      }
+    },
+    {
+      "path": "assets/pixel/pickups/chest.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "pickup",
+      "item": "chest"
+    },
+    {
+      "path": "assets/pixel/pickups/coin.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "pickup",
+      "item": "coin"
+    },
+    {
+      "path": "assets/pixel/pickups/heart.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "pickup",
+      "item": "heart"
+    },
+    {
+      "path": "assets/pixel/pickups/key.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "pickup",
+      "item": "key"
+    },
+    {
+      "path": "assets/pixel/pickups/xp_gem.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "pickup",
+      "item": "xp_gem",
+      "frame": 0,
+      "display_scale": 1,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "默认格子左上角；程序以格子中心居中绘制"
+      }
+    },
+    {
+      "path": "assets/pixel/projectiles/arrow_shortbow.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "projectile",
+      "role": "arrow_shortbow",
+      "frame": 0,
+      "display_scale": 1,
+      "anchor": {
+        "x": 8,
+        "y": 8,
+        "space": "canvas_px",
+        "note": "几何中心对齐弹体中心 (round(x), round(y))；素材朝右 0°；程序按飞行方向绕锚点旋转"
+      }
+    },
+    {
+      "path": "assets/pixel/projectiles/arrow_skeleton_archer.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "projectile",
+      "role": "arrow_skeleton_archer",
+      "frame": 0,
+      "display_scale": 1,
+      "anchor": {
+        "x": 8,
+        "y": 8,
+        "space": "canvas_px",
+        "note": "几何中心对齐弹体中心 (round(x), round(y))；素材朝右 0°；程序按飞行方向绕锚点旋转"
+      }
+    },
+    {
+      "path": "assets/pixel/projectiles/bolt_staff.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "projectile",
+      "role": "bolt_staff",
+      "frame": 0,
+      "display_scale": 1,
+      "anchor": {
+        "x": 8,
+        "y": 8,
+        "space": "canvas_px",
+        "note": "几何中心对齐弹体中心 (round(x), round(y))；素材朝右 0°；中心对称，可旋转"
+      }
+    },
+    {
+      "path": "assets/pixel/projectiles/orb_abyss_warden.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "projectile",
+      "role": "orb_abyss_warden",
+      "frame": 0,
+      "display_scale": 1,
+      "anchor": {
+        "x": 8,
+        "y": 8,
+        "space": "canvas_px",
+        "note": "几何中心对齐弹体中心 (round(x), round(y))；无方向；程序不旋转不翻转"
+      }
+    },
+    {
+      "path": "assets/pixel/tiles/door_closed.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "tile",
+      "tile": "door_closed"
+    },
+    {
+      "path": "assets/pixel/tiles/floor_a.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "tile",
+      "tile": "floor",
+      "variant": "a"
+    },
+    {
+      "path": "assets/pixel/tiles/floor_b.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "tile",
+      "tile": "floor",
+      "variant": "b"
+    },
+    {
+      "path": "assets/pixel/tiles/floor_c_moss.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "tile",
+      "tile": "floor",
+      "variant": "c_moss"
+    },
+    {
+      "path": "assets/pixel/tiles/stairs_down.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "tile",
+      "tile": "stairs_down"
+    },
+    {
+      "path": "assets/pixel/tiles/wall_front.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "tile",
+      "tile": "wall_front"
+    },
+    {
+      "path": "assets/pixel/tiles/wall_top.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "tile",
+      "tile": "wall_top"
+    },
+    {
+      "path": "assets/pixel/touch/btn_attack.png",
+      "width": 64,
+      "height": 64,
+      "format": "PNG RGBA",
+      "kind": "touch",
+      "role": "btn_attack",
+      "display_scale": 1,
+      "display_css_px": 64
+    },
+    {
+      "path": "assets/pixel/touch/btn_dash.png",
+      "width": 64,
+      "height": 64,
+      "format": "PNG RGBA",
+      "kind": "touch",
+      "role": "btn_dash",
+      "display_scale": 1,
+      "display_css_px": 64
+    },
+    {
+      "path": "assets/pixel/touch/btn_interact.png",
+      "width": 48,
+      "height": 48,
+      "format": "PNG RGBA",
+      "kind": "touch",
+      "role": "btn_interact",
+      "display_scale": 1,
+      "display_css_px": 48,
+      "frame": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "note": "左上角；DOM 覆盖层按 flow-ui centerRatio [0.94,0.56] 与显示尺寸 48/96 定位矩形"
+      }
+    },
+    {
+      "path": "assets/pixel/touch/btn_pause.png",
+      "width": 48,
+      "height": 48,
+      "format": "PNG RGBA",
+      "kind": "touch",
+      "role": "btn_pause",
+      "display_scale": 1,
+      "display_css_px": 48
+    },
+    {
+      "path": "assets/pixel/touch/joystick_base.png",
+      "width": 96,
+      "height": 96,
+      "format": "PNG RGBA",
+      "kind": "touch",
+      "role": "joystick_base",
+      "display_scale": 1,
+      "display_css_px": 96
+    },
+    {
+      "path": "assets/pixel/touch/joystick_knob.png",
+      "width": 48,
+      "height": 48,
+      "format": "PNG RGBA",
+      "kind": "touch",
+      "role": "joystick_knob",
+      "display_scale": 1,
+      "display_css_px": 48
+    },
+    {
+      "path": "assets/pixel/ui/hp_bar_fill.png",
+      "width": 64,
+      "height": 10,
+      "format": "PNG RGBA",
+      "kind": "ui",
+      "role": "hp_bar_fill",
+      "note": "64x10 满血宽度，程序按 hp/maxHp 裁剪后绘制"
+    },
+    {
+      "path": "assets/pixel/ui/hp_bar_frame.png",
+      "width": 64,
+      "height": 10,
+      "format": "PNG RGBA",
+      "kind": "ui",
+      "role": "hp_bar_frame",
+      "note": "64x10，绘制在血条左上角；填充层按当前血量裁剪宽度后叠在同一位置"
+    },
+    {
+      "path": "assets/pixel/ui/hud_heart_empty.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "ui",
+      "role": "hud_heart_empty"
+    },
+    {
+      "path": "assets/pixel/ui/hud_heart_full.png",
+      "width": 16,
+      "height": 16,
+      "format": "PNG RGBA",
+      "kind": "ui",
+      "role": "hud_heart_full"
+    }
+  ]
+}

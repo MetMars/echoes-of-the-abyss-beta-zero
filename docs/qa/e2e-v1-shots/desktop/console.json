@@ -1,0 +1,398 @@
+{
+  "viewport": "1280x720",
+  "errors": [],
+  "steps": [
+    {
+      "step": "D1_title",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:11.052Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D1_title.png",
+      "flowState": "title",
+      "overlay": null,
+      "screens": [
+        "title"
+      ],
+      "roomId": "R0",
+      "roomType": "start",
+      "hp": 100,
+      "maxHp": 100,
+      "gold": 0,
+      "level": 1,
+      "xp": 0,
+      "shards": 0,
+      "aliveEnemies": 0,
+      "kills": 0,
+      "attackCount": 0,
+      "pickups": 0,
+      "blessings": 0,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 152,
+        "y": 92
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    },
+    {
+      "step": "D2_weapon_select",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:11.346Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D2_weapon_select.png",
+      "flowState": "weapon_select",
+      "overlay": null,
+      "screens": [
+        "weaponSelect"
+      ],
+      "roomId": "R0",
+      "roomType": "start",
+      "hp": 100,
+      "maxHp": 100,
+      "gold": 0,
+      "level": 1,
+      "xp": 0,
+      "shards": 0,
+      "aliveEnemies": 0,
+      "kills": 0,
+      "attackCount": 0,
+      "pickups": 0,
+      "blessings": 0,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 152,
+        "y": 92
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    },
+    {
+      "step": "D3_room_R0",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:11.678Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D3_room_R0.png",
+      "flowState": "playing",
+      "overlay": null,
+      "screens": [
+        "hud"
+      ],
+      "roomId": "R0",
+      "roomType": "start",
+      "hp": 100,
+      "maxHp": 100,
+      "gold": 0,
+      "level": 1,
+      "xp": 0,
+      "shards": 0,
+      "aliveEnemies": 0,
+      "kills": 0,
+      "attackCount": 0,
+      "pickups": 0,
+      "blessings": 0,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 152,
+        "y": 92
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    },
+    {
+      "step": "D4_room_R1",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:14.029Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D4_room_R1.png",
+      "flowState": "playing",
+      "overlay": null,
+      "screens": [
+        "hud"
+      ],
+      "roomId": "R1",
+      "roomType": "normal",
+      "hp": 100,
+      "maxHp": 100,
+      "gold": 0,
+      "level": 1,
+      "xp": 0,
+      "shards": 0,
+      "aliveEnemies": 0,
+      "kills": 0,
+      "attackCount": 0,
+      "pickups": 0,
+      "blessings": 0,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 66.35,
+        "y": 92
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    },
+    {
+      "step": "D5_after_fight_R1",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:20.895Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D5_after_fight_R1.png",
+      "flowState": "playing",
+      "overlay": "blessing_draft",
+      "screens": [
+        "blessingDraft"
+      ],
+      "roomId": "R1",
+      "roomType": "normal",
+      "hp": 64,
+      "maxHp": 100,
+      "gold": 9,
+      "level": 2,
+      "xp": 3,
+      "shards": 0,
+      "aliveEnemies": 0,
+      "kills": 10,
+      "attackCount": 12,
+      "pickups": 3,
+      "blessings": 0,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 138.72,
+        "y": 46.16
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    },
+    {
+      "step": "D6_pickups",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:21.646Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D6_pickups.png",
+      "flowState": "playing",
+      "overlay": "blessing_draft",
+      "screens": [
+        "blessingDraft"
+      ],
+      "roomId": "R1",
+      "roomType": "normal",
+      "hp": 64,
+      "maxHp": 100,
+      "gold": 9,
+      "level": 2,
+      "xp": 3,
+      "shards": 0,
+      "aliveEnemies": 0,
+      "kills": 10,
+      "attackCount": 12,
+      "pickups": 3,
+      "blessings": 0,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 147.39,
+        "y": 46.16
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    },
+    {
+      "step": "D7_draft_chosen",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:22.409Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D7_draft_chosen.png",
+      "flowState": "playing",
+      "overlay": null,
+      "screens": [
+        "hud"
+      ],
+      "roomId": "R1",
+      "roomType": "normal",
+      "hp": 82,
+      "maxHp": 118,
+      "gold": 10,
+      "level": 2,
+      "xp": 7,
+      "shards": 0,
+      "aliveEnemies": 0,
+      "kills": 10,
+      "attackCount": 12,
+      "pickups": 1,
+      "blessings": 1,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 147.39,
+        "y": 46.16
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    },
+    {
+      "step": "D8_room_R2",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:23.527Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D8_room_R2.png",
+      "flowState": "playing",
+      "overlay": null,
+      "screens": [
+        "hud"
+      ],
+      "roomId": "R2",
+      "roomType": "normal",
+      "hp": 82,
+      "maxHp": 118,
+      "gold": 10,
+      "level": 2,
+      "xp": 7,
+      "shards": 0,
+      "aliveEnemies": 3,
+      "kills": 10,
+      "attackCount": 12,
+      "pickups": 0,
+      "blessings": 1,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 99.53,
+        "y": 92
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    },
+    {
+      "step": "D9_pause",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:23.810Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D9_pause.png",
+      "flowState": "playing",
+      "overlay": "pause",
+      "screens": [
+        "pause"
+      ],
+      "roomId": "R2",
+      "roomType": "normal",
+      "hp": 82,
+      "maxHp": 118,
+      "gold": 10,
+      "level": 2,
+      "xp": 7,
+      "shards": 0,
+      "aliveEnemies": 3,
+      "kills": 10,
+      "attackCount": 12,
+      "pickups": 0,
+      "blessings": 1,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 99.69,
+        "y": 92
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    },
+    {
+      "step": "D10_settings",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:24.229Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D10_settings.png",
+      "flowState": "playing",
+      "overlay": "pause_settings",
+      "screens": [
+        "pauseSettings"
+      ],
+      "roomId": "R2",
+      "roomType": "normal",
+      "hp": 82,
+      "maxHp": 118,
+      "gold": 10,
+      "level": 2,
+      "xp": 7,
+      "shards": 0,
+      "aliveEnemies": 3,
+      "kills": 10,
+      "attackCount": 12,
+      "pickups": 0,
+      "blessings": 1,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 99.69,
+        "y": 92
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    },
+    {
+      "step": "D11_settlement",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:25.100Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D11_settlement.png",
+      "flowState": "death",
+      "overlay": null,
+      "screens": [
+        "death"
+      ],
+      "roomId": "R2",
+      "roomType": "normal",
+      "hp": 0,
+      "maxHp": 118,
+      "gold": 10,
+      "level": 2,
+      "xp": 7,
+      "shards": 5,
+      "aliveEnemies": 7,
+      "kills": 10,
+      "attackCount": 12,
+      "pickups": 0,
+      "blessings": 1,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 93.71,
+        "y": 92
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    },
+    {
+      "step": "D12_restart_weapon_select",
+      "viewport": "1280x720",
+      "at": "2026-12-26T11:55:25.415Z",
+      "screenshot": "docs/qa/e2e-v1-shots/desktop/D12_restart_weapon_select.png",
+      "flowState": "weapon_select",
+      "overlay": null,
+      "screens": [
+        "weaponSelect"
+      ],
+      "roomId": "R2",
+      "roomType": "normal",
+      "hp": 0,
+      "maxHp": 118,
+      "gold": 10,
+      "level": 2,
+      "xp": 7,
+      "shards": 5,
+      "aliveEnemies": 7,
+      "kills": 10,
+      "attackCount": 12,
+      "pickups": 0,
+      "blessings": 1,
+      "draftsDeclined": 0,
+      "player": {
+        "x": 93.71,
+        "y": 92
+      },
+      "touchVisible": false,
+      "assets": "44/44 failed=0"
+    }
+  ],
+  "settle": {
+    "frames": 73,
+    "flowState": "death",
+    "settlement": {
+      "shardsGained": 5,
+      "victory": false,
+      "cause": "hp_zero",
+      "floor": 1,
+      "eliteKills": 0,
+      "bossKills": 0,
+      "runTimeSec": 11.3500000227
+    },
+    "shards": 5,
+    "runs": 1
+  },
+  "draftChoices": [
+    "c_vitality",
+    "c_magnet",
+    "c_swift"
+  ]
+}

@@ -1,0 +1,86 @@
+
+> echoes-of-the-abyss@0.1.0 verify
+> npm run build && node scripts/verify.mjs
+
+
+> echoes-of-the-abyss@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 19 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.92 kB │ gzip:  0.92 kB
+dist/assets/index-DwLuPgoX.css    3.63 kB │ gzip:  1.24 kB
+dist/assets/index-BTqZ-lqN.js   129.21 kB │ gzip: 38.03 kB │ map: 265.31 kB
+✓ built in 923ms
+PASS TUNING_SINGLE_SOURCE - importsJson=true readsJsonFields=true PATTERN_PARAMS键=[slimeLungeTriggerPx,batSineAmplitudePx,batSineFreqHz,meleeWindupSec,meleeSlashEffectSec,knockbackDurationSec,meleeComboResetSec,projectileRadiusPx,swordWaveSpeedPx,heroIdleFrameSec,heroWalkFrameSec,enemyFrameSec] 数值兜底匹配=[]
+预览服务已启动: http://127.0.0.1:4173/
+PASS PIXEL_CANVAS - {"width":320,"height":180,"cssWidth":960,"cssHeight":540,"imageSmoothingEnabled":false,"cssImageRendering":"pixelated","scaleMode":"integer","integerScale":3} uniqueColors=13
+PASS TUNING_RUNTIME - snapshot与JSON不一致字段=[] 缺口参数不一致=[] source=docs/design/tuning-v0.1.json (schema 0.1.0)
+PASS FIXED_TIMESTEP - dt=0.0166666667 tickDelta(300ms)=19 playTicks=31 runTime=0.5167 playTicks*dt=0.5167
+PASS PLAYER_MOVE_SPEED - 稳态vx=105（tuning=105） dx=44.766 dy=32.516 facingX=1
+PASS WALL_COLLISION - minX=21.484 endX=21.052 碰撞边界=21
+PASS MELEE_RANGE_ARC - facingX=1 命中事件={"targetId":1,"targetType":"slime","amount":22,"comboMult":1,"isCrit":false,"source":"melee"} frontHp=8 backHp=30 基础伤害=22 暴击率=0.05
+PASS MELEE_ATTACK_ANIM_DURATION - attackAnimDuration=0.12（PATTERN_PARAMS.meleeSlashEffectSec=0.12，三帧 1:1:2 切分，不写死 240ms） attackTimer=0.087
+PASS MELEE_COMBO_TIMING - 采样=[{"n":1,"mult":1,"tMs":29,"animDur":0.12,"attackTimer":0.103},{"n":2,"mult":1,"tMs":465,"animDur":0.12,"attackTimer":0.103},{"n":3,"mult":1.3,"tMs":915,"animDur":0.12,"attackTimer":0.087}] 期望间隔=420ms 期望连招=[1,1,1.3]
+PASS MELEE_COMBO_RESET - wait=1250ms(>comboResetSec=1) attackCount 3->4 lastComboMult=1 comboIndex=1
+PASS DASH_ACTION - dashCount 0->1(冷却中再次按仍=1)->2 冲刺中vx=280(tuning=280) dashTimer=0.093 无敌计时=0.15 位移=54.44px 冷却=1.05s
+PASS ENEMY_SLIME_LUNGE - 追击速度=55px/s(期望55) 触发前摇tick=14(期望≈13，对应距离<48px) 前摇=24tick(期望0.4s≈24.0tick，期间位移=0) 扑击=15tick(期望0.25s≈15.0tick) 扑击速度=120px/s(期望120) 命中tick=52(扑击结束tick=53) 冷却=1.2s(期望1.2) hp=88 timesHit=1 hitEvent={"sourceType":"slime","sourceKind":"lunge","amount":12,"hpAfter":88}
+PASS ENEMY_BAT_SINE_BITE - 追击摆动振幅=11.741px(期望12) 过零间隔=10.207tick→频率=2.939Hz(期望3) 前摇=18tick(期望0.3s≈18.0tick，期间位移=0) 咬击=9tick(期望0.15s≈9.0tick) 命中tick=48(咬击起始tick=47) 冷却=1.5s(期望1.5) hp=92 timesHit=1 hitEvent={"sourceType":"bat","sourceKind":"bite","amount":8,"hpAfter":92}
+PASS ARCHER_APPROACH - 初始距离176(>maxPref=160) 12tick后dx=-9px(期望-9，速度45) state=chase
+PASS ARCHER_RETREAT - 初始距离40(<minPref=110) 12tick后dx=9px(期望9) state=chase
+PASS ARCHER_STRAFE_SHOOT - 区间内先横移(首tick位移y=0.75px, x=276) 前摇=30tick(期望0.5s≈30.0tick，期间x位移=0) 发射tick=30 箭速=165px/s(期望165) 瞄准点积=1.00000 箭伤=10(期望10) 飞行=36tick(期望≈35.365) 命中hp=90 冷却=2.4s(期望2.4) 弹幕最大数=1 射后横移幅度=56.876px hitEvent={"sourceType":"skeleton_archer","sourceKind":"shot","amount":10,"hpAfter":90}
+PASS PLAYER_HURT_INVULN - 两只史莱姆相隔0.13s先后扑中(hp=100→88)，无敌=0.6s内第二击不掉血：timesHit=1 damageTaken=12 aLunged=true bLunged=true hitEvents=1
+PASS PLAYER_DEATH - hp=1 被史莱姆扑击(12伤害)→dead: {"phase":"dead","hp":0,"alive":false,"timesHit":1,"damageTaken":12,"attackCount":0,"dashCount":0,"aliveEnemies":1,"restartCount":12,"tick":1692} 再步进40tick后: hp=0 timesHit=1 phase=dead
+PASS DEAD_IGNORES_INPUT - attackCount 0->0 dashCount 0->0
+PASS RESTART_KEYBOARD - restartCount 12->13 phase=playing hp=100 aliveEnemies=0 stats全零=true 回到出生点=true pos=(152,92)
+PASS KILL_DROP_PICKUP - J键攻击2次击杀1只史莱姆(kills=1) 掉落经验=4(tuning xp=4) 金币=1(tuning gold=1) roomClear=false 磁吸后场上掉落物=0 玩家hp=88(期间受击12)
+PASS CONTENT_SOURCE_IMPORTS - content.ts 直接 import docs/design/content-f1.json 与 flow-ui-f1.json；未复制到 src 内（无 JSON 副本文件：true）
+PASS CONTENT_DATA_COUNTS - 权威 JSON 现读：templates=14、blessings=21、F1 rooms=8；内容池 = common 12 / rare 8 / fallback 1；祝福 ID 集合与 tuning.blessings 完全一致=true
+PASS CONTENT_TEMPLATE_SANITY - 14 个模板网格 10×20、S 与 E 各 1、S→E BFS 全可达、外圈墙完整；每波 totalEnemies=各组 positions 数=count 之和且波内位置无重复、刷怪点都在 X 格、enemyId 均在 tuning enemies 内
+PASS CONTENT_ROOM_GRAPH_SANITY - 8 房 doors 双向一致、roomType 与模板一致、入口锚点落在 '.' 格（来自 flow-ui-f1.json）
+PASS CONTENT_RUNTIME_USES_DATA - scene.ts 引用内容数据导出：templateOfRoom, entryAnchor, drawDraftChoices, computeBlessingStats, ROOM_CLEAR_RULES, STAIRS, ELITE, BOSS（模板/锚点/三选一/祝福属性/清房规则/楼梯/精英/Boss 都从 content.ts 读）
+PASS ROOM_WARNING_NOT_TRIGGERED - enterRoom(R1) 落地 (40,92) 模板 S 格；房间仍 idle、alive=0、waves=0、locked=false
+PASS ROOM_WARNING_TIMER - 进入内空 1 tick 后 phase=warning warningTimer=0.6（模板 waves[0].trigger.delaySec=0.6）alive=0 waves=0 locked=false
+PASS ROOM_WARNING_CANCEL - 预警期内向西走出边界（30 tick）→ 回到 R0（idle），kills=0、waves=0、alive=0；不刷怪、不锁门
+PASS ROOM_WAVE1_SPAWN_LOCK - 预警 0.6s 到期 → phase=combat locked=true waves=1 doorsOpen={"west":false,"east":false,"north":true,"south":false}；敌人 [bat,skeleton_archer,slime,slime] 与模板 waves[0] 期望 [bat,skeleton_archer,slime,slime] 一致（4 只），每只 maxHp/attackDamage 等于 tuning
+PASS ROOM_CLOSED_DOOR_BLOCKS - 战斗中从 (30,92) 向西走 25 tick：仍在 R1，player.x=21.882（西墙碰撞边界 = 16+radius 5=21），y=92；未离开房间
+PASS ROOM_WAVE2_DELAY - 第 1 波全灭 → awaitingNextWave=true nextWaveTimer=1.2（模板 waves[1].trigger.delaySec=1.2）仍 locked=true；1.3s 后 wavesSpawned=2，敌人 [bat,bat,bat,slime,slime,slime] 与模板 waves[1] 一致
+PASS ROOM_CLEAR_REOPEN - 第 2 波全灭 → phase=cleared cleared=true locked=false doorsOpen={"west":true,"east":true,"north":true,"south":true} roomClear=true
+PASS ROOM_CLEAR_XP_LEVEL_DRAFT - 清房磁吸后 xpCollected=37（模板 2 波 waveXp 合计 37）gold=10（各怪 gold 合计 10）→ level=2 xp=7 levelUps=1；占位三选一：pool=common source=level_up choices=[c_crit,c_sharp,c_dash_cd] picked=c_crit（临时入口=自动取第 1 张）
+PASS ROOM_TRANSITION_ANCHOR - 从 R1 east 边界走出（16 tick）→ R2 位置 (24,92)，flow-ui-f1 entryAnchorByRoom.R2.west.px=[24,92]；落地后 phase=warning waves=0 alive=0
+PASS ROOM_TRANSITION_TRIGGERS_WARNING - 切进 R2 后 2 tick：phase=warning warningTimer=0.567（模板 waves[0].trigger.delaySec=0.6）waves=0 alive=0
+PASS ELITE_ROOM_SPAWN - R3(elite_01) 关门刷怪 5 只；精英 slime maxHp=90 attack=16 speed=57.75 radius=7.5 xp=25（期望 hp=round(30×3)、dmg=round(12×1.3)、speed×1.05、radius×1.25、xp=25）；普通怪 [bat,bat,slime,slime] 与模板一致
+PASS ELITE_ROOM_CLEAR_REWARD - 精英房清房：elitesKilled=1 kills=5 xpCollected=39（模板 waveXp=39）→ level=2 xp=9；gold=20（各怪合计 5 + elite bonus 15）；血珠 ×1 value=10（tuning bloodOrbHealHp=10）；草稿 [elite_clear:rare:r_sword_wave | level_up:common:c_vitality]
+PASS BOSS_ROOM_WARNING - 进入 R4 内空：先 idle，1 tick 后 phase=warning warningTimer=0.6（bossF1.doorCloseDelaySec=0.6）alive=0 bossSpawned=false
+PASS BOSS_SPAWN_AND_PHASE1_FAN - 预警到期：phase=combat locked=true Boss hp=1350/1350 bossPhase=1 bossFightActive=true portalState=hidden 出生点(164,92)；phase1 fan 弹幕 5 发（content bossF1.phase1Loop fan.count=5）每发 damage=12
+PASS BOSS_PHASE2_TRIGGER - 半血阈值（phaseThresholdHpPct=0.5）：hp 1350→674 后 bossPhase=2 speedPx=55（speedPxAfter=55）
+PASS BOSS_PHASE2_FAN_7 - phase2 在 1s 转场无敌后打出 fan：bossProjectiles=7（phase2Loop fan.count=7）damage=[12] 玩家 hp=100 未死=true
+PASS BOSS_DEATH_REWARD_PORTAL - Boss 死亡：phase=playing bossDefeated=true bossKills=1 bossFightActive=false cleared=true locked=false；玩家 HP 50→70（healHp=20）；gold=+25（bossDeathReward.gold=25）；draft rare/boss_kill choices=[r_dash_slash,r_sword_wave,r_berserk] picked=r_dash_slash pending=0；portalState=appearing portalTimer=0.983
+PASS STAIRS_APPEARING_NOT_INTERACTABLE - 楼梯落在 E 格中心 (264,92)：appearing 时按 E phase=playing（未通关）；1.0s 后 portalState=active，再按 E → phase=victory victory=true
+PASS BLESSING_STATS_21_CARDS - 21 张祝福按 maxStar（上限 3 星）逐星授予共 53/53 行，逐字段与按 content-f1.json effects 独立重算的 blessingStats 比对 1166 个字段，不一致 0 处
+PASS BLESSING_EXCLUSIVE_MAXSTAR - element_core 互斥：先 r_pyro_core 后 r_cryo_core→false（持有 [r_pyro_core]）；反向→false（[r_cryo_core]）；满星后再授予→false；c_sharp×3 后再授予→false 保持 3 星 damagePct=0.36
+PASS BLESSING_INSTANT_EFFECTS - c_vitality×1 → maxHp=118 hp=118（100+18）；f_life_crystal×1 → maxHp=115 hp=115（100+15，回 25 不超上限）
+PASS BLESSING_BERSERK_CONDITIONAL - r_berserk×2：hp=30（<50%）→ damagePct=0.5 attackSpeedPct=0.4（bonusByStar[1]={0.5,0.4}）；hp=80 → 0/0
+PASS BLESSING_SWORD_WAVE_BEHAVIOUR - r_sword_wave×1 出剑一次：sword_wave 事件 amount=[14.3]（22×0.65=14.3）stats.swordWaveDamage=14.3；近战事件=[22]；靶 Boss 剩余 hp=1313.7（1350−近战−剑气）
+PASS BLESSING_BURN_BEHAVIOUR - c_burn×1 命中后 Boss burning=true burnTimer=2.983；3 秒内 burn 事件=[4,4,4]（dpsPerStar 4 × 3 tick）stats.burnDamage=12 靶 hp=1316
+PASS KEYBOARD_FULL_ROOM_CLEAR - 纯键盘 KeyboardEvent 走完：R0 起点=R0 走东门进 R1（locked=true 首波 4 只）→ 按 J 近战 431 tick 内清 2 波共 10 杀（attackCount+17、剩 HP=60）→ cleared=true locked=false 全门开=true → 磁吸 XP=37 gold=10 Lv2 祝福数=1 → 键盘走到东门锚点再东走出边界：crossed=true 到 R2 (24,92) HP=60
+PASS TOUCH_ROOM_FLOW_375x667 - CDP 真实触控 375×667：摇杆 joyX=1 从 R0 走进 R1（起点 x=152→x=40.773）→ 锁门刷首波=true → 触控摇杆走位 + #btn-attack 点按 19 次（attackCount 0→22，步循环 71）清波：cleared=true locked=false 东开门=true kills=10 → 磁吸后 gold=8 Lv2 → 拖摇杆穿东门到 R2 HP=46 alive=true errors=0
+PASS DESKTOP_NO_RUNTIME_ERRORS - 0 errors
+PASS TOUCH_LAYOUT_375x667 - 375x667 overlaps=[] outOfBounds=[] canvasCss=320x180
+PASS TOUCH_JOYSTICK_375x667 - dx=61.639px joyX(mid)=1
+PASS TOUCH_MULTITOUCH_ATTACK_375x667 - attackCount 0->1 multiTouchAttackTimer=0.037
+PASS TOUCH_DASH_375x667 - dashCount=1
+PASS TOUCH_RESTART_375x667 - restartCount 1->2
+PASS MOBILE_SMOOTHING_OFF_375x667 - imageSmoothingEnabled=false errors=0
+PASS TOUCH_LAYOUT_320x568 - 320x568 overlaps=[] outOfBounds=[] canvasCss=312x175
+PASS TOUCH_JOYSTICK_320x568 - dx=65.139px joyX(mid)=1
+PASS TOUCH_MULTITOUCH_ATTACK_320x568 - attackCount 0->1 multiTouchAttackTimer=0.02
+PASS TOUCH_DASH_320x568 - dashCount=1
+PASS TOUCH_RESTART_320x568 - restartCount 1->2
+PASS MOBILE_SMOOTHING_OFF_320x568 - imageSmoothingEnabled=false errors=0
+PASS TOUCH_LAYOUT_844x390 - 844x390 overlaps=[] outOfBounds=[] canvasCss=640x360
+PASS MOBILE_SMOOTHING_OFF_844x390 - imageSmoothingEnabled=false errors=0
+VERIFY=PASS

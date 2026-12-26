@@ -1,0 +1,78 @@
+{
+  "heroWalkFrameSec": {
+    "cfg": 0.12,
+    "poseOrder": "P0->P1->P2->P3->P0 (21 consecutive switches, template err=0)",
+    "switchCount": 19,
+    "intervalTicks": [
+      7,
+      8,
+      6,
+      7,
+      8,
+      7,
+      7,
+      7,
+      7,
+      8,
+      8,
+      6,
+      7,
+      7,
+      8,
+      7,
+      7,
+      7,
+      7
+    ],
+    "meanTicks": 7.157894736842105,
+    "intervalMs": [
+      116.8,
+      133,
+      100.2,
+      116.8,
+      133.3,
+      116.9,
+      132.9,
+      100,
+      116.5,
+      133.6,
+      133.5,
+      99.8,
+      116.7,
+      117.2,
+      149.6,
+      116.4,
+      100.6,
+      116.1,
+      116.7
+    ],
+    "meanMs": 119.29473684210525,
+    "band80pct": 0.8947368421052632,
+    "pass": true
+  },
+  "enemyFrameSec": {
+    "cfg": 0.3,
+    "filter": "chase only, template err<10, no windup/lunge/hurt",
+    "switchCount": 6,
+    "intervalTicks": [
+      17,
+      18,
+      18,
+      18,
+      18,
+      18
+    ],
+    "medianTicks": 18,
+    "intervalMs": [
+      283.5,
+      300.8,
+      299,
+      301.4,
+      299.2,
+      299.5
+    ],
+    "medianMs": 299.35,
+    "band80pct": 1,
+    "pass": true
+  }
+}

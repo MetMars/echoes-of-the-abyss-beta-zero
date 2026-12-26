@@ -1,0 +1,4579 @@
+{
+  "startedAt": "2026-12-26T11:50:16.954Z",
+  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "checks": {
+    "TUNING_SINGLE_SOURCE": {
+      "result": "PASS",
+      "detail": "importsJson=true readsJsonFields=true PATTERN_PARAMS键=[slimeLungeTriggerPx,batSineAmplitudePx,batSineFreqHz,meleeWindupSec,meleeSlashEffectSec,knockbackDurationSec,meleeComboResetSec,projectileRadiusPx,swordWaveSpeedPx,heroIdleFrameSec,heroWalkFrameSec,enemyFrameSec] 键集合一致=true 字面量值=[] 读取器不符=[] 数值兜底匹配=[]"
+    },
+    "TUNING_KEYSET_CONSISTENCY": {
+      "result": "PASS",
+      "detail": "程序读了但规格没有=[] 规格有而程序未读=54项=[bosses,controlsMobile.attackBtn.cdOverlay,controlsMobile.attackBtn.cxRatio,controlsMobile.attackBtn.cyRatio,controlsMobile.attackBtn.radiusRatioOfW,controlsMobile.attackBtn.slideAimDeadzonePx,controlsMobile.dashBtn.cxRatio,controlsMobile.dashBtn.cyRatio,controlsMobile.dashBtn.radiusRatioOfW,controlsMobile.dashBtn.showCooldownOverlay,controlsMobile.draftCards.cardHeightRatioOfH,controlsMobile.draftCards.cardWidthRatioOfW,controlsMobile.draftCards.centersXRatio,controlsMobile.draftCards.cyRatio,controlsMobile.draftCards.rerollBtnCenterRatio,controlsMobile.interactBtn.contextualVisibility,controlsMobile.interactBtn.cxRatio,controlsMobile.interactBtn.cyRatio,controlsMobile.interactBtn.radiusRatioOfW,controlsMobile.pauseBtn.cxRatio,controlsMobile.pauseBtn.cyRatio,controlsMobile.pauseBtn.minTouchBoxDp,mvpContentFloor.blessingCardsMin,mvpContentFloor.blessingFallbackCards,mvpContentFloor.bossArchetypesMin,mvpContentFloor.bossEncountersConfigured,mvpContentFloor.normalEnemyTypesMin,mvpContentFloor.roomLayoutTemplatesMin,mvpContentFloor.roomsOnFloor5,mvpContentFloor.roomsPerFloorF1toF4,mvpContentFloor.weaponTypesMin,project,runStructure.bossDoorCloseDelaySec,runStructure.bossKillBonusGold,runStructure.bossKillHealHp,runStructure.floors,runStructure.graphGridSize,runStructure.mainPathEdgeDistRange,runStructure.mainPathMinNormalRooms,runStructure.maxGenRetries,runStructure.minRoomLayoutTemplates,runStructure.noKeyLocks,runStructure.normalRoomMinXpGuarantee,runStructure.roomLayoutTemplatesByType.supply_in_start_template_variant,runStructure.supplySpringHealPct,runStructure.totalFloors,runStructure.wave1BudgetBase,runStructure.wave1BudgetPerFloorAdd,runStructure.wave2BudgetBase,runStructure.wave2BudgetPerFloorAdd,runStructure.waveIntervalSec,scopeLock.accountLoginOrCloudSave,scopeLock.monetizationOrIapOrAds,scopeLock.multiplayerOrOnline]（已写 game/artifacts/tuning-keyset-report.json）"
+    },
+    "PIXEL_CANVAS": {
+      "result": "PASS",
+      "detail": "{\"width\":320,\"height\":180,\"cssWidth\":960,\"cssHeight\":540,\"imageSmoothingEnabled\":false,\"cssImageRendering\":\"pixelated\",\"scaleMode\":\"integer\",\"integerScale\":3} uniqueColors=567"
+    },
+    "TUNING_RUNTIME": {
+      "result": "PASS",
+      "detail": "snapshot与JSON不一致字段=[] 缺口参数不一致=[] source=docs/design/tuning-v0.1.json (schema 0.1.0)"
+    },
+    "TUNING_ADDENDUM_RUNTIME_SOURCE": {
+      "result": "PASS",
+      "detail": "运行时与增补文件不一致=[] 键集合一致=true(runtime=12,file=12) provisional键=[projectileRadiusPx] 期望=[projectileRadiusPx]"
+    },
+    "FIXED_TIMESTEP": {
+      "result": "PASS",
+      "detail": "dt=0.0166666667 tickDelta(300ms)=18 playTicks=0 runTime=0.0000 playTicks*dt=0.0000"
+    },
+    "PLAYER_MOVE_SPEED": {
+      "result": "PASS",
+      "detail": "稳态vx=105（tuning=105） dx=46.516 dy=32.516 facingX=1"
+    },
+    "WALL_COLLISION": {
+      "result": "PASS",
+      "detail": "minX=21.484 endX=21.052 碰撞边界=21"
+    },
+    "MELEE_RANGE_ARC": {
+      "result": "PASS",
+      "detail": "facingX=1 命中事件={\"targetId\":1,\"targetType\":\"slime\",\"amount\":22,\"comboMult\":1,\"isCrit\":false,\"source\":\"melee\"} frontHp=8 backHp=30 基础伤害=22 暴击率=0.05"
+    },
+    "MELEE_ATTACK_ANIM_DURATION": {
+      "result": "PASS",
+      "detail": "attackAnimDuration=0.12（PATTERN_PARAMS.meleeSlashEffectSec=0.12，三帧 1:1:2 切分，不写死 240ms） attackTimer=0.087"
+    },
+    "MELEE_COMBO_TIMING": {
+      "result": "PASS",
+      "detail": "采样=[{\"n\":1,\"mult\":1,\"tMs\":35,\"animDur\":0.12,\"attackTimer\":0.103},{\"n\":2,\"mult\":1,\"tMs\":461,\"animDur\":0.12,\"attackTimer\":0.103},{\"n\":3,\"mult\":1.3,\"tMs\":891,\"animDur\":0.12,\"attackTimer\":0.12}] 期望间隔=420ms 期望连招=[1,1,1.3]"
+    },
+    "MELEE_COMBO_RESET": {
+      "result": "PASS",
+      "detail": "wait=1250ms(>comboResetSec=1) attackCount 3->4 lastComboMult=1 comboIndex=1"
+    },
+    "DASH_ACTION": {
+      "result": "PASS",
+      "detail": "dashCount 0->1(冷却中再次按仍=1)->2 冲刺中vx=280(tuning=280) dashTimer=0.11 无敌计时=0.167 位移=54.327px 冷却=1.067s"
+    },
+    "ENEMY_SLIME_LUNGE": {
+      "result": "PASS",
+      "detail": "追击速度=55px/s(期望55) 触发前摇tick=14(期望≈13，对应距离<48px) 前摇=24tick(期望0.4s≈24.0tick，期间位移=0) 扑击=15tick(期望0.25s≈15.0tick) 扑击速度=120px/s(期望120) 命中tick=52(扑击结束tick=53) 冷却=1.2s(期望1.2) hp=88 timesHit=1 hitEvent={\"sourceType\":\"slime\",\"sourceKind\":\"lunge\",\"amount\":12,\"hpAfter\":88}"
+    },
+    "ENEMY_BAT_SINE_BITE": {
+      "result": "PASS",
+      "detail": "追击摆动振幅=11.741px(期望12) 过零间隔=10.207tick→频率=2.939Hz(期望3) 前摇=18tick(期望0.3s≈18.0tick，期间位移=0) 咬击=9tick(期望0.15s≈9.0tick) 命中tick=48(咬击起始tick=47) 冷却=1.5s(期望1.5) hp=92 timesHit=1 hitEvent={\"sourceType\":\"bat\",\"sourceKind\":\"bite\",\"amount\":8,\"hpAfter\":92}"
+    },
+    "ARCHER_APPROACH": {
+      "result": "PASS",
+      "detail": "初始距离176(>maxPref=160) 12tick后dx=-9px(期望-9，速度45) state=chase"
+    },
+    "ARCHER_RETREAT": {
+      "result": "PASS",
+      "detail": "初始距离40(<minPref=110) 12tick后dx=9px(期望9) state=chase"
+    },
+    "ARCHER_STRAFE_SHOOT": {
+      "result": "PASS",
+      "detail": "区间内先横移(首tick位移y=0.75px, x=276) 前摇=30tick(期望0.5s≈30.0tick，期间x位移=0) 发射tick=30 箭速=165px/s(期望165) 瞄准点积=1.00000 箭伤=10(期望10) 飞行=36tick(期望≈35.365) 命中hp=90 冷却=2.4s(期望2.4) 弹幕最大数=1 射后横移幅度=56.876px hitEvent={\"sourceType\":\"skeleton_archer\",\"sourceKind\":\"shot\",\"amount\":10,\"hpAfter\":90}"
+    },
+    "PLAYER_HURT_INVULN": {
+      "result": "PASS",
+      "detail": "两只史莱姆相隔0.13s先后扑中(hp=100→88)，无敌=0.6s内第二击不掉血：timesHit=1 damageTaken=12 aLunged=true bLunged=true hitEvents=1"
+    },
+    "PLAYER_DEATH": {
+      "result": "PASS",
+      "detail": "hp=1 被史莱姆扑击(12伤害)→dead: {\"phase\":\"dead\",\"hp\":0,\"alive\":false,\"timesHit\":1,\"damageTaken\":12,\"attackCount\":0,\"dashCount\":0,\"aliveEnemies\":1,\"restartCount\":12,\"tick\":1706} 再步进40tick后: hp=0 timesHit=1 phase=dead"
+    },
+    "DEAD_IGNORES_INPUT": {
+      "result": "PASS",
+      "detail": "attackCount 0->0 dashCount 0->0"
+    },
+    "RESTART_KEYBOARD": {
+      "result": "PASS",
+      "detail": "死亡流 flowState: death → 按R后 weapon_select → Enter确认后 playing；restartCount 12->13 hp=100 aliveEnemies=0 stats全零=true 回到R0出生点=true pos=(152,92)"
+    },
+    "KILL_DROP_PICKUP": {
+      "result": "PASS",
+      "detail": "J键攻击2次击杀1只史莱姆(kills=1) 掉落经验=4(tuning xp=4) 金币=1(tuning gold=1) roomClear=false 磁吸后场上掉落物=0 玩家hp=88(期间受击12)"
+    },
+    "CONTENT_SOURCE_IMPORTS": {
+      "result": "PASS",
+      "detail": "content.ts 直接 import docs/design/content-f1.json 与 flow-ui-f1.json；未复制到 src 内（无 JSON 副本文件：true）"
+    },
+    "CONTENT_DATA_COUNTS": {
+      "result": "PASS",
+      "detail": "权威 JSON 现读：templates=14、blessings=21、F1 rooms=8；内容池 = common 12 / rare 8 / fallback 1；祝福 ID 集合与 tuning.blessings 完全一致=true"
+    },
+    "CONTENT_TEMPLATE_SANITY": {
+      "result": "PASS",
+      "detail": "14 个模板网格 10×20、S 与 E 各 1、S→E BFS 全可达、外圈墙完整；每波 totalEnemies=各组 positions 数=count 之和且波内位置无重复、刷怪点都在 X 格、enemyId 均在 tuning enemies 内"
+    },
+    "CONTENT_ROOM_GRAPH_SANITY": {
+      "result": "PASS",
+      "detail": "8 房 doors 双向一致、roomType 与模板一致、入口锚点落在 '.' 格（来自 flow-ui-f1.json）"
+    },
+    "CONTENT_RUNTIME_USES_DATA": {
+      "result": "PASS",
+      "detail": "scene.ts 引用内容数据导出：templateOfRoom, entryAnchor, drawDraftChoices, computeBlessingStats, ROOM_CLEAR_RULES, STAIRS, ELITE, BOSS（模板/锚点/三选一/祝福属性/清房规则/楼梯/精英/Boss 都从 content.ts 读）"
+    },
+    "ROOM_WARNING_NOT_TRIGGERED": {
+      "result": "PASS",
+      "detail": "enterRoom(R1) 落地 (40,92) 模板 S 格；房间仍 idle、alive=0、waves=0、locked=false"
+    },
+    "ROOM_WARNING_TIMER": {
+      "result": "PASS",
+      "detail": "进入内空 1 tick 后 phase=warning warningTimer=0.6（模板 waves[0].trigger.delaySec=0.6）alive=0 waves=0 locked=false"
+    },
+    "ROOM_WARNING_CANCEL": {
+      "result": "PASS",
+      "detail": "预警期内向西走出边界（30 tick）→ 回到 R0（idle），kills=0、waves=0、alive=0；不刷怪、不锁门"
+    },
+    "ROOM_WAVE1_SPAWN_LOCK": {
+      "result": "PASS",
+      "detail": "预警 0.6s 到期 → phase=combat locked=true waves=1 doorsOpen={\"west\":false,\"east\":false,\"north\":true,\"south\":false}；敌人 [bat,skeleton_archer,slime,slime] 与模板 waves[0] 期望 [bat,skeleton_archer,slime,slime] 一致（4 只），每只 maxHp/attackDamage 等于 tuning"
+    },
+    "ROOM_CLOSED_DOOR_BLOCKS": {
+      "result": "PASS",
+      "detail": "战斗中从 (30,92) 向西走 25 tick：仍在 R1，player.x=21.882（西墙碰撞边界 = 16+radius 5=21），y=92；未离开房间"
+    },
+    "ROOM_WAVE2_DELAY": {
+      "result": "PASS",
+      "detail": "第 1 波全灭 → awaitingNextWave=true nextWaveTimer=1.2（模板 waves[1].trigger.delaySec=1.2）仍 locked=true；1.3s 后 wavesSpawned=2，敌人 [bat,bat,bat,slime,slime,slime] 与模板 waves[1] 一致"
+    },
+    "ROOM_CLEAR_REOPEN": {
+      "result": "PASS",
+      "detail": "第 2 波全灭 → phase=cleared cleared=true locked=false doorsOpen={\"west\":true,\"east\":true,\"north\":true,\"south\":true} roomClear=true"
+    },
+    "ROOM_CLEAR_XP_LEVEL_DRAFT": {
+      "result": "PASS",
+      "detail": "清房磁吸后 xpCollected=37（模板 2 波 waveXp 合计 37）gold=10（各怪 gold 合计 10）→ level=2 xp=7 levelUps=1；清房升级三选一（stepFrames 调试自动取第1张）：pool=common source=level_up choices=[c_crit,c_sharp,c_dash_cd] picked=c_crit"
+    },
+    "ROOM_TRANSITION_ANCHOR": {
+      "result": "PASS",
+      "detail": "从 R1 east 边界走出（16 tick）→ R2 位置 (24,92)，flow-ui-f1 entryAnchorByRoom.R2.west.px=[24,92]；落地后 phase=warning waves=0 alive=0"
+    },
+    "ROOM_TRANSITION_TRIGGERS_WARNING": {
+      "result": "PASS",
+      "detail": "切进 R2 后 2 tick：phase=warning warningTimer=0.567（模板 waves[0].trigger.delaySec=0.6）waves=0 alive=0"
+    },
+    "ELITE_ROOM_SPAWN": {
+      "result": "PASS",
+      "detail": "R3(elite_01) 关门刷怪 5 只；精英 slime maxHp=90 attack=16 speed=57.75 radius=7.5 xp=25（期望 hp=round(30×3)、dmg=round(12×1.3)、speed×1.05、radius×1.25、xp=25）；普通怪 [bat,bat,slime,slime] 与模板一致"
+    },
+    "ELITE_ROOM_CLEAR_REWARD": {
+      "result": "PASS",
+      "detail": "精英房清房：elitesKilled=1 kills=5 xpCollected=39（模板 waveXp=39）→ level=2 xp=9；gold=20（各怪合计 5 + elite bonus 15）；血珠 ×1 value=10（tuning bloodOrbHealHp=10）；草稿 [elite_clear:rare:r_sword_wave | level_up:common:c_vitality]"
+    },
+    "BOSS_ROOM_WARNING": {
+      "result": "PASS",
+      "detail": "进入 R4 内空：先 idle，1 tick 后 phase=warning warningTimer=0.6（bossF1.doorCloseDelaySec=0.6）alive=0 bossSpawned=false"
+    },
+    "BOSS_SPAWN_AND_PHASE1_FAN": {
+      "result": "PASS",
+      "detail": "预警到期：phase=combat locked=true Boss hp=1350/1350 bossPhase=1 bossFightActive=true portalState=hidden 出生点(164,92)；phase1 fan 弹幕 5 发（content bossF1.phase1Loop fan.count=5）每发 damage=12"
+    },
+    "BOSS_PHASE2_TRIGGER": {
+      "result": "PASS",
+      "detail": "半血阈值（phaseThresholdHpPct=0.5）：hp 1350→674 后 bossPhase=2 speedPx=55（speedPxAfter=55）"
+    },
+    "BOSS_PHASE2_FAN_7": {
+      "result": "PASS",
+      "detail": "phase2 在 1s 转场无敌后打出 fan：bossProjectiles=7（phase2Loop fan.count=7）damage=[12] 玩家 hp=100 未死=true"
+    },
+    "BOSS_DEATH_REWARD_PORTAL": {
+      "result": "PASS",
+      "detail": "Boss 死亡：phase=playing bossDefeated=true bossKills=1 bossFightActive=false cleared=true locked=false；玩家 HP 50→70（healHp=20）；gold=+25（bossDeathReward.gold=25）；draft rare/boss_kill choices=[r_dash_slash,r_sword_wave,r_berserk] picked=r_dash_slash pending=0；portalState=appearing portalTimer=1"
+    },
+    "STAIRS_APPEARING_NOT_INTERACTABLE": {
+      "result": "PASS",
+      "detail": "楼梯落在 E 格中心 (264,92)：appearing 时按 E phase=playing（未通关）；1.0s 后 portalState=active，再按 E → phase=victory victory=true"
+    },
+    "BLESSING_STATS_21_CARDS": {
+      "result": "PASS",
+      "detail": "21 张祝福按 maxStar（上限 3 星）逐星授予共 53/53 行，逐字段与按 content-f1.json effects 独立重算的 blessingStats 比对 1166 个字段，不一致 0 处"
+    },
+    "BLESSING_EXCLUSIVE_MAXSTAR": {
+      "result": "PASS",
+      "detail": "element_core 互斥：先 r_pyro_core 后 r_cryo_core→false（持有 [r_pyro_core]）；反向→false（[r_cryo_core]）；满星后再授予→false；c_sharp×3 后再授予→false 保持 3 星 damagePct=0.36"
+    },
+    "BLESSING_INSTANT_EFFECTS": {
+      "result": "PASS",
+      "detail": "c_vitality×1 → maxHp=118 hp=118（100+18）；f_life_crystal×1 → maxHp=115 hp=115（100+15，回 25 不超上限）"
+    },
+    "BLESSING_BERSERK_CONDITIONAL": {
+      "result": "PASS",
+      "detail": "r_berserk×2：hp=30（<50%）→ damagePct=0.5 attackSpeedPct=0.4（bonusByStar[1]={0.5,0.4}）；hp=80 → 0/0"
+    },
+    "BLESSING_SWORD_WAVE_BEHAVIOUR": {
+      "result": "PASS",
+      "detail": "r_sword_wave×1 出剑一次：sword_wave 事件 amount=[14.3]（22×0.65=14.3）stats.swordWaveDamage=14.3；近战事件=[22]；靶 Boss 剩余 hp=1313.7（1350−近战−剑气）"
+    },
+    "BLESSING_BURN_BEHAVIOUR": {
+      "result": "PASS",
+      "detail": "c_burn×1 命中后 Boss burning=true burnTimer=2.983；3 秒内 burn 事件=[4,4,4]（dpsPerStar 4 × 3 tick）stats.burnDamage=12 靶 hp=1316"
+    },
+    "KEYBOARD_FULL_ROOM_CLEAR": {
+      "result": "PASS",
+      "detail": "纯键盘 KeyboardEvent 走完：R0 起点=R0 走东门进 R1（locked=true 首波 4 只）→ 按 J 近战 431 tick 内清 2 波共 10 杀（attackCount+17、剩 HP=60）→ cleared=true locked=false 全门开=true → 磁吸 XP=37 gold=10 Lv2 祝福数=1 → 键盘走到东门锚点再东走出边界：crossed=true 到 R2 (24,92) HP=60"
+    },
+    "TOUCH_ROOM_FLOW_375x667": {
+      "result": "PASS",
+      "detail": "CDP 真实触控 375×667：摇杆 joyX=1 从 R0 走进 R1（起点 x=152→x=37.287）→ 锁门刷首波=true → 触控摇杆走位 + #btn-attack 点按 19 次（attackCount 0→19，步循环 100）清波：cleared=true locked=false 东开门=true kills=10 → 磁吸后 gold=10 Lv2 → 拖摇杆穿东门到 R2 HP=86 alive=true errors=0"
+    },
+    "FLOW10_UI_SOURCE_SAME_SPEC": {
+      "result": "PASS",
+      "detail": "9屏元素总数=66，flowUi.ts 直接由 flowSpec.ts 驱动且硬编码卡面 rect 出现次数=0，uiLayer.ts 不存在（由 flowUi.ts 承担）"
+    },
+    "FLOW10_DRAFT_QUEUE_CALLS_SOURCE": {
+      "result": "PASS",
+      "detail": "scene.ts queueDraft 调用点：queueDraft(chestSpec.draftPool, 'chest_open') | queueDraft(drop.draftPool, 'elite_clear') | queueDraft(pool: string, source: string) | queueDraft(reward.draftPool, 'boss_kill') | queueDraft(draftPoolForSource('level_up')；level_up 走 draftPoolForSource('level_up')=true（规格 blessingDraft.triggerSources.level_up.pool=common）；blessings.ts 含 exclusiveGroup 互斥过滤"
+    },
+    "FLOW10_DEFERRED_PNGS_NOT_FAKED": {
+      "result": "PASS",
+      "detail": "10 个延后 PNG 均未伪造落盘=true、未混入 manifest=true；wave_sword 走程序绘制占位、其余特效键不被引用"
+    },
+    "FLOW10_TOUCH_SOURCE_Q02_NO_THROW": {
+      "result": "PASS",
+      "detail": "touchControls.ts 含摇杆死区、热区 clamp 与尽力排布回退（极矮视口不抛异常）"
+    },
+    "FLOW10_STATES_6_AND_OVERLAYS_3_SAME_SOURCE": {
+      "result": "PASS",
+      "detail": "states=[\"title\",\"weapon_select\",\"playing\",\"dying\",\"death\",\"victory\"]，overlays=[\"blessing_draft\",\"pause\",\"pause_settings\"]"
+    },
+    "FLOW10_66_ELEMENTS_RECT_MATCH_SPEC": {
+      "result": "PASS",
+      "detail": "9 屏 66 个元素 id 与 rect 全部与 flow-ui-f1.json 一致"
+    },
+    "FLOW10_FORMAL_SPRITES_ALL_LOADED": {
+      "result": "PASS",
+      "detail": "SpriteBank total=44, loaded=44, failed=0, missingInManifest=[]"
+    },
+    "FLOW10_TITLE_SETTINGS_OVERLAY_RETURN_TO_TITLE": {
+      "result": "PASS",
+      "detail": "进入前(title、overlay=null、返回文案取规格)=true，鼠标点 title_settings_btn→overlay=pause_settings 且 returnTo=title、文案「返回标题」=true，点 settings_back_btn→回标题且 overlay=null=true，键盘 S 开/Esc 关=true（规格 settings_back_btn label=返回暂停）"
+    },
+    "FLOW10_KEYBOARD_TITLE_TO_SELECT_TO_PLAY": {
+      "result": "PASS",
+      "detail": "init(title)=true, Enter→weapon_select=true, ArrowRight 后 index=1, Digit2→playing(R0, shortbow)=true"
+    },
+    "FLOW10_4_WEAPONS_SWITCH_AND_ATTACK": {
+      "result": "PASS",
+      "detail": "切换全对=true；实测：longsword(Δattack=1,slash=0,proj=0,vx=null) shortbow(Δattack=1,slash=0,proj=1,vx=320.0) staff(Δattack=1,slash=0,proj=1,vx=240.0) dualblades(Δattack=1,slash=0,proj=0,vx=null)"
+    },
+    "FLOW10_LEVEL_UP_DRAFT_POOL_ANTI_MISCLICK_REROLL": {
+      "result": "PASS",
+      "detail": "level_up 草稿=\"level_up\"/\"common\" 3张=[\"c_sharp\",\"c_vitality\",\"c_swift\"]；防误触(false/false→true)；刷新 reroll1=true reroll2=false rerollLeft=0"
+    },
+    "FLOW10_RARE_POOL_ELEMENT_CORE_MUTEX_DECLINE": {
+      "result": "PASS",
+      "detail": "rare 池抽样覆盖 5 个不同 ID、持有 r_pyro_core 后抽出互斥卡 r_cryo_core=false（应 false）；放弃前后金币 9→19（规格 +10）"
+    },
+    "FLOW10_ELITE_CLEAR_DRAFT_SOURCE_REACHABLE": {
+      "result": "PASS",
+      "detail": "R3 精英房清房触发的草稿来源池列表：elite_clear:rare, level_up:common（roomClear=true）"
+    },
+    "FLOW10_CHEST_OPEN_RARE_ONCE_INTERACT": {
+      "result": "PASS",
+      "detail": "R6 chestInfo 初始={\"x\":152,\"y\":92,\"opened\":false,\"radiusPx\":32}，按 E 后草稿=chest_open/rare/3张，再按 Enter 后 overlay=null"
+    },
+    "FLOW10_SHOP_FLOOR_NO_PURCHASE_UI": {
+      "result": "PASS",
+      "detail": "R5 shop_01：chestInfo=null，activeScreens=hud，overlay=null（M 格保持地板、无购买界面）"
+    },
+    "FLOW10_PAUSE_SETTINGS_MOUSE_KEYBOARD_FREEZE_PERSIST": {
+      "result": "PASS",
+      "detail": "pause=true, 鼠标点 pause_settings_btn→pause_settings=true, 冻结(runTime 不变)=true, 音乐持久化=true, Esc 回退恢复=true（配置 rect 宽度 120）"
+    },
+    "FLOW10_PAUSE_SETTINGS_RETURN_TO_PAUSE": {
+      "result": "PASS",
+      "detail": "Esc→pause=true，点 pause_settings_btn→pause_settings 且 returnTo=pause、文案取规格「返回暂停」=true，点 settings_back_btn→回 pause=true，Esc→overlay=null=true"
+    },
+    "FLOW10_TOUCH_VIEWPORT_GRID_NO_THROW_AND_REF_GAP": {
+      "result": "PASS",
+      "detail": "12 组极端视口抛错=0；4 个参考视口按钮净间距≥8px=true（返回字段摘要 1200x300:compact 1200x200:compact 568x200:compact 300x300:compact）"
+    },
+    "FLOW10_ELITE_1_25_NEAREST_PIXEL_MAPPING": {
+      "result": "PASS",
+      "detail": "manifest display_scale=1.25；renderer.getNearestScaled 实际像素函数(16→20) 源列映射=[0,0,1,2,3,4,4,5,6,7,8,8,9,10,11,12,12,13,14,15] 源行映射=[0,0,1,2,3,4,4,5,6,7,8,8,9,10,11,12,12,13,14,15] vs floor(d*16/20)=[0,0,1,2,3,4,4,5,6,7,8,8,9,10,11,12,12,13,14,15]"
+    },
+    "FLOW10_PROJECTILE_ROTATION_DIRECTION": {
+      "result": "PASS",
+      "detail": "renderer.ts 按 atan2(vy,vx) 绕锚点(-8,-8)旋转=true；离屏像素质心方向角度误差>0.05rad 的数量=0"
+    },
+    "FLOW10_DYING_DEATH_SETTLEMENT_IDEMPOTENT": {
+      "result": "PASS",
+      "detail": "dying 实测帧数=48（≈0.800s，规格 0.8s），death=death，本局结算印记=5，入账增量=5，额外步进后重复增量=0"
+    },
+    "FLOW10_DEATH_ALTAR_RESTART_AND_RUN_START_RESET": {
+      "result": "PASS",
+      "detail": "死亡按 A 开祭坛=true、Esc 关=true、R→weapon_select=true、选武器后 R0 (152.0,92.0) 祝福=0 Lv=1 金币=0 保留印记=5"
+    },
+    "FLOW10_PAUSE_RESTART_ABANDONED_SETTLE": {
+      "result": "PASS",
+      "detail": "暂停「重新开始本局」→ flowState=death，cause=abandoned，结算印记=5，入账=5"
+    },
+    "FLOW10_BOSS_HUD_KILL_STAIRS_VICTORY": {
+      "result": "PASS",
+      "detail": "bossHud=true，Boss 存活时楼梯不可交互=true，Boss 死后草稿来源=boss_kill:rare，楼梯状态 appearing→active，按 E 后 flowState=victory，结算={\"shardsGained\":35,\"victory\":true,\"cause\":\"boss_kill\",\"floor\":1,\"eliteKills\":0,\"bossKills\":1,\"runTimeSec\":2.2666666712}，幂等重复增量=0"
+    },
+    "FLOW10_ALTAR_COST_MAXRANK_SAME_SOURCE": {
+      "result": "PASS",
+      "detail": "三项实测扣费序列：hp=[20,40,60]/3级后拒购=true；dmg=[25,50,75]/3级后拒购=true；dash=[20,40,60]/3级后拒购=true；余额不足拒购=true；存档键=eota_save_v1"
+    },
+    "FLOW10_SAVE_CORRUPT_RECOVERY_AND_SANITIZE": {
+      "result": "PASS",
+      "detail": "坏 JSON 回退 status=corrupted_recovered；脏字段清洗后 meta={\"hp\":3,\"dmg\":0,\"dash\":2} lastWeapon=longsword bestClear=null bestFloor=0"
+    },
+    "FLOW10_README_GAPS_AND_PLACEHOLDER_NOTES": {
+      "result": "PASS",
+      "detail": "README 未列出的延后素材键=[]；声明 flowUi.ts 承担界面=true；写明祭坛 metaUpgrades 同源=true"
+    },
+    "FLOW10_NO_PAGE_OR_CONSOLE_ERRORS": {
+      "result": "PASS",
+      "detail": "flow10 全程 pageerror/console.error = 0"
+    },
+    "DESKTOP_NO_RUNTIME_ERRORS": {
+      "result": "PASS",
+      "detail": "0 errors"
+    },
+    "TOUCH_LAYOUT_375x667": {
+      "result": "PASS",
+      "detail": "375x667 overlaps=[] outOfBounds=[] canvasCss=320x180"
+    },
+    "TOUCH_JOYSTICK_375x667": {
+      "result": "PASS",
+      "detail": "dx=59.847px joyX(mid)=1"
+    },
+    "TOUCH_MULTITOUCH_ATTACK_375x667": {
+      "result": "PASS",
+      "detail": "attackCount 0->1 multiTouchAttackTimer=0.053"
+    },
+    "TOUCH_DASH_375x667": {
+      "result": "PASS",
+      "detail": "dashCount=1"
+    },
+    "TOUCH_RESTART_375x667": {
+      "result": "PASS",
+      "detail": "restartCount 1->2"
+    },
+    "MOBILE_SMOOTHING_OFF_375x667": {
+      "result": "PASS",
+      "detail": "imageSmoothingEnabled=false errors=0"
+    },
+    "TOUCH_LAYOUT_320x568": {
+      "result": "PASS",
+      "detail": "320x568 overlaps=[] outOfBounds=[] canvasCss=312x175"
+    },
+    "TOUCH_JOYSTICK_320x568": {
+      "result": "PASS",
+      "detail": "dx=59.889px joyX(mid)=1"
+    },
+    "TOUCH_MULTITOUCH_ATTACK_320x568": {
+      "result": "PASS",
+      "detail": "attackCount 0->1 multiTouchAttackTimer=0.037"
+    },
+    "TOUCH_DASH_320x568": {
+      "result": "PASS",
+      "detail": "dashCount=1"
+    },
+    "TOUCH_RESTART_320x568": {
+      "result": "PASS",
+      "detail": "restartCount 1->2"
+    },
+    "MOBILE_SMOOTHING_OFF_320x568": {
+      "result": "PASS",
+      "detail": "imageSmoothingEnabled=false errors=0"
+    },
+    "TOUCH_LAYOUT_844x390": {
+      "result": "PASS",
+      "detail": "844x390 overlaps=[] outOfBounds=[] canvasCss=640x360"
+    },
+    "MOBILE_SMOOTHING_OFF_844x390": {
+      "result": "PASS",
+      "detail": "imageSmoothingEnabled=false errors=0"
+    }
+  },
+  "measured": {
+    "tuningKeyset": {
+      "programReadsMissing": [],
+      "specNotReadCount": 54
+    },
+    "pixelStats": {
+      "uniqueColors": 567,
+      "samples": 57600
+    },
+    "tuningSnapshot": {
+      "playerMaxHp": 100,
+      "playerMoveSpeedPx": 105,
+      "playerDashSpeedPx": 280,
+      "playerDashDurationSec": 0.16,
+      "playerDashInvulnSec": 0.2,
+      "playerDashCooldownSec": 1.1,
+      "playerHurtInvulnSec": 0.6,
+      "weaponId": "longsword",
+      "weaponDamage": 22,
+      "weaponIntervalSec": 0.42,
+      "weaponRangePx": 46,
+      "weaponArcDeg": 100
+    },
+    "patternParams": {
+      "slimeLungeTriggerPx": 48,
+      "batSineAmplitudePx": 12,
+      "batSineFreqHz": 3,
+      "meleeWindupSec": 0,
+      "meleeSlashEffectSec": 0.12,
+      "knockbackDurationSec": 0.12,
+      "meleeComboResetSec": 1,
+      "projectileRadiusPx": 3,
+      "swordWaveSpeedPx": 330,
+      "heroIdleFrameSec": 0.5,
+      "heroWalkFrameSec": 0.12,
+      "enemyFrameSec": 0.3
+    },
+    "patternParamSources": {
+      "slimeLungeTriggerPx": "docs/design/tuning-v0.1-addendum.json → params[key=slimeLungeTriggerPx].amount",
+      "batSineAmplitudePx": "docs/design/tuning-v0.1-addendum.json → params[key=batSineAmplitudePx].amount",
+      "batSineFreqHz": "docs/design/tuning-v0.1-addendum.json → params[key=batSineFreqHz].amount",
+      "meleeWindupSec": "docs/design/tuning-v0.1-addendum.json → params[key=meleeWindupSec].amount",
+      "meleeSlashEffectSec": "docs/design/tuning-v0.1-addendum.json → params[key=meleeSlashEffectSec].amount",
+      "knockbackDurationSec": "docs/design/tuning-v0.1-addendum.json → params[key=knockbackDurationSec].amount",
+      "meleeComboResetSec": "docs/design/tuning-v0.1-addendum.json → params[key=meleeComboResetSec].amount",
+      "projectileRadiusPx": "docs/design/tuning-v0.1-addendum.json → params[key=projectileRadiusPx].amount",
+      "swordWaveSpeedPx": "docs/design/tuning-v0.1-addendum-2.json → addendum2Entries[entryKey=swordWaveSpeedPx].entryValue",
+      "heroIdleFrameSec": "docs/design/tuning-v0.1-addendum.json → params[key=heroIdleFrameSec].amount",
+      "heroWalkFrameSec": "docs/design/tuning-v0.1-addendum.json → params[key=heroWalkFrameSec].amount",
+      "enemyFrameSec": "docs/design/tuning-v0.1-addendum.json → params[key=enemyFrameSec].amount"
+    },
+    "patternParamProvisionalKeys": [
+      "projectileRadiusPx"
+    ],
+    "patternParamRuntimeTuningKeys": [
+      "slimeLungeTriggerPx",
+      "batSineAmplitudePx",
+      "batSineFreqHz",
+      "meleeWindupSec",
+      "meleeSlashEffectSec",
+      "knockbackDurationSec",
+      "meleeComboResetSec",
+      "projectileRadiusPx",
+      "heroIdleFrameSec",
+      "heroWalkFrameSec",
+      "enemyFrameSec",
+      "swordWaveSpeedPx"
+    ],
+    "slimeTrace": [
+      {
+        "x": 219.0833333315,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 218.166666663,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 217.2499999945,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 216.333333326,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 215.4166666575,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 214.499999989,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 213.5833333205,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 212.666666652,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 211.7499999835,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 210.833333315,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 209.9166666465,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 208.999999978,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 208.0833333095,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 207.166666641,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.4,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.3833333333,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.3666666666,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.3499999999,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.3333333332,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.3166666665,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.29999999980000003,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.28333333310000003,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.26666666640000003,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.24999999970000003,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.23333333300000003,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.21666666630000003,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.19999999960000003,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.18333333290000003,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.16666666620000004,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.14999999950000004,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.13333333280000004,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.11666666610000004,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.09999999940000004,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.08333333270000004,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.06666666600000004,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.04999999930000004,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.03333333260000004,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "windup",
+        "st": 0.016666665900000044,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.2499999725,
+        "state": "lunge",
+        "st": 0.25,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 204.2499999685,
+        "state": "lunge",
+        "st": 0.2333333333,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 202.24999996449998,
+        "state": "lunge",
+        "st": 0.2166666666,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 200.24999996049996,
+        "state": "lunge",
+        "st": 0.1999999999,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 198.24999995649995,
+        "state": "lunge",
+        "st": 0.1833333332,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 196.24999995249993,
+        "state": "lunge",
+        "st": 0.1666666665,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 194.24999994849992,
+        "state": "lunge",
+        "st": 0.1499999998,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 192.2499999444999,
+        "state": "lunge",
+        "st": 0.1333333331,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 190.2499999404999,
+        "state": "lunge",
+        "st": 0.11666666640000001,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 188.24999993649988,
+        "state": "lunge",
+        "st": 0.09999999970000001,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 186.24999993249986,
+        "state": "lunge",
+        "st": 0.08333333300000001,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 184.24999992849985,
+        "state": "lunge",
+        "st": 0.06666666630000001,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 182.24999992449983,
+        "state": "lunge",
+        "st": 0.04999999960000001,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.24999992049982,
+        "state": "lunge",
+        "st": 0.03333333290000001,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 178.2499999164998,
+        "state": "lunge",
+        "st": 0.016666666200000013,
+        "cd": 0,
+        "hp": 88
+      },
+      {
+        "x": 176.2499999124998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.2,
+        "hp": 88
+      },
+      {
+        "x": 175.3333332439998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.1833333333,
+        "hp": 88
+      },
+      {
+        "x": 174.4166665754998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.1666666666,
+        "hp": 88
+      },
+      {
+        "x": 173.4999999069998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.1499999999000001,
+        "hp": 88
+      },
+      {
+        "x": 172.5833332384998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.1333333332000002,
+        "hp": 88
+      },
+      {
+        "x": 171.6666665699998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.1166666665000002,
+        "hp": 88
+      },
+      {
+        "x": 170.7499999014998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.0999999998000003,
+        "hp": 88
+      },
+      {
+        "x": 169.8333332329998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.0833333331000004,
+        "hp": 88
+      },
+      {
+        "x": 168.9166665644998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.0666666664000004,
+        "hp": 88
+      },
+      {
+        "x": 167.9999998959998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.0499999997000005,
+        "hp": 88
+      },
+      {
+        "x": 167.0833332274998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.0333333330000005,
+        "hp": 88
+      },
+      {
+        "x": 166.1666665589998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 1.0166666663000006,
+        "hp": 88
+      },
+      {
+        "x": 165.2499998904998,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.9999999996000006,
+        "hp": 88
+      },
+      {
+        "x": 164.6666666109999,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.9833333329000007,
+        "hp": 88
+      },
+      {
+        "x": 164.37499997124996,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.9666666662000007,
+        "hp": 88
+      },
+      {
+        "x": 164.22916665137498,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.9499999995000008,
+        "hp": 88
+      },
+      {
+        "x": 164.1562499914375,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.9333333328000009,
+        "hp": 88
+      },
+      {
+        "x": 164.11979166146875,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.9166666661000009,
+        "hp": 88
+      },
+      {
+        "x": 164.10156249648438,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.899999999400001,
+        "hp": 88
+      },
+      {
+        "x": 164.0924479139922,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.883333332700001,
+        "hp": 88
+      },
+      {
+        "x": 164.0878906227461,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.8666666660000011,
+        "hp": 88
+      },
+      {
+        "x": 164.08561197712305,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.8499999993000011,
+        "hp": 88
+      },
+      {
+        "x": 164.08447265431153,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.8333333326000012,
+        "hp": 88
+      },
+      {
+        "x": 164.08390299290576,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.8166666659000013,
+        "hp": 88
+      },
+      {
+        "x": 164.08361816220287,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.7999999992000013,
+        "hp": 88
+      },
+      {
+        "x": 164.08347574685143,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.7833333325000014,
+        "hp": 88
+      },
+      {
+        "x": 164.08340453917572,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.7666666658000014,
+        "hp": 88
+      },
+      {
+        "x": 164.08336893533786,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.7499999991000015,
+        "hp": 88
+      },
+      {
+        "x": 164.08335113341894,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.7333333324000015,
+        "hp": 88
+      },
+      {
+        "x": 164.08334223245947,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.7166666657000016,
+        "hp": 88
+      },
+      {
+        "x": 164.08333778197974,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.6999999990000016,
+        "hp": 88
+      },
+      {
+        "x": 164.08333555673988,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.6833333323000017,
+        "hp": 88
+      },
+      {
+        "x": 164.08333444411994,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.6666666656000018,
+        "hp": 88
+      },
+      {
+        "x": 164.08333388780997,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.6499999989000018,
+        "hp": 88
+      },
+      {
+        "x": 164.08333360965497,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.6333333322000019,
+        "hp": 88
+      },
+      {
+        "x": 164.0833334705775,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.6166666655000019,
+        "hp": 88
+      },
+      {
+        "x": 164.08333340103874,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.599999998800002,
+        "hp": 88
+      },
+      {
+        "x": 164.08333336626936,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.583333332100002,
+        "hp": 88
+      },
+      {
+        "x": 164.08333334888468,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.5666666654000021,
+        "hp": 88
+      },
+      {
+        "x": 164.08333334019233,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.5499999987000022,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333584616,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.5333333320000022,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333367307,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.5166666653000023,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333258653,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.49999999860000227,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333204325,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.48333333190000227,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333177163,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.4666666652000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333316358,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.4499999985000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315679,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.4333333318000023,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333153394,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.4166666651000023,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333151697,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.3999999984000023,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333150847,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.3833333317000023,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333150424,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.3666666650000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315021,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.3499999983000023,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333150105,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.3333333316000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315005,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.3166666649000023,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333150026,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.2999999982000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315001,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.2833333315000023,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333150006,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.2666666648000023,
+        "hp": 88
+      },
+      {
+        "x": 164.08333333150003,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.24999999810000229,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.2333333314000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.2166666647000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.1999999980000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.1833333313000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.1666666646000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.1499999979000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.1333333312000023,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.11666666450000229,
+        "hp": 88
+      },
+      {
+        "x": 164.0833333315,
+        "state": "chase",
+        "st": -4.999999858590343e-10,
+        "cd": 0.0999999978000023,
+        "hp": 88
+      }
+    ],
+    "batTrace": [
+      {
+        "x": 218.5833333305,
+        "y": 96.29179606032983,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 216.95817365559344,
+        "y": 93.04275138369076,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 215.23007814994708,
+        "y": 90.57932043577429,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 213.54698562594197,
+        "y": 89.13731609877259,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 212.04183203596412,
+        "y": 88.84337050160606,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 210.77974990788064,
+        "y": 89.71459956038309,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 209.7296475700826,
+        "y": 91.66638389890416,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 208.7712291418768,
+        "y": 94.51879346220836,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 207.73702928770388,
+        "y": 98.00130204267437,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 206.47672529692198,
+        "y": 101.76552238543395,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 204.9203167725476,
+        "y": 105.4172772222958,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 203.11331793433004,
+        "y": 108.56881500673823,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 201.20631136663286,
+        "y": 110.89650312458856,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 199.4009721667175,
+        "y": 112.18216530956995,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 197.87403311061263,
+        "y": 112.32481325063445,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 196.70864272422105,
+        "y": 111.3279398155587,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 195.85756270223808,
+        "y": 109.28151857549645,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 195.15134526186844,
+        "y": 106.35644366776543,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 194.3525521457012,
+        "y": 102.81252423010804,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 193.24319669428368,
+        "y": 99.00108730319917,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 191.71579296333252,
+        "y": 95.33710603979222,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 189.82760587240537,
+        "y": 92.2335299337345,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 187.7877067165857,
+        "y": 90.02137773084655,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 185.87833853738067,
+        "y": 88.89599336751547,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 184.34486708496783,
+        "y": 88.9148770486952,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 183.29895224000163,
+        "y": 90.03646233867605,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 182.66658111957204,
+        "y": 92.16067605986666,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 182.195461412909,
+        "y": 95.13268760080649,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 181.5282332975361,
+        "y": 98.70371576321989,
+        "state": "chase",
+        "st": 0,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.3,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.2833333333,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.2666666666,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.2499999999,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.2333333332,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.2166666665,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.1999999998,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.1833333331,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.1666666664,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.1499999997,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.133333333,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.1166666663,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.0999999996,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.0833333329,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.0666666662,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.0499999995,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.033333332800000004,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "windup",
+        "st": 0.016666666100000005,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 180.3370070465016,
+        "y": 102.49036349064437,
+        "state": "bite",
+        "st": 0.15,
+        "cd": 0,
+        "hp": 100
+      },
+      {
+        "x": 178.922901570508,
+        "y": 102.57551133405262,
+        "state": "bite",
+        "st": 0.1333333333,
+        "cd": 0,
+        "hp": 92
+      },
+      {
+        "x": 177.5087960945144,
+        "y": 102.66065917746087,
+        "state": "bite",
+        "st": 0.1166666666,
+        "cd": 0,
+        "hp": 92
+      },
+      {
+        "x": 176.0946906185208,
+        "y": 102.74580702086912,
+        "state": "bite",
+        "st": 0.0999999999,
+        "cd": 0,
+        "hp": 92
+      },
+      {
+        "x": 174.68058514252718,
+        "y": 102.83095486427737,
+        "state": "bite",
+        "st": 0.0833333332,
+        "cd": 0,
+        "hp": 92
+      },
+      {
+        "x": 173.26647966653357,
+        "y": 102.91610270768562,
+        "state": "bite",
+        "st": 0.0666666665,
+        "cd": 0,
+        "hp": 92
+      },
+      {
+        "x": 171.85237419053996,
+        "y": 103.00125055109388,
+        "state": "bite",
+        "st": 0.0499999998,
+        "cd": 0,
+        "hp": 92
+      },
+      {
+        "x": 170.43826871454635,
+        "y": 103.08639839450213,
+        "state": "bite",
+        "st": 0.0333333331,
+        "cd": 0,
+        "hp": 92
+      },
+      {
+        "x": 169.02416323855275,
+        "y": 103.17154623791038,
+        "state": "bite",
+        "st": 0.016666666400000002,
+        "cd": 0,
+        "hp": 92
+      },
+      {
+        "x": 167.61005776255914,
+        "y": 103.25669408131863,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.5,
+        "hp": 92
+      },
+      {
+        "x": 165.20546183646073,
+        "y": 106.41511762174879,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.4833333333,
+        "hp": 92
+      },
+      {
+        "x": 162.208811943379,
+        "y": 108.46877886038537,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.4666666666000001,
+        "hp": 92
+      },
+      {
+        "x": 159.28292025854623,
+        "y": 109.17160436840005,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.4499999999000002,
+        "hp": 92
+      },
+      {
+        "x": 157.11380084019677,
+        "y": 108.71652450037844,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.4333333332000002,
+        "hp": 92
+      },
+      {
+        "x": 156.1738305845252,
+        "y": 107.77598713773008,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.4166666665000003,
+        "hp": 92
+      },
+      {
+        "x": 156.65906166905512,
+        "y": 107.0292782637511,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.3999999998000003,
+        "hp": 92
+      },
+      {
+        "x": 158.36781940636868,
+        "y": 105.99110910931711,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.3833333331000004,
+        "hp": 92
+      },
+      {
+        "x": 160.61384956735813,
+        "y": 103.91462174174436,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.3666666664000005,
+        "hp": 92
+      },
+      {
+        "x": 162.1670910139282,
+        "y": 100.48135994677985,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.3499999997000005,
+        "hp": 92
+      },
+      {
+        "x": 161.90328968867664,
+        "y": 96.38815123546202,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.3333333330000006,
+        "hp": 92
+      },
+      {
+        "x": 159.66914800532103,
+        "y": 92.97743702665919,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.3166666663000006,
+        "hp": 92
+      },
+      {
+        "x": 156.40235128897248,
+        "y": 91.21896937919675,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.2999999996000007,
+        "hp": 92
+      },
+      {
+        "x": 153.3958036554391,
+        "y": 91.06558153226962,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.2833333329000007,
+        "hp": 92
+      },
+      {
+        "x": 151.49373951427324,
+        "y": 91.6755905548807,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.2666666662000008,
+        "hp": 92
+      },
+      {
+        "x": 150.9108616296074,
+        "y": 92.11615709860325,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.2499999995000008,
+        "hp": 92
+      },
+      {
+        "x": 151.61006804329642,
+        "y": 91.95462713629111,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.233333332800001,
+        "hp": 92
+      },
+      {
+        "x": 153.6043217418643,
+        "y": 91.52294404347029,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.216666666100001,
+        "hp": 92
+      },
+      {
+        "x": 156.6888263948513,
+        "y": 91.78573773997812,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.199999999400001,
+        "hp": 92
+      },
+      {
+        "x": 159.97805358800866,
+        "y": 93.66209497612661,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.183333332700001,
+        "hp": 92
+      },
+      {
+        "x": 162.1248722989028,
+        "y": 97.16625176727973,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.1666666660000011,
+        "hp": 92
+      },
+      {
+        "x": 162.2414047630334,
+        "y": 101.24495732341144,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.1499999993000012,
+        "hp": 92
+      },
+      {
+        "x": 160.55793798628656,
+        "y": 104.55234012442675,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.1333333326000012,
+        "hp": 92
+      },
+      {
+        "x": 158.17236276934864,
+        "y": 106.38927088903046,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.1166666659000013,
+        "hp": 92
+      },
+      {
+        "x": 156.26080119403693,
+        "y": 106.96910550561932,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.0999999992000014,
+        "hp": 92
+      },
+      {
+        "x": 155.53090104457686,
+        "y": 106.93822222873193,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.0833333325000014,
+        "hp": 92
+      },
+      {
+        "x": 156.19812915302063,
+        "y": 106.67408382008975,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.0666666658000015,
+        "hp": 92
+      },
+      {
+        "x": 158.08453615436198,
+        "y": 105.89627591483152,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.0499999991000015,
+        "hp": 92
+      },
+      {
+        "x": 160.47346337380358,
+        "y": 103.92742409402918,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.0333333324000016,
+        "hp": 92
+      },
+      {
+        "x": 162.11397713385773,
+        "y": 100.51443169250444,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 1.0166666657000016,
+        "hp": 92
+      },
+      {
+        "x": 161.88946328398976,
+        "y": 96.41107081247851,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.9999999990000017,
+        "hp": 92
+      },
+      {
+        "x": 159.66778576799393,
+        "y": 92.98856002868771,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.9833333323000018,
+        "hp": 92
+      },
+      {
+        "x": 156.40319398386887,
+        "y": 91.22354274550342,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.9666666656000018,
+        "hp": 92
+      },
+      {
+        "x": 153.3963800722437,
+        "y": 91.06748209114484,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.9499999989000019,
+        "hp": 92
+      },
+      {
+        "x": 151.49392208881434,
+        "y": 91.67652192732713,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.9333333322000019,
+        "hp": 92
+      },
+      {
+        "x": 150.91084927200876,
+        "y": 92.11667416174491,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.916666665500002,
+        "hp": 92
+      },
+      {
+        "x": 151.60998570265434,
+        "y": 91.95490046412118,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.899999998800002,
+        "hp": 92
+      },
+      {
+        "x": 153.60423543271904,
+        "y": 91.52306174062436,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.8833333321000021,
+        "hp": 92
+      },
+      {
+        "x": 156.6887668954325,
+        "y": 91.78577179978005,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.8666666654000021,
+        "hp": 92
+      },
+      {
+        "x": 159.9780233317001,
+        "y": 93.66209659491348,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.8499999987000022,
+        "hp": 92
+      },
+      {
+        "x": 162.12486049352245,
+        "y": 97.16624659457915,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.8333333320000023,
+        "hp": 92
+      },
+      {
+        "x": 162.2414011134032,
+        "y": 101.24495341259949,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.8166666653000023,
+        "hp": 92
+      },
+      {
+        "x": 160.55793697158404,
+        "y": 104.55233816985726,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.7999999986000024,
+        "hp": 92
+      },
+      {
+        "x": 158.17236238296599,
+        "y": 106.3892700156072,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.7833333319000024,
+        "hp": 92
+      },
+      {
+        "x": 156.26080095448515,
+        "y": 106.96910509006634,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.7666666652000025,
+        "hp": 92
+      },
+      {
+        "x": 155.53090089567547,
+        "y": 106.93822201928965,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.7499999985000025,
+        "hp": 92
+      },
+      {
+        "x": 156.19812909848187,
+        "y": 106.67408371686031,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.7333333318000026,
+        "hp": 92
+      },
+      {
+        "x": 158.08453617987362,
+        "y": 105.89627584107075,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.7166666651000027,
+        "hp": 92
+      },
+      {
+        "x": 160.47346343040192,
+        "y": 103.9274239877946,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.6999999984000027,
+        "hp": 92
+      },
+      {
+        "x": 162.1139771546332,
+        "y": 100.51443154166076,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.6833333317000028,
+        "hp": 92
+      },
+      {
+        "x": 161.88946322848997,
+        "y": 96.41107065816227,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.6666666650000028,
+        "hp": 92
+      },
+      {
+        "x": 159.667785649126,
+        "y": 92.98855992420438,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.6499999983000029,
+        "hp": 92
+      },
+      {
+        "x": 156.403193850729,
+        "y": 91.22354271195474,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.6333333316000029,
+        "hp": 92
+      },
+      {
+        "x": 153.39637997092453,
+        "y": 91.06748210756912,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.616666664900003,
+        "hp": 92
+      },
+      {
+        "x": 151.49392203922494,
+        "y": 91.67652195365856,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.599999998200003,
+        "hp": 92
+      },
+      {
+        "x": 150.91084927448057,
+        "y": 92.11667416790615,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.5833333315000031,
+        "hp": 92
+      },
+      {
+        "x": 151.60998575639536,
+        "y": 91.9549004474733,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.5666666648000032,
+        "hp": 92
+      },
+      {
+        "x": 153.60423553753802,
+        "y": 91.52306172973155,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.5499999981000032,
+        "hp": 92
+      },
+      {
+        "x": 156.68876703129564,
+        "y": 91.7857718385371,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.5333333314000033,
+        "hp": 92
+      },
+      {
+        "x": 159.97802344923994,
+        "y": 93.66209670650417,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.5166666647000033,
+        "hp": 92
+      },
+      {
+        "x": 162.12486054128652,
+        "y": 97.16624675568616,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.49999999800000333,
+        "hp": 92
+      },
+      {
+        "x": 162.24140107671016,
+        "y": 101.24495356809189,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.48333333130000333,
+        "hp": 92
+      },
+      {
+        "x": 160.55793688153682,
+        "y": 104.55233827411465,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.46666666460000333,
+        "hp": 92
+      },
+      {
+        "x": 158.172362290402,
+        "y": 106.38927006010834,
+        "state": "chase",
+        "st": -2.999999970665357e-10,
+        "cd": 0.44999999790000333,
+        "hp": 92
+      }
+    ],
+    "archerTrace": [
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.5,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.4833333333,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.4666666666,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.4499999999,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.4333333332,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.4166666665,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.3999999998,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.3833333331,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.3666666664,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.3499999997,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.333333333,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.3166666663,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.2999999996,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.2833333329,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.2666666662,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.24999999950000001,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.23333333280000002,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.21666666610000002,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.19999999940000002,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.18333333270000002,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.16666666600000002,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.14999999930000002,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.13333333260000002,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.11666666590000002,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.09999999920000002,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.08333333250000002,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.06666666580000002,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.049999999100000025,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.033333332400000026,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "windup",
+        "st": 0.016666665700000027,
+        "cd": 0,
+        "hp": 100,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 276,
+        "y": 100.7500000015,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.4,
+        "hp": 100,
+        "pCount": 1,
+        "px": 265.25022467811516,
+        "py": 100.68049714367639,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.9951509634004,
+        "y": 101.49998432739892,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.3833333333,
+        "hp": 100,
+        "pCount": 1,
+        "px": 262.5002821498191,
+        "py": 100.66271734281133,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.985453194237,
+        "y": 102.24992162846031,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.3666666666,
+        "hp": 100,
+        "pCount": 1,
+        "px": 259.75033962152304,
+        "py": 100.64493754194628,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.9709071991962,
+        "y": 102.99978055937883,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.3499999999,
+        "hp": 100,
+        "pCount": 1,
+        "px": 257.000397093227,
+        "py": 100.62715774108122,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.95151368757314,
+        "y": 103.74952978008996,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.3333333332,
+        "hp": 100,
+        "pCount": 1,
+        "px": 254.25045456493095,
+        "py": 100.60937794021616,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.9272735712208,
+        "y": 104.49913795707926,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.3166666665,
+        "hp": 100,
+        "pCount": 1,
+        "px": 251.50051203663492,
+        "py": 100.5915981393511,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.8981879644904,
+        "y": 105.2485737646913,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.2999999998000002,
+        "hp": 100,
+        "pCount": 1,
+        "px": 248.75056950833888,
+        "py": 100.57381833848605,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.864258184164,
+        "y": 105.99780588643796,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.2833333331000003,
+        "hp": 100,
+        "pCount": 1,
+        "px": 246.00062698004285,
+        "py": 100.55603853762099,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.82548574937823,
+        "y": 106.74680301630615,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.2666666664000004,
+        "hp": 100,
+        "pCount": 1,
+        "px": 243.25068445174682,
+        "py": 100.53825873675594,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.78187238153964,
+        "y": 107.49553386006495,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.2499999997000004,
+        "hp": 100,
+        "pCount": 1,
+        "px": 240.5007419234508,
+        "py": 100.52047893589088,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.7334200042316,
+        "y": 108.24396713657208,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.2333333330000005,
+        "hp": 100,
+        "pCount": 1,
+        "px": 237.75079939515476,
+        "py": 100.50269913502582,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.680130743113,
+        "y": 108.99207157907956,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.2166666663000005,
+        "hp": 100,
+        "pCount": 1,
+        "px": 235.00085686685873,
+        "py": 100.48491933416076,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.6220069258081,
+        "y": 109.73981593653865,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.1999999996000006,
+        "hp": 100,
+        "pCount": 1,
+        "px": 232.2509143385627,
+        "py": 100.46713953329571,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.55905108178814,
+        "y": 110.48716897490388,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.1833333329000006,
+        "hp": 100,
+        "pCount": 1,
+        "px": 229.50097181026666,
+        "py": 100.44935973243065,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.491265942245,
+        "y": 111.23409947843625,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.1666666662000007,
+        "hp": 100,
+        "pCount": 1,
+        "px": 226.75102928197063,
+        "py": 100.4315799315656,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.41865443995545,
+        "y": 111.9805762510054,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.1499999995000008,
+        "hp": 100,
+        "pCount": 1,
+        "px": 224.0010867536746,
+        "py": 100.41380013070054,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.3412197091381,
+        "y": 112.72656811739085,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.133333332800001,
+        "hp": 100,
+        "pCount": 1,
+        "px": 221.25114422537857,
+        "py": 100.39602032983548,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.258965085301,
+        "y": 113.47204392458208,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.116666666100001,
+        "hp": 100,
+        "pCount": 1,
+        "px": 218.50120169708254,
+        "py": 100.37824052897042,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.1718941050816,
+        "y": 114.21697254307759,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.099999999400001,
+        "hp": 100,
+        "pCount": 1,
+        "px": 215.7512591687865,
+        "py": 100.36046072810537,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 275.0800105060779,
+        "y": 114.96132286818272,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.083333332700001,
+        "hp": 100,
+        "pCount": 1,
+        "px": 213.00131664049047,
+        "py": 100.34268092724031,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 274.98331822667126,
+        "y": 115.70506382130628,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.066666666000001,
+        "hp": 100,
+        "pCount": 1,
+        "px": 210.25137411219444,
+        "py": 100.32490112637525,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 274.88182140584115,
+        "y": 116.44816435125588,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.049999999300001,
+        "hp": 100,
+        "pCount": 1,
+        "px": 207.5014315838984,
+        "py": 100.3071213255102,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 274.7755243829711,
+        "y": 117.19059343553194,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.033333332600001,
+        "hp": 100,
+        "pCount": 1,
+        "px": 204.75148905560238,
+        "py": 100.28934152464514,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 274.6644316976469,
+        "y": 117.93232008162026,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 2.016666665900001,
+        "hp": 100,
+        "pCount": 1,
+        "px": 202.00154652730635,
+        "py": 100.27156172378008,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 274.54854808944555,
+        "y": 118.6733133282833,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.9999999992000013,
+        "hp": 100,
+        "pCount": 1,
+        "px": 199.2516039990103,
+        "py": 100.25378192291502,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 274.427878497717,
+        "y": 119.41354224684976,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.9833333325000013,
+        "hp": 100,
+        "pCount": 1,
+        "px": 196.50166147071428,
+        "py": 100.23600212204997,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 274.30242806135686,
+        "y": 120.15297594250275,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.9666666658000014,
+        "hp": 100,
+        "pCount": 1,
+        "px": 193.75171894241825,
+        "py": 100.21822232118491,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 274.17220211857085,
+        "y": 120.89158355556634,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.9499999991000014,
+        "hp": 100,
+        "pCount": 1,
+        "px": 191.00177641412222,
+        "py": 100.20044252031985,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 274.03720620663125,
+        "y": 121.6293342627904,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.9333333324000015,
+        "hp": 100,
+        "pCount": 1,
+        "px": 188.2518338858262,
+        "py": 100.1826627194548,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 273.89744606162486,
+        "y": 122.36619727863376,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.9166666657000015,
+        "hp": 100,
+        "pCount": 1,
+        "px": 185.50189135753016,
+        "py": 100.16488291858974,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 273.75292761819276,
+        "y": 123.10214185654569,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.8999999990000016,
+        "hp": 100,
+        "pCount": 1,
+        "px": 182.75194882923412,
+        "py": 100.14710311772468,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 273.60365700926184,
+        "y": 123.83713729024537,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.8833333323000017,
+        "hp": 100,
+        "pCount": 1,
+        "px": 180.0020063009381,
+        "py": 100.12932331685963,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 273.44964056576805,
+        "y": 124.57115291499971,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.8666666656000017,
+        "hp": 100,
+        "pCount": 1,
+        "px": 177.25206377264206,
+        "py": 100.11154351599457,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 273.2908848163715,
+        "y": 125.30415810889913,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.8499999989000018,
+        "hp": 100,
+        "pCount": 1,
+        "px": 174.50212124434603,
+        "py": 100.09376371512951,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 273.1273964871631,
+        "y": 126.03612229413135,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.8333333322000018,
+        "hp": 100,
+        "pCount": 1,
+        "px": 171.75217871605,
+        "py": 100.07598391426446,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 272.9591825013635,
+        "y": 126.76701493825318,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.8166666655000019,
+        "hp": 100,
+        "pCount": 1,
+        "px": 169.00223618775397,
+        "py": 100.0582041133994,
+        "pvx": -164.99655136776911,
+        "pvy": -1.066788049770012,
+        "pdmg": 10
+      },
+      {
+        "x": 272.7862499790133,
+        "y": 127.49680555546033,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.799999998800002,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 272.6168847126409,
+        "y": 128.22743227875793,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.783333332100002,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 272.44302881432725,
+        "y": 128.95700347396203,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.766666665400002,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 272.2646889459604,
+        "y": 129.68549156144246,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.7499999987000021,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 272.08187193867207,
+        "y": 130.41286900410626,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.7333333320000022,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 271.89458479256325,
+        "y": 131.13910830843537,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.7166666653000022,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 271.7028346764234,
+        "y": 131.86418202552235,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.6999999986000023,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 271.5066289274433,
+        "y": 132.58806275210455,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.6833333319000023,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 271.30597505092175,
+        "y": 133.3107231315961,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.6666666652000024,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 271.1008807199657,
+        "y": 134.03213585511827,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.6499999985000025,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 270.8913537751842,
+        "y": 134.75227366252776,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.6333333318000025,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 270.6774022243761,
+        "y": 135.47110934344295,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.6166666651000026,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 270.4590342422114,
+        "y": 136.1886157382683,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.5999999984000026,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 270.2362581699062,
+        "y": 136.90476573921663,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.5833333317000027,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 270.00908251489176,
+        "y": 137.6195322913291,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.5666666650000027,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 269.77751595047704,
+        "y": 138.33288839349348,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.5499999983000028,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 269.54156731550495,
+        "y": 139.04480709945983,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.5333333316000028,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 269.3012456140026,
+        "y": 139.7552615188542,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.516666664900003,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 269.05656001482527,
+        "y": 140.4642248181901,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.499999998200003,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 268.80751985129416,
+        "y": 141.1716702218775,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.483333331500003,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 268.554134620828,
+        "y": 141.87757101322964,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.466666664800003,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 268.29641398456846,
+        "y": 142.5819005354676,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.4499999981000031,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 268.03436776699954,
+        "y": 143.28463219272223,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.4333333314000032,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 267.7680059555607,
+        "y": 143.98573945103368,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.4166666647000032,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 267.49733870025386,
+        "y": 144.6851958393487,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.3999999980000033,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 267.22237631324464,
+        "y": 145.3829749505151,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.3833333313000034,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 266.94312926845697,
+        "y": 146.07905044227397,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.3666666646000034,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 266.6596082011621,
+        "y": 146.77339603824902,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.3499999979000035,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 266.37182390756135,
+        "y": 147.4659855289336,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.3333333312000035,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 266.07978734436296,
+        "y": 148.15679277267475,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.3166666645000036,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 265.78350962835276,
+        "y": 148.84579169665489,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.2999999978000036,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 265.483002035959,
+        "y": 149.5329562978704,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.2833333311000037,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 265.1782760028111,
+        "y": 150.2182606441079,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.2666666644000038,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 264.8693431232927,
+        "y": 150.90167887491714,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.2499999977000038,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 264.5562151500882,
+        "y": 151.5831852025817,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.2333333310000039,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 264.238903993724,
+        "y": 152.26275391308624,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.216666664300004,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 263.9174217221036,
+        "y": 152.94035936708124,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.199999997600004,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 263.59178056003657,
+        "y": 153.61597600084454,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.183333330900004,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 263.2619928887621,
+        "y": 154.28957832724,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.166666664200004,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 262.92807124546647,
+        "y": 154.96114093667322,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.1499999975000041,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 262.59002832279447,
+        "y": 155.63063849804396,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.1333333308000042,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 262.24787696835557,
+        "y": 156.2980457596958,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.1166666641000043,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 261.9016301842237,
+        "y": 156.96333755036238,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.0999999974000043,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 261.5513011264317,
+        "y": 157.6264887801106,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.0833333307000044,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 261.1969031044599,
+        "y": 157.6264887801106,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.0666666640000044,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 261.55221016289215,
+        "y": 156.9659913187391,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.0499999973000045,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 261.9034408712896,
+        "y": 156.3033171969201,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.0333333306000045,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 262.2505819734511,
+        "y": 155.6384916126951,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 1.0166666639000046,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 262.5936203691759,
+        "y": 154.97153984434257,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.9999999972000047,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 262.93254311474595,
+        "y": 154.30248724941058,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.9833333305000047,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 263.26733742340264,
+        "y": 153.63135926374682,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.9666666638000048,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 263.59799066581706,
+        "y": 152.95818140052577,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.9499999971000048,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 263.92449037055445,
+        "y": 152.28297924927298,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.9333333304000049,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 264.2468242245326,
+        "y": 151.60577847488653,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.9166666637000049,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 264.56498007347403,
+        "y": 150.92660481665592,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.899999997000005,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 264.87894592235244,
+        "y": 150.2454840872782,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.883333330300005,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 265.18870993583243,
+        "y": 149.56244217187125,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.8666666636000051,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 265.49426043870386,
+        "y": 148.87750502698492,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.8499999969000052,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 265.79558591630934,
+        "y": 148.19069867960903,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.8333333302000052,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 266.09267501496623,
+        "y": 147.50204922617917,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.8166666635000053,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 266.385516542382,
+        "y": 146.81158283157998,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.7999999968000053,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 266.67409946806356,
+        "y": 146.1193257281458,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.7833333301000054,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 266.95841292372063,
+        "y": 145.42530421465912,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.7666666634000054,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 267.23844620366236,
+        "y": 144.7295446553464,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.7499999967000055,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 267.5141887651884,
+        "y": 144.03207347887164,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.7333333300000056,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 267.78563022897316,
+        "y": 143.33291717732786,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.7166666633000056,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 268.0527603794441,
+        "y": 142.63210230522586,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.6999999966000057,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 268.31556916515393,
+        "y": 141.92965547848112,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.6833333299000057,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 268.57404669914587,
+        "y": 141.22560337339837,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.6666666632000058,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 268.8281832593135,
+        "y": 140.519972725654,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.6499999965000058,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 269.07796928875376,
+        "y": 139.8127903292763,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.6333333298000059,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 269.3233953961136,
+        "y": 139.10408303562386,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.616666663100006,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 269.56445235593065,
+        "y": 138.3938777523615,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.599999996400006,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 269.80113110896735,
+        "y": 137.68220144243472,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.5833333297000061,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 270.0334227625386,
+        "y": 136.96908112304175,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.5666666630000061,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 270.26131859083335,
+        "y": 136.25454386460393,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.5499999963000062,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 270.48481003522966,
+        "y": 135.5386167897341,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.5333333296000062,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 270.70388870460323,
+        "y": 134.82132707220325,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.5166666629000063,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 270.91854637562994,
+        "y": 134.1027019359052,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.4999999962000063,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 271.1287749930815,
+        "y": 133.3827686538197,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.4833333295000063,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 271.3345666701151,
+        "y": 132.66155454697372,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.4666666628000063,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 271.53591368855655,
+        "y": 131.93908698340095,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.4499999961000063,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 271.7328084991765,
+        "y": 131.21539337709996,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.4333333294000063,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      },
+      {
+        "x": 271.925243721961,
+        "y": 130.49050118699037,
+        "state": "chase",
+        "st": -9.999999717180685e-10,
+        "cd": 0.4166666627000063,
+        "hp": 90,
+        "pCount": 0,
+        "px": null,
+        "py": null,
+        "pvx": null,
+        "pvy": null,
+        "pdmg": null
+      }
+    ],
+    "killLoop": {
+      "targetId": 11,
+      "attempts": 2,
+      "killed": {
+        "kills": 1,
+        "xpCollected": 4,
+        "goldCollected": 1,
+        "roomClear": false
+      },
+      "after": {
+        "kills": 1,
+        "xpCollected": 4,
+        "goldCollected": 1,
+        "roomClear": false,
+        "pickups": 0,
+        "xp": 4,
+        "gold": 1,
+        "aliveEnemies": 0,
+        "damageTaken": 12,
+        "hp": 88
+      }
+    },
+    "layout_375x667": {
+      "rects": {
+        "joystick-base": {
+          "left": 4.5,
+          "top": 472.25,
+          "right": 100.5,
+          "bottom": 568.25,
+          "width": 96,
+          "height": 96,
+          "visible": true
+        },
+        "btn-attack": {
+          "left": 307,
+          "top": 488.25,
+          "right": 371,
+          "bottom": 552.25,
+          "width": 64,
+          "height": 64,
+          "visible": true
+        },
+        "btn-dash": {
+          "left": 235,
+          "top": 528.265625,
+          "right": 299,
+          "bottom": 592.265625,
+          "width": 64,
+          "height": 64,
+          "visible": true
+        },
+        "btn-touch-toggle": {
+          "left": 6,
+          "top": 6,
+          "right": 83.125,
+          "bottom": 32,
+          "width": 77.125,
+          "height": 26,
+          "visible": true
+        },
+        "btn-restart": {
+          "left": 87.125,
+          "top": 6,
+          "right": 125.125,
+          "bottom": 32,
+          "width": 38,
+          "height": 26,
+          "visible": true
+        },
+        "canvas": {
+          "left": 27.5,
+          "top": 243.5,
+          "right": 347.5,
+          "bottom": 423.5,
+          "width": 320,
+          "height": 180,
+          "visible": true
+        }
+      },
+      "vw": 375,
+      "vh": 667
+    },
+    "layout_320x568": {
+      "rects": {
+        "joystick-base": {
+          "left": 4,
+          "top": 395.03125,
+          "right": 100,
+          "bottom": 491.03125,
+          "width": 96,
+          "height": 96,
+          "visible": true
+        },
+        "btn-attack": {
+          "left": 252,
+          "top": 411.03125,
+          "right": 316,
+          "bottom": 475.03125,
+          "width": 64,
+          "height": 64,
+          "visible": true
+        },
+        "btn-dash": {
+          "left": 180,
+          "top": 445.109375,
+          "right": 244,
+          "bottom": 509.109375,
+          "width": 64,
+          "height": 64,
+          "visible": true
+        },
+        "btn-touch-toggle": {
+          "left": 6,
+          "top": 6,
+          "right": 83.125,
+          "bottom": 32,
+          "width": 77.125,
+          "height": 26,
+          "visible": true
+        },
+        "btn-restart": {
+          "left": 87.125,
+          "top": 6,
+          "right": 125.125,
+          "bottom": 32,
+          "width": 38,
+          "height": 26,
+          "visible": true
+        },
+        "canvas": {
+          "left": 4,
+          "top": 196.5,
+          "right": 316,
+          "bottom": 371.5,
+          "width": 312,
+          "height": 175,
+          "visible": true
+        }
+      },
+      "vw": 320,
+      "vh": 568
+    },
+    "layout_844x390": {
+      "rects": {
+        "joystick-base": {
+          "left": 70.15625,
+          "top": 256.1875,
+          "right": 166.15625,
+          "bottom": 352.1875,
+          "width": 96,
+          "height": 96,
+          "visible": true
+        },
+        "btn-attack": {
+          "left": 710.71875,
+          "top": 272.1875,
+          "right": 774.71875,
+          "bottom": 336.1875,
+          "width": 64,
+          "height": 64,
+          "visible": true
+        },
+        "btn-dash": {
+          "left": 601,
+          "top": 295.59375,
+          "right": 665,
+          "bottom": 359.59375,
+          "width": 64,
+          "height": 64,
+          "visible": true
+        },
+        "btn-touch-toggle": {
+          "left": 6,
+          "top": 6,
+          "right": 83.125,
+          "bottom": 32,
+          "width": 77.125,
+          "height": 26,
+          "visible": true
+        },
+        "btn-restart": {
+          "left": 87.125,
+          "top": 6,
+          "right": 125.125,
+          "bottom": 32,
+          "width": 38,
+          "height": 26,
+          "visible": true
+        },
+        "canvas": {
+          "left": 102,
+          "top": 15,
+          "right": 742,
+          "bottom": 375,
+          "width": 640,
+          "height": 360,
+          "visible": true
+        }
+      },
+      "vw": 844,
+      "vh": 390
+    }
+  },
+  "screenshots": [
+    "C:\\Users\\29221\\works\\game\\artifacts\\desktop-1280x800.png",
+    "C:\\Users\\29221\\works\\game\\artifacts\\mobile-375x667.png",
+    "C:\\Users\\29221\\works\\game\\artifacts\\mobile-320x568.png",
+    "C:\\Users\\29221\\works\\game\\artifacts\\mobile-844x390.png"
+  ],
+  "finishedAt": "2026-12-26T11:50:43.349Z",
+  "result": "PASS"
+}

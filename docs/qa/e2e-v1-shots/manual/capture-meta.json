@@ -1,0 +1,45 @@
+{
+  "rect": {
+    "left": 160,
+    "top": 90,
+    "width": 960,
+    "height": 540,
+    "screenX": 10,
+    "screenY": 10,
+    "outerW": 1296,
+    "outerH": 808,
+    "innerW": 1280,
+    "innerH": 720,
+    "dpr": 1.0000000298023224
+  },
+  "walkEnd": {
+    "x": 90.01633885289392,
+    "y": 88,
+    "cfg": 0.12,
+    "flow": "playing"
+  },
+  "enemyEnd": {
+    "player": {
+      "x": 60,
+      "y": 88,
+      "hp": 100
+    },
+    "enemies": [
+      {
+        "typeId": "slime",
+        "x": 230.833333315,
+        "y": 88,
+        "state": "chase"
+      }
+    ],
+    "cfg": 0.3
+  },
+  "doneA": {
+    "code": 0,
+    "stderr": ""
+  },
+  "doneB": {
+    "code": 0,
+    "stderr": ""
+  }
+}

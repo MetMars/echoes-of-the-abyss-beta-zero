@@ -1,0 +1,440 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "browser": "159.0.4402.78",
+  "startedAt": "2026-12-26T11:59:47.653Z",
+  "criteriaCount": 12,
+  "measurements": [
+    {
+      "key": "slimeLungeTriggerPx",
+      "designValue": 48,
+      "value": 47.9531,
+      "unit": "px",
+      "verdict": "通过",
+      "passBand": {
+        "min": 47.5,
+        "max": 48.5,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 40,
+        "max": 56,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "auto_headless",
+      "details": {
+        "dCrit": 47.953125,
+        "notrig": 48,
+        "trig": 47.90625,
+        "nearStrictLt": true,
+        "windupTicks": 24,
+        "windupMovePx": 0,
+        "discarded": 0
+      }
+    },
+    {
+      "key": "batSineAmplitudePx",
+      "designValue": 12,
+      "value": 11.9798,
+      "unit": "px",
+      "verdict": "通过",
+      "passBand": {
+        "min": 10.5,
+        "max": 13.5,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 8,
+        "max": 14,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "auto_headless",
+      "details": {
+        "chaseTicks": 71,
+        "amp": 11.979827549289354,
+        "freq": 3.171534605779835,
+        "crosses": 8,
+        "gapSamples": 7,
+        "gapMed": 9.459143200054545,
+        "maxStep": 3.969599614852392
+      }
+    },
+    {
+      "key": "batSineFreqHz",
+      "designValue": 3,
+      "value": 3.1715,
+      "unit": "Hz",
+      "verdict": "通过",
+      "passBand": {
+        "min": 2.6,
+        "max": 3.4,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 2.2,
+        "max": 3.8,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "auto_headless",
+      "details": {
+        "chaseTicks": 71,
+        "amp": 11.979827549289354,
+        "freq": 3.171534605779835,
+        "crosses": 8,
+        "gapSamples": 7,
+        "gapMed": 9.459143200054545,
+        "maxStep": 3.969599614852392
+      }
+    },
+    {
+      "key": "meleeWindupSec",
+      "designValue": 0,
+      "value": 0,
+      "unit": "s",
+      "verdict": "通过",
+      "passBand": {
+        "min": 0,
+        "max": 0,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 0,
+        "max": 0,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "auto_headless",
+      "details": {
+        "trials": [
+          {
+            "dTicks": 0,
+            "windupAt0": 0
+          },
+          {
+            "dTicks": 0,
+            "windupAt0": 0
+          },
+          {
+            "dTicks": 0,
+            "windupAt0": 0
+          },
+          {
+            "dTicks": 0,
+            "windupAt0": 0
+          },
+          {
+            "dTicks": 0,
+            "windupAt0": 0
+          }
+        ],
+        "maxDTicks": 0
+      }
+    },
+    {
+      "key": "meleeSlashEffectSec",
+      "designValue": 0.12,
+      "value": 0.12,
+      "unit": "s",
+      "verdict": "通过",
+      "passBand": {
+        "min": 0.119999,
+        "max": 0.120001,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 0.1,
+        "max": 0.14,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "auto_headless",
+      "details": {
+        "L": 0.12,
+        "Nslash": 8,
+        "N1": 2,
+        "N2": 2,
+        "N3": 4,
+        "zeroTick": 8
+      }
+    },
+    {
+      "key": "knockbackDurationSec",
+      "designValue": 0.12,
+      "value": 0.1,
+      "unit": "s",
+      "verdict": "通过",
+      "passBand": {
+        "min": 0.1,
+        "max": 0.15,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 0.08,
+        "max": 0.2,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "auto_headless",
+      "details": {
+        "Teff": 0.1,
+        "kLast": 6,
+        "Dmax": 4.14814814607405,
+        "ctrl0": 179.0833333315,
+        "hit0": 180.4166666675,
+        "D": [
+          0,
+          1.148,
+          2.111,
+          2.889,
+          3.481,
+          3.889,
+          4.111,
+          4.148,
+          4.148,
+          4.148,
+          4.148,
+          4.148,
+          4.148,
+          4.148,
+          4.148,
+          4.148
+        ],
+        "cfg": 0.12
+      }
+    },
+    {
+      "key": "meleeComboResetSec",
+      "designValue": 1,
+      "value": 0.9917,
+      "unit": "s",
+      "verdict": "通过",
+      "passBand": {
+        "min": 0.9666666666666667,
+        "max": 1.0333333333333334,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 0.8,
+        "max": 1.2,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "auto_headless",
+      "details": {
+        "kc": 59,
+        "Test": 0.9916666666666667,
+        "multBefore": 1.3,
+        "multAt": 1
+      }
+    },
+    {
+      "key": "projectileRadiusPx",
+      "designValue": 3,
+      "value": 2.875,
+      "unit": "px",
+      "verdict": "通过",
+      "passBand": {
+        "min": 2.75,
+        "max": 3.25,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 2,
+        "max": 4,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "auto_headless",
+      "details": {
+        "trials": 25,
+        "valid": 25,
+        "discarded": 0,
+        "dHitMax": 7.75,
+        "dMissMin": 8,
+        "DhitEst": 7.875,
+        "rEst": 2.875,
+        "monotone": true,
+        "cfg": 3
+      }
+    },
+    {
+      "key": "swordWaveSpeedPx",
+      "designValue": 330,
+      "value": 330,
+      "unit": "px/s",
+      "verdict": "通过",
+      "passBand": {
+        "min": 324,
+        "max": 336,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 262,
+        "max": 359,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "auto_headless",
+      "details": {
+        "cfg": 330,
+        "granted": true,
+        "v": 330,
+        "sMed": 5.500000010999997,
+        "sMax": 5.500000010999997,
+        "Nstep": 19,
+        "Samples": 19,
+        "first": {
+          "x": 66.22336912939926,
+          "y": 100,
+          "vx": 330,
+          "vy": 0
+        },
+        "last": {
+          "x": 165.2233693273992,
+          "y": 100,
+          "vx": 330,
+          "vy": 0
+        }
+      }
+    },
+    {
+      "key": "heroIdleFrameSec",
+      "designValue": 0.5,
+      "value": 0.5,
+      "unit": "s",
+      "verdict": "通过",
+      "passBand": {
+        "min": 0.48333333333333334,
+        "max": 0.5166666666666666,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 0.45,
+        "max": 0.6,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "auto_headless",
+      "details": {
+        "changes": 4,
+        "medTicks": 30,
+        "T": 0.5,
+        "inBandRatio": 1,
+        "gaps": [
+          30,
+          30,
+          30,
+          30
+        ],
+        "canvas": "320x180",
+        "cfg": 0.5
+      }
+    },
+    {
+      "key": "heroWalkFrameSec",
+      "designValue": 0.12,
+      "value": 0.12,
+      "unit": "s",
+      "verdict": "需人工试玩",
+      "passBand": {
+        "min": 0.115,
+        "max": 0.125,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 0.1,
+        "max": 0.13,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "manual_playtest",
+      "details": {
+        "loadedValue": 0.12,
+        "designValue": 0.12,
+        "passBand": {
+          "min": 0.115,
+          "max": 0.125,
+          "minInclusive": true,
+          "maxInclusive": true
+        },
+        "tuneRange": {
+          "min": 0.1,
+          "max": 0.13,
+          "minInclusive": true,
+          "maxInclusive": true
+        },
+        "reason": "按 #17 判据文档标记为 manual_playtest，须由 60 fps 实机录屏拆帧人工观察，自动脚本不预设结论"
+      }
+    },
+    {
+      "key": "enemyFrameSec",
+      "designValue": 0.3,
+      "value": 0.3,
+      "unit": "s",
+      "verdict": "需人工试玩",
+      "passBand": {
+        "min": 0.2833333333333333,
+        "max": 0.31666666666666665,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "tuneRange": {
+        "min": 0.25,
+        "max": 0.35,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "automation": "manual_playtest",
+      "details": {
+        "loadedValue": 0.3,
+        "designValue": 0.3,
+        "passBand": {
+          "min": 0.2833333333333333,
+          "max": 0.31666666666666665,
+          "minInclusive": true,
+          "maxInclusive": true
+        },
+        "tuneRange": {
+          "min": 0.25,
+          "max": 0.35,
+          "minInclusive": true,
+          "maxInclusive": true
+        },
+        "reason": "按 #17 判据文档标记为 manual_playtest，须由 60 fps 实机录屏拆帧人工观察，自动脚本不预设结论"
+      }
+    }
+  ],
+  "errors": [],
+  "loadedParams": {
+    "slimeLungeTriggerPx": 48,
+    "batSineAmplitudePx": 12,
+    "batSineFreqHz": 3,
+    "meleeWindupSec": 0,
+    "meleeSlashEffectSec": 0.12,
+    "knockbackDurationSec": 0.12,
+    "meleeComboResetSec": 1,
+    "projectileRadiusPx": 3,
+    "swordWaveSpeedPx": 330,
+    "heroIdleFrameSec": 0.5,
+    "heroWalkFrameSec": 0.12,
+    "enemyFrameSec": 0.3
+  },
+  "finishedAt": "2026-12-26T11:59:50.047Z",
+  "passCount": 10,
+  "tuneCount": 0,
+  "redesignCount": 0,
+  "manualCount": 2
+}

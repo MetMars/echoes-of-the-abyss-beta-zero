@@ -1,0 +1,266 @@
+{
+  "addendum2Schema": "eota.tuning-addendum/2.0",
+  "addendum2Title": "数值增补二：剑气波飞行速度 swordWaveSpeedPx 的设计定值（#13）",
+  "addendum2Status": "design-fixed-pending-acceptance",
+  "addendum2Purpose": "为 #6 新增、设计文档没有直接来源的 swordWaveSpeedPx 给出设计定值；只增不改，不改任何已验收文件，不改程序。",
+  "addendum2FrozenTarget": {
+    "frozenPath": "docs/design/tuning-v0.1.json",
+    "frozenBytes": 19186,
+    "frozenSha256": "9afa735b385ab7affe2db6d19697b4fa1c681c465d349ed8457603edf339229d",
+    "frozenReadOnly": true
+  },
+  "addendum2Conventions": [
+    "数值单位与坐标口径沿用 docs/design/core-loop-and-numbers.md:27：px/s，逻辑像素，固定步长 dt=1/60 s。",
+    "只增不改：本增补不修改 tuning-v0.1.json 与第一份增补 tuning-v0.1-addendum.json 的任何内容，也不修改任何其它已验收文件。",
+    "entryValue 是设计定值；entryIsSuggested=true 表示它是建议初值，尚未经实机试玩校准；entryNeedsPlaytest=true 表示需要实机调校。",
+    "entryLegacyProgramValue 只记录程序当前实现值作对照，不是设计定值。",
+    "entryEvidence 的每一条都是 文件 + 行号 + 原文引文，由 docs/design/tools/verify_tuning_addendum_2.py 逐行回读核对子串是否命中。",
+    "本增补的键名在任何层级都不与 tuning-v0.1.json 及第一份增补的键重名（校验脚本第 [6] 段）。"
+  ],
+  "addendum2Triage": {
+    "suggestedKeys": [
+      "swordWaveSpeedPx"
+    ],
+    "runtimeTuningKeys": [
+      "swordWaveSpeedPx"
+    ],
+    "keptLegacyKeys": [],
+    "triageNote": "本卡 1 项条目由已验收约束推导出设计定值 330 px/s，属建议值且需实机调校；没有因缺设计依据只能沿用程序当前值的条目。程序现行值 360 px/s 只记在 entryLegacyProgramValue 作对照。"
+  },
+  "addendum2Entries": [
+    {
+      "entryKey": "swordWaveSpeedPx",
+      "entryName": "剑气波飞行速度",
+      "entryGroup": "blessing.spawnWaveProjectile",
+      "entryValue": 330,
+      "entryUnit": "px/s",
+      "entryValueLabel": "330 px/s",
+      "entryDataType": "number",
+      "entryTunability": "T",
+      "entryKind": "derived_design_value",
+      "entryRelation": "new_field",
+      "entryRelationNote": "新增字段：content-f1.json 的 r_sword_wave.effects[0]（op=spawnWaveProjectile）只有 rangePx=110、widthPx=18、pierce=1、damageRatioByStar=[0.65, 1.0]，没有速度字段；本项补在剑气的效果参数里，与 rangePx 一起决定存活期 = rangePx ÷ speed = 110 ÷ 330 = 0.3333 s（20 tick）。射程仍严格由 rangePx 给定的 110 px 决定，不改任何现有字段。",
+      "entryLinkedKeys": [
+        "r_sword_wave",
+        "rangePx",
+        "widthPx",
+        "pierce",
+        "damageRatioByStar"
+      ],
+      "entryBasis": "已验收原文的约束推导：docs/design/core-loop-and-numbers.md:227 给 r_sword_wave 的射程 **110 px**、宽 **18 px**、穿透 **1** 个敌人；:27 的 C 级结构约束「最快移动体单步位移 `< 6 px`」与固定时间步 dt = 1/60 s；:341 长剑攻击间隔 **0.42 s**；:342 短弓箭速 **320 px/s**、:343 法杖弹速 **240 px/s** 作为档位参照。设计定值 330 px/s 取在上下界之间（<6 px × 60 Hz = 360 px/s 的硬上限，110 px ÷ 0.42 s ≈ 261.9 px/s 的节奏下界），恰为 20 tick 飞完 110 px。原文没有直接写出剑气波速度这个数字，330 是推导出的建议初值，不是原文引文。",
+      "entryUsage": "用于 r_sword_wave 的 spawnWaveProjectile 效果：每次近战挥砍生成一道剑气波，飞行速度取本值 330 px/s，存活期 = rangePx ÷ speed = 110 ÷ 330 = 0.3333 s（20 tick），射程仍严格是 rangePx 的 110 px。程序当前在 game/src/game/tuning.ts:150 用 PATTERN_PARAMS.swordWaveSpeedPx = 360，并在 game/src/game/scene.ts:1131 读取、:1141 以 range / speed 算存活期；本卡不改程序，改读与改值由后续卡决定。",
+      "entryCodeSpot": "game/src/game/tuning.ts:150（PATTERN_PARAMS.swordWaveSpeedPx，当前 360）；读取处 game/src/game/scene.ts:1131，存活期 game/src/game/scene.ts:1141",
+      "entryReadmeSpot": "game/README.md:154（§8.2 表新增行）、game/README.md:240（§9.3 缺口清单）",
+      "entryLegacyProgramValue": 360,
+      "entryIsSuggested": true,
+      "entryNeedsPlaytest": true,
+      "entrySuggestedBounds": {
+        "entryMinInclusive": 262,
+        "entryMaxExclusive": 360,
+        "entryBoundsNote": "下界 110 ÷ 0.42 ≈ 261.9 px/s（长剑一刀的 0.42 s 内飞完射程）；上界 6 px × 60 Hz = 360 px/s 且必须严格小于。建议定值 330 px/s，可在此区间内按实机手感微调。"
+      },
+      "entryDerived": {
+        "derivedStepPxAt60Hz": 5.5,
+        "derivedLifetimeSec": 0.333333,
+        "derivedLifetimeTicks": 20,
+        "derivedWidthSweepSec": 0.054545
+      },
+      "entryDerivation": [
+        "上界（来自 C 级结构约束 core-loop-and-numbers.md:27）：单步位移 < 6 px，dt = 1/60 s → 速度 < 6 × 60 = 360 px/s。程序现值 360 px/s 的单步位移正好 6.0 px，不满足「小于 6 px」，所以 360 不能作为设计定值。",
+        "下界（来自长剑攻击节奏 core-loop-and-numbers.md:341 与 :227 的射程 110 px）：长剑 intervalSec = 0.42 s → 速度 ≥ 110 ÷ 0.42 ≈ 261.9 px/s，才能在一刀间隔内飞完整个射程。",
+        "取 330 px/s：单步位移 330 ÷ 60 = 5.5 px < 6 px；存活期 110 ÷ 330 = 0.3333 s = 20 tick < 0.42 s；扫过自身宽度 18 ÷ 330 ≈ 0.0545 s。",
+        "速度档位参照：短弓 320 px/s（:342）、法杖 240 px/s（:343）、长剑击退 80 px/s（:341）；330 px/s 比短弓快 3.125%，低于硬上限 360 px/s。",
+        "取整理由：330 px/s 在 60 Hz 下每 tick 恒为 5.5 px、20 tick 恰好飞完 110 px，便于读数和调参；调参区间 262–359 px/s（entryMinInclusive=262，entryMaxExclusive=360）。"
+      ],
+      "entryEvidence": [
+        {
+          "evidencePath": "docs/design/core-loop-and-numbers.md",
+          "evidenceLine": 227,
+          "evidenceQuote": "飞行距离 **110 px**、宽 **18 px**、穿透 **1** 个敌人"
+        },
+        {
+          "evidencePath": "docs/design/core-loop-and-numbers.md",
+          "evidenceLine": 227,
+          "evidenceQuote": "每次近战挥砍额外向前发射 1 道剑气波"
+        },
+        {
+          "evidencePath": "docs/design/core-loop-and-numbers.md",
+          "evidenceLine": 27,
+          "evidenceQuote": "最快移动体单步位移 `< 6 px`"
+        },
+        {
+          "evidencePath": "docs/design/core-loop-and-numbers.md",
+          "evidenceLine": 27,
+          "evidenceQuote": "固定时间步 **`dt = 1/60 s`**（60 Hz）"
+        },
+        {
+          "evidencePath": "docs/design/core-loop-and-numbers.md",
+          "evidenceLine": 341,
+          "evidenceQuote": "**0.42 s**"
+        },
+        {
+          "evidencePath": "docs/design/core-loop-and-numbers.md",
+          "evidenceLine": 342,
+          "evidenceQuote": "箭速 **320 px/s**，最大射程 **260 px**"
+        },
+        {
+          "evidencePath": "docs/design/core-loop-and-numbers.md",
+          "evidenceLine": 343,
+          "evidenceQuote": "弹速 **240 px/s**，最大射程 **240 px**"
+        },
+        {
+          "evidencePath": "docs/design/content-f1.md",
+          "evidenceLine": 425,
+          "evidenceQuote": "近战挥砍额外射出剑气波"
+        },
+        {
+          "evidencePath": "docs/design/content-f1.md",
+          "evidenceLine": 453,
+          "evidenceQuote": "\"op\":\"spawnWaveProjectile\",\"rangePx\":110,\"widthPx\":18,\"pierce\":1"
+        },
+        {
+          "evidencePath": "game/README.md",
+          "evidenceLine": 154,
+          "evidenceQuote": "`swordWaveSpeedPx` | 360 px/s"
+        },
+        {
+          "evidencePath": "game/README.md",
+          "evidenceLine": 154,
+          "evidenceQuote": "无（纯程序占位，需实机确认）"
+        },
+        {
+          "evidencePath": "game/README.md",
+          "evidenceLine": 240,
+          "evidenceQuote": "`swordWaveSpeedPx = 360`"
+        },
+        {
+          "evidencePath": "game/README.md",
+          "evidenceLine": 240,
+          "evidenceQuote": "没有剑气飞行速度字段"
+        },
+        {
+          "evidencePath": "game/README.md",
+          "evidenceLine": 142,
+          "evidenceQuote": "**除下表 12 项外，战斗与内容数值没有第二份来源。**"
+        },
+        {
+          "evidencePath": "game/README.md",
+          "evidenceLine": 240,
+          "evidenceQuote": "#6 新增的无设计依据数值（仅 1 项，供 #13 建第二份增补时逐条覆盖）"
+        },
+        {
+          "evidencePath": "game/src/game/tuning.ts",
+          "evidenceLine": 150,
+          "evidenceQuote": "swordWaveSpeedPx: 360,"
+        },
+        {
+          "evidencePath": "game/src/game/scene.ts",
+          "evidenceLine": 1131,
+          "evidenceQuote": "const speed = PATTERN_PARAMS.swordWaveSpeedPx;"
+        },
+        {
+          "evidencePath": "game/src/game/scene.ts",
+          "evidenceLine": 1141,
+          "evidenceQuote": "life: 0, maxLife: range / speed, hostile: false, pierceLeft: pierce, hitIds: [], isCrit: false,"
+        }
+      ]
+    }
+  ],
+  "addendum2OpenQuestions": [
+    {
+      "oqTopic": "程序尚未接入本增补",
+      "oqQuestion": "程序目前仍读 PATTERN_PARAMS.swordWaveSpeedPx = 360（game/src/game/tuning.ts:150），没有读本增补的 330 px/s。",
+      "oqSuggestion": "由后续接入卡决定是否把该值迁到 content-f1 的 r_sword_wave.spawnWaveProjectile 字段并改为从 JSON 读取，同时移除 PATTERN_PARAMS 里的占位。",
+      "oqWhy": "本卡范围只写设计增补，不改 game/。"
+    },
+    {
+      "oqTopic": "手感校准",
+      "oqQuestion": "330 px/s（5.5 px/tick）是否让剑气「看得见、打得到」？",
+      "oqSuggestion": "实机试玩后在 262–359 px/s 区间按手感微调，仍须 <360 px/s。",
+      "oqWhy": "330 px/s 是约束推导出的建议初值，没有试玩数据；5.5 px/tick 的命中判定与视觉表现待实机确认。"
+    }
+  ],
+  "addendum2Boundaries": {
+    "writtenPaths": [
+      "docs/design/tuning-v0.1-addendum-2.json",
+      "docs/design/tuning-v0.1-addendum-2.md",
+      "docs/design/tools/verify_tuning_addendum_2.py"
+    ],
+    "untouchedPaths": [
+      "docs/design/tuning-v0.1.json",
+      "docs/design/core-loop-and-numbers.md",
+      "docs/design/content-f1.json",
+      "docs/design/content-f1.md",
+      "docs/design/flow-ui-f1.json",
+      "docs/design/flow-ui-f1.md",
+      "docs/design/art-requests-f1.json",
+      "docs/design/art-requests-f1.md",
+      "docs/design/tuning-v0.1-addendum.json",
+      "docs/design/tuning-v0.1-addendum.md",
+      "docs/design/tools/verify_tuning_addendum.py"
+    ],
+    "notInScope": [
+      "game/（程序是否改读由后续卡决定）",
+      "assets/",
+      "docs/art/"
+    ]
+  },
+  "addendum2Baseline": [
+    {
+      "baselineFile": "docs/design/tuning-v0.1.json",
+      "baselineBytes": 19186,
+      "baselineSha256": "9afa735b385ab7affe2db6d19697b4fa1c681c465d349ed8457603edf339229d"
+    },
+    {
+      "baselineFile": "docs/design/core-loop-and-numbers.md",
+      "baselineBytes": 83598,
+      "baselineSha256": "85e6b6c6061524767e70acb61ef21d9591faba36db1d4f642b3826faabbd402e"
+    },
+    {
+      "baselineFile": "docs/design/content-f1.json",
+      "baselineBytes": 49864,
+      "baselineSha256": "9cb3152d50a9091516fb4d64ee23984f8307ac5f21538b54dd5924d1753d01ec"
+    },
+    {
+      "baselineFile": "docs/design/content-f1.md",
+      "baselineBytes": 42615,
+      "baselineSha256": "09effcf4251b033dca489dca07aadbc0563da7c9ea8083c5029d49c75a19cf51"
+    },
+    {
+      "baselineFile": "docs/design/flow-ui-f1.json",
+      "baselineBytes": 40803,
+      "baselineSha256": "a4149722cb3bcecabffffab2a4c05ca612b68f556e37b0032058990d06426daa"
+    },
+    {
+      "baselineFile": "docs/design/flow-ui-f1.md",
+      "baselineBytes": 45747,
+      "baselineSha256": "0c00b09ea2b0a4e977c44edda596c77446a4b41d58a8702d8911a1c42520d37f"
+    },
+    {
+      "baselineFile": "docs/design/art-requests-f1.json",
+      "baselineBytes": 138609,
+      "baselineSha256": "b4fec98d84066ae780cf2a6563797e33c7f8997da8a73930f36d33750cc4e849"
+    },
+    {
+      "baselineFile": "docs/design/art-requests-f1.md",
+      "baselineBytes": 117662,
+      "baselineSha256": "b8234eca1342cbb4a5b5bd0045448d68c5e45d903a67cf11beb5b880310b1f87"
+    },
+    {
+      "baselineFile": "docs/design/tuning-v0.1-addendum.json",
+      "baselineBytes": 20419,
+      "baselineSha256": "afe1537a4ebf8ae5142ac8a2731ab93f3f97de698030c28f1648541a1583ede3"
+    },
+    {
+      "baselineFile": "docs/design/tuning-v0.1-addendum.md",
+      "baselineBytes": 26721,
+      "baselineSha256": "231cd0153d96980e072479a526c632967f0917988b87c67991cfdb8b101c1b52"
+    },
+    {
+      "baselineFile": "docs/design/tools/verify_tuning_addendum.py",
+      "baselineBytes": 19685,
+      "baselineSha256": "e00ad48782ab8d879f4f3c89b43e7c36ed1ad54ca55df30ad0b16f9895cac1db"
+    }
+  ],
+  "addendum2BaselineNote": "以上 11 个文件的字节数与 SHA256 由校验脚本逐项用文件当前内容重算核对；不含已被美术侧后续任务更新的 assets/pixel/manifest.json 与 docs/art/pixel-art-spec.md（它们不是本卡的只读基线）。"
+}

@@ -1,0 +1,3037 @@
+{
+  "schemaVersion": "1.0",
+  "taskId": "tsk_01MARRJRJ9MFFYKC6RNHJX",
+  "floor": 1,
+  "title": "F1 缺失素材需求规格：Boss、精英变体、投射物、祝福图标、交互按钮",
+  "purpose": "把 F1 首个可玩版本需要但 assets/pixel/manifest.json 里没有的像素素材列成可执行需求清单，供美术按清单生成；程序不再自行编占位。本文件只写需求，不改素材、不改程序。",
+  "status": "request-for-art",
+  "sources": [
+    {
+      "path": "docs/design/tuning-v0.1.json",
+      "role": "数值与 ID 权威来源：敌人、武器、Boss、祝福、精英变体倍率",
+      "bytes": 19186,
+      "sha256": "9afa735b385ab7affe2db6d19697b4fa1c681c465d349ed8457603edf339229d"
+    },
+    {
+      "path": "docs/design/content-f1.json",
+      "role": "F1 内容数据表：Boss 招式循环、精英变体 visualRule、祝福 effects、房间模板",
+      "bytes": 49864,
+      "sha256": "9cb3152d50a9091516fb4d64ee23984f8307ac5f21538b54dd5924d1753d01ec"
+    },
+    {
+      "path": "docs/design/flow-ui-f1.json",
+      "role": "F1 流程与界面规格：worldObjects、touchLayout、blessingDraft 卡面、roomClear",
+      "bytes": 40803,
+      "sha256": "a4149722cb3bcecabffffab2a4c05ca612b68f556e37b0032058990d06426daa"
+    },
+    {
+      "path": "assets/pixel/manifest.json",
+      "role": "现有素材清单（只读）：已有 37 条素材的路径与尺寸",
+      "bytes": 9073,
+      "sha256": "00e66d9e186adbdb6fb35cc199ff3f1c610631889f4085b455d3b1b0544ef353"
+    },
+    {
+      "path": "docs/art/pixel-art-spec.md",
+      "role": "像素美术规范（只读）：27 色调色板、命名、导出、锚点、未覆盖清单",
+      "bytes": 11513,
+      "sha256": "99538512f6d681ac95f22a7172bc8c2aaa6ee8ec5b0c04cf685664e8a9c26d05"
+    },
+    {
+      "path": "docs/design/core-loop-and-numbers.md",
+      "role": "核心循环与数值（只读）：视觉反馈文字描述（弹半径、白闪、残影、火焰、爆炸时长）",
+      "bytes": 83598,
+      "sha256": "85e6b6c6061524767e70acb61ef21d9591faba36db1d4f642b3826faabbd402e"
+    }
+  ],
+  "gridSpec": {
+    "logicalWidth": 320,
+    "logicalHeight": 180,
+    "baseTilePx": 16,
+    "roomCols": 20,
+    "roomRows": 10,
+    "hudHeightPx": 20,
+    "roomOriginPx": [
+      0,
+      20
+    ],
+    "note": "画布口径与 flow-ui-f1.json gridSpec 一致：房间区 320×160 = 20×10 格 × 16×16；素材尺寸以 16×16 基准格为准，需要更大画布的项在 pixelSize.largerThanBaseTile 标 true 并写明原因。"
+  },
+  "fieldLegend": {
+    "id": "需求项唯一编号（verify 校验唯一）。",
+    "category": "类别：boss=层主素材；elite=精英变体；projectile=投射物；pickup=拾取物；blessing_icon=祝福图标；touch_button=触控按钮；vfx=可延后特效。",
+    "title": "人读标题。",
+    "priority": "must_have=首版必须有；defer=可延后。",
+    "priorityLabel": "priority 的中文标签：首版必须有 / 可延后。",
+    "designIds": "同源设计 ID：bossId / enemyId / weaponId / blessingId / controlId / pickupId / bossMoves / effectOps / blessingIds，均可回到 tuning-v0.1.json、content-f1.json 或 flow-ui-f1.json 查到。",
+    "sourceRefs": "出处列表：file=只读来源文件；pointer=JSON Pointer（如 /bossF1/radiusPx）；quote=该处字符串值中必须出现的原文片段（有则校验）。",
+    "suggestedFiles": "建议素材文件名列表：path=相对仓库根的路径；frame=帧序号（0 起）；relation=该帧与前一帧的关系：base=首帧/基准姿态，displacement=位移帧（同姿态仅整体位移），independent_pose=独立姿态，single_frame=单帧静态。",
+    "pixelSize": "素材画布像素尺寸：width/height；tilesW/tilesH=折合 16×16 基准格数；largerThanBaseTile=是否需要大于 16×16 的画布；reason=尺寸依据。",
+    "frameCount": "帧数（= suggestedFiles 条数）。",
+    "frameRelation": "动画关系文字说明：哪些帧是位移关系、哪些是独立姿态。",
+    "frameRelationKinds": "动画关系类型数组：displacement / independent_pose / single_frame。",
+    "frameMs": "每帧停留毫秒数（建议值）；单帧静态为 null。",
+    "loop": "是否循环播放。",
+    "facing": "朝向与程序翻转/旋转约定。",
+    "anchor": "锚点：x/y=素材画布像素坐标；space=canvas_px；rule=绘制时如何对齐。",
+    "placeholder": "素材到位前程序如何占位：summary=一句话；detail=具体做法（颜色/尺寸来自现有规范或现有代码）。",
+    "brief": "给美术的画面说明：画什么、轮廓、建议用色（只用 manifest 27 色）、1 px ink 描边、alpha 只 0/255。",
+    "needsRuntimeConfirm": "true=该尺寸/帧数含建议值，需要实机确认；false=尺寸由来源规格固定。",
+    "basis": "依据说明：哪些数字来自同源文档、哪些是建议值。",
+    "notes": "补充说明（可选）：同源字段、复用关系、不另请求的原因。"
+  },
+  "priorityLegend": {
+    "must_have": "首版必须有：F1 流程或界面直接依赖，素材到位前只能用程序占位色块/文字/占位图形。",
+    "defer": "可延后：首版可用程序绘制或复用现有素材占位，不阻塞 F1 可玩。"
+  },
+  "categoryLegend": {
+    "boss": "F1 层主 abyss_warden",
+    "elite": "精英变体（content-f1 eliteVariant）",
+    "projectile": "投射物",
+    "pickup": "拾取物",
+    "blessing_icon": "21 张祝福图标",
+    "touch_button": "触控按钮",
+    "vfx": "可延后特效"
+  },
+  "constraints": [
+    "调色板：只用 assets/pixel/manifest.json palette 的 27 色；需要新色须先由美术改规范与 manifest，不在本卡范围。",
+    "导出：PNG 8 位 RGBA、无隔行；alpha 只允许 0 或 255（禁止半透明/发光渐变/抗锯齿边）；角色/敌人/投射物/图标透明背景，图块与按钮圆面外透明；无预放大。",
+    "风格：整数像素绘制、1 px ink #14182a 描边、左上打光、无渐变/抖动/抗锯齿；只做整数倍放大（程序 imageSmoothingEnabled=false）。",
+    "命名：全小写下划线 <主体>_<动作或变体>_<帧号>.png；帧号从 0 连续不补零；单帧素材不带帧号；程序只从 manifest 读路径。",
+    "新目录：boss/、projectiles/、icons/、vfx/ 为本次建议新增目录（pickups/xp_gem.png、touch/btn_interact.png、enemies/*_elite_*.png 落在现有目录）；素材到位后由美术在 assets/pixel/manifest.json 登记路径/宽高/kind/frame/anchor 并更新 docs/art/pixel-art-spec.md；本卡不改 manifest 与 art-spec。",
+    "本卡只写需求：不修改已验收的 core-loop-and-numbers.md、tuning-v0.1.json、content-f1.json、content-f1.md、flow-ui-f1.json、flow-ui-f1.md，不写 game/、assets/、docs/art/。"
+  ],
+  "items": [
+    {
+      "id": "boss_abyss_warden_idle",
+      "category": "boss",
+      "title": "F1 层主「深渊守卫」待机循环（2 帧）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "bossId": "abyss_warden",
+        "bossMoves": []
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/worldObjects/boss/note",
+          "quote": "无 Boss 素材：用 32×32 占位色块（#8a6be0）"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/bossF1/id",
+          "quote": "abyss_warden"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/bossF1/name",
+          "quote": "深渊守卫"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/bossF1/radiusPx"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/flow/boss/spawnTile"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/flow/boss/spawnCenterPx"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/boss/abyss_warden_idle_0.png",
+          "frame": 0,
+          "relation": "base"
+        },
+        {
+          "path": "assets/pixel/boss/abyss_warden_idle_1.png",
+          "frame": 1,
+          "relation": "displacement"
+        }
+      ],
+      "pixelSize": {
+        "width": 32,
+        "height": 32,
+        "tilesW": 2.0,
+        "tilesH": 2.0,
+        "largerThanBaseTile": true,
+        "reason": "Boss 碰撞半径 radiusPx=14（content-f1 bossF1.radiusPx）→ 直径 28 px；加四周 2 px 透明边距 = 32×32 画布（2×2 基准格），16×16 画不下；与 flow-ui 现有 32×32 占位色块同尺寸。"
+      },
+      "frameCount": 2,
+      "frameRelation": "帧 0 = 基准姿态；帧 1 = 帧 0 整体上移 1 px 的位移帧（同一姿态，仅位移，不是独立姿态）。两帧交替循环。",
+      "frameRelationKinds": [
+        "displacement"
+      ],
+      "frameMs": 500,
+      "loop": true,
+      "facing": "正面朝下（面向镜头/玩家）；程序不翻转、不旋转。",
+      "anchor": {
+        "x": 16,
+        "y": 16,
+        "space": "canvas_px",
+        "rule": "画布中心对齐 Boss 中心；绘制左上角 = (round(centerX)-16, round(centerY)-16)。出生时中心 = (168, 92)（flow-ui flow.boss.spawnCenterPx）。"
+      },
+      "placeholder": {
+        "summary": "32×32 纯色块 #8a6be0（flow-ui worldObjects.boss 现行规定）",
+        "detail": "保持 flow-ui 现行占位：在 Boss 中心画 32×32 的 purple2 #8a6be0 实心色块；受击/阶段切换白闪由程序用白色遮罩叠加（现有敌人受击白闪同法），不新增素材。"
+      },
+      "brief": "深渊守卫：披着破损紫袍的深渊看守者/浮空核心，正面朝下；主体约 26×28 px 居中（四周留 2 px 透明边），1 px ink #14182a 描边；主色 purple1 #4b348f / purple2 #8a6be0，胸口或眼部用 cyan2 #6fe3f0 或 gold2 #f5c542 做 2–4 px 发光核心；只用 27 色调色板，alpha 只 0/255。",
+      "needsRuntimeConfirm": true,
+      "basis": "画布 32×32 由 radiusPx 14 与 flow-ui 32×32 占位推导；帧数 2、帧间隔 500 ms/帧、上移 1 px 是建议值（现有敌人帧间隔 300 ms/帧，Boss 放慢到 500 ms 更沉稳），需实机确认。"
+    },
+    {
+      "id": "boss_abyss_warden_cast",
+      "category": "boss",
+      "title": "F1 层主「深渊守卫」施法/蓄力姿态（1 帧，可延后）",
+      "priority": "defer",
+      "priorityLabel": "可延后",
+      "designIds": {
+        "bossId": "abyss_warden",
+        "bossMoves": [
+          "charge"
+        ]
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/bossF1/phase1Loop/1/op",
+          "quote": "charge"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/bossF1/phase1Loop/1/telegraphSec"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/flow/boss/skillLoopRef",
+          "quote": "content-f1.json bossF1.phase1Loop / phase2Loop"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/boss/abyss_warden_cast_0.png",
+          "frame": 0,
+          "relation": "independent_pose"
+        }
+      ],
+      "pixelSize": {
+        "width": 32,
+        "height": 32,
+        "tilesW": 2.0,
+        "tilesH": 2.0,
+        "largerThanBaseTile": true,
+        "reason": "与待机同画布 32×32（Boss radiusPx=14 → 28 px + 2 px 边距），切换姿态时位置不跳。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧独立姿态：与 idle 帧 0 不是位移关系，而是另一套独立画法（双臂举起/核心外扩发光/法袍张开），轮廓必须与待机一眼可分。",
+      "frameRelationKinds": [
+        "independent_pose"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "正面朝下（面向镜头）；程序不翻转。",
+      "anchor": {
+        "x": 16,
+        "y": 16,
+        "space": "canvas_px",
+        "rule": "与 idle 相同：画布中心对齐 Boss 中心；切换帧不改位置。"
+      },
+      "placeholder": {
+        "summary": "沿用 idle 帧或 32×32 #8a6be0 色块；冲锋预警靠程序绘制的地面红条",
+        "detail": "素材到位前不切姿态：继续画 idle 帧/色块，charge 的 0.75 s 前摇由程序按 widthPx 26 绘制地面红色预警条表达（core-loop 已规定红条预警）。"
+      },
+      "brief": "同一 Boss 的蓄力/施法姿态：核心放大并外扩 1–2 px 光晕（cyan2/gold2），双臂或法袍向两侧张开，整体轮廓比待机更宽；仍居中于 32×32 画布、1 px ink 描边、只用 27 色。",
+      "needsRuntimeConfirm": true,
+      "basis": "1 帧、无动画时长是建议值；仅在 charge 的 telegraphSec=0.75 s 期间切换（content-f1 只给了 charge 前摇；fan/ring/summon 未定义前摇，不强制使用）。是否首版就接入由程序排期决定，故列为可延后。",
+      "notes": "core-loop 描述阶段切换为「Boss 闪白光停止攻击与移动」，白闪用程序白色遮罩实现，不另需阶段/受击帧；content-f1 phase2Overrides 只改弹数/休息/移速，不要求二阶段专属外观。"
+    },
+    {
+      "id": "elite_slime",
+      "category": "elite",
+      "title": "精英史莱姆（普通史莱姆的精英变体，2 帧）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "enemyId": "slime",
+        "variant": "elite"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/eliteVariant/visualRule",
+          "quote": "精灵绘制放大 radiusMult 倍并切换精英调色板"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/eliteVariant/applicableBaseEnemiesF1"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/eliteVariant/radiusMult"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/enemies/0/id",
+          "quote": "slime"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/enemySprites/slime/frameMs"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/enemies/slime_elite_0.png",
+          "frame": 0,
+          "relation": "base"
+        },
+        {
+          "path": "assets/pixel/enemies/slime_elite_1.png",
+          "frame": 1,
+          "relation": "displacement"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "与普通版同 16×16 画布（1 基准格）；放大由程序按 radiusMult=1.25 绘制成 20×20 逻辑像素（content-f1 visualRule），素材本身不换大画布。"
+      },
+      "frameCount": 2,
+      "frameRelation": "帧 0 = 基准姿态；帧 1 = 帧 0 整体上移 1 px 的位移帧（与普通史莱姆两帧的动画关系一致，不是独立姿态）。",
+      "frameRelationKinds": [
+        "displacement"
+      ],
+      "frameMs": 300,
+      "loop": true,
+      "facing": "朝右（素材默认朝向）；程序向左时只做水平翻转，不旋转。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认格子左上角；程序按 1.25× 放大为 20×20 后以碰撞圆心居中绘制（左上角 = round(cx)-10, round(cy)-10）。"
+      },
+      "placeholder": {
+        "summary": "复用普通 slime_0/1 按 1.25× 最近邻放大 + 头顶程序绘制 3×2 px gold2 #f5c542 标记",
+        "detail": "素材到位前：用现有 assets/pixel/enemies/slime_0.png / slime_1.png 按 1.25× 最近邻放大绘制，并在精灵上方用 fillRect 画 3×2 px 的 gold2 #f5c542 标记区分精英；不使用新素材。"
+      },
+      "brief": "普通史莱姆的精英版：保持圆顶绿块轮廓，改「紫金」配色——精英调色板（本清单建议，仅用 27 色）：主体主色换 purple2 #8a6be0、暗部 purple1 #4b348f，眼睛/裂纹换 gold2 #f5c542，头顶加 3–5 px 宽 gold2 #f5c542 小冠；保留普通版轮廓与 1 px ink 描边，使「轮廓 + 配色」双区分。 体型仍填满 16×16 内的约 12×12 px，四周留透明边。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 画布、2 帧、300 ms/帧与普通版同源；1.25× 最近邻放大到 20×20 会产生不等宽像素，观感需实机确认（备选：美术改出 20×20 原生画布、程序按 1× 画，画面尺寸不变，需 lead/程序确认）。"
+    },
+    {
+      "id": "elite_skeleton_archer",
+      "category": "elite",
+      "title": "精英骸骨射手（skeleton_archer 的精英变体，2 帧）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "enemyId": "skeleton_archer",
+        "variant": "elite"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/eliteVariant/visualRule",
+          "quote": "精灵绘制放大 radiusMult 倍并切换精英调色板"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/eliteVariant/applicableBaseEnemiesF1"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/eliteVariant/radiusMult"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/enemies/2/id",
+          "quote": "skeleton_archer"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/enemySprites/skeleton_archer/frameMs"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/enemies/skeleton_archer_elite_0.png",
+          "frame": 0,
+          "relation": "base"
+        },
+        {
+          "path": "assets/pixel/enemies/skeleton_archer_elite_1.png",
+          "frame": 1,
+          "relation": "displacement"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "与普通版同 16×16 画布（1 基准格）；放大由程序按 radiusMult=1.25 绘制成 20×20 逻辑像素（content-f1 visualRule），素材本身不换大画布。"
+      },
+      "frameCount": 2,
+      "frameRelation": "帧 0 = 基准姿态；帧 1 = 帧 0 整体下沉 1 px 的位移帧（与普通骷髅两帧的动画关系一致，不是独立姿态）。",
+      "frameRelationKinds": [
+        "displacement"
+      ],
+      "frameMs": 300,
+      "loop": true,
+      "facing": "朝右（素材默认朝向）；程序向左时只做水平翻转，不旋转。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认格子左上角；程序按 1.25× 放大为 20×20 后以碰撞圆心居中绘制（左上角 = round(cx)-10, round(cy)-10）。"
+      },
+      "placeholder": {
+        "summary": "复用普通 skeleton_0/1 按 1.25× 最近邻放大 + 头顶程序绘制 3×2 px gold2 #f5c542 标记",
+        "detail": "素材到位前：用现有 assets/pixel/enemies/skeleton_0.png / skeleton_1.png（manifest enemy 字段为 skeleton，对应 tuning 的 skeleton_archer）按 1.25× 最近邻放大绘制，并在精灵上方用 fillRect 画 3×2 px 的 gold2 #f5c542 标记区分精英；不使用新素材。"
+      },
+      "brief": "普通骸骨射手的精英版：保持骨白竖条人形与弓的轮廓，改「紫金」配色——精英调色板（本清单建议，仅用 27 色）：主体主色换 purple2 #8a6be0、暗部 purple1 #4b348f，眼睛/裂纹换 gold2 #f5c542，头顶加 3–5 px 宽 gold2 #f5c542 小冠；保留普通版轮廓与 1 px ink 描边，使「轮廓 + 配色」双区分。 弓可换 gold2 弓弦；仍朝右。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 画布、2 帧、300 ms/帧与普通版同源；1.25× 最近邻放大到 20×20 的观感需实机确认（同上备选 20×20 原生画布）。",
+      "notes": "content-f1 eliteVariant.applicableBaseEnemiesF1 只有 slime 与 skeleton_archer；蝙蝠 bat 不适用精英变体，故不请求 bat 精英素材。"
+    },
+    {
+      "id": "proj_arrow_shortbow",
+      "category": "projectile",
+      "title": "短弓箭矢（玩家远程武器投射物）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "weaponId": "shortbow"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/weapons/1/id",
+          "quote": "shortbow"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/weapons/1/projectileSpeedPx"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/weapons/1/maxRangePx"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/12/effects/0/op",
+          "quote": "multishotFan"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/projectiles/arrow_shortbow.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "1 基准格 16×16 画布；箭体约 12×4 px 居中，四周透明（程序 projectileRadiusPx=3，命中半径 3 px）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态（无动画）。飞行方向由程序旋转表达，不做多朝向帧。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "素材朝右（0°，箭尖指向 +x）；程序以飞行方向 atan2(vy,vx) 绕锚点旋转（最近邻、imageSmoothingEnabled=false），向左时等价于旋转 180°。",
+      "anchor": {
+        "x": 8,
+        "y": 8,
+        "space": "canvas_px",
+        "rule": "几何中心；旋转中心与弹体中心 (round(x), round(y)) 对齐，绘制前 translate 到弹体中心再 rotate。"
+      },
+      "placeholder": {
+        "summary": "保持现有程序占位：24/骨色像素箭矢（#14182a 底 + #a89f7d 箭杆 + #f5c542 箭头）",
+        "detail": "game/src/game/renderer.ts 的 drawProjectiles 现用 fillRect 按飞行方向画 5×5 ink 底 + 3×3 骨色箭杆 + 3×3 gold2 箭头；素材到位前不改，不新增占位素材。"
+      },
+      "brief": "玩家短弓箭：细长木杆（wood2 #9a6b3f）+ 箭尖 gold2 #f5c542 或 steel2 #c8d4e6 + 尾羽 white #f4f6fb；1 px ink 描边；朝右；亮度高于敌方箭，便于区分敌我。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 画布、可见箭体 12×4 px 为建议值（碰撞半径 3 px 来自程序 PATTERN_PARAMS.projectileRadiusPx）；旋转绘制方式需实机确认（美术规范原写「不旋转（翻转除外）」，旋转弹体是本卡提出的例外，需程序确认）。",
+      "notes": "r_multishot（多重弹幕）追加的弹体复用本素材，不另请求；c_pierce（贯穿）只改穿透次数，不改外观。"
+    },
+    {
+      "id": "proj_bolt_staff",
+      "category": "projectile",
+      "title": "法杖魔弹（玩家远程武器投射物）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "weaponId": "staff"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/weapons/2/id",
+          "quote": "staff"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/weapons/2/projectileSpeedPx"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/weapons/2/maxRangePx"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/weapons/2/splashRadiusPx"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/projectiles/bolt_staff.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "1 基准格 16×16 画布；弹体约 8×8 px 居中（圆/菱形光弹），四周透明。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态（无动画）。法杖溅射范围（splashRadiusPx=28）由程序绘制范围环表达，不靠素材帧。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "素材朝右（0°）；弹体近似中心对称，程序可按飞行方向旋转（旋转后观感不变）。",
+      "anchor": {
+        "x": 8,
+        "y": 8,
+        "space": "canvas_px",
+        "rule": "几何中心；与弹体中心 (round(x), round(y)) 对齐。"
+      },
+      "placeholder": {
+        "summary": "沿用现有程序占位（与敌方箭矢同一套 24/骨色像素箭矢），或改用 8×8 紫色方块",
+        "detail": "素材到位前保持 renderer.ts drawProjectiles 现有 fillRect 箭矢占位；如需与短弓区分，可在弹体中心叠 3×3 purple2 #8a6be0 方块（程序绘制，不新增素材）。"
+      },
+      "brief": "法杖魔弹：菱形/圆形光弹约 8×8 px，芯 white #f4f6fb 或 cyan2 #6fe3f0，外圈 purple2 #8a6be0 / cyan1 #2b7a9b，1 px ink 描边；与短弓箭矢（木杆金尖）一眼可分。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 画布、8×8 可见弹体为建议值；旋转方式同 shortbow 需实机确认。"
+    },
+    {
+      "id": "proj_arrow_skeleton_archer",
+      "category": "projectile",
+      "title": "骸骨射手箭矢（敌方投射物）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "enemyId": "skeleton_archer"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/enemies/2/id",
+          "quote": "skeleton_archer"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/enemies/2/attack/kind",
+          "quote": "shot"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/enemies/2/attack/projectileSpeedPx"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/enemies/2/attack/projectileCount"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/enemies/2/attack/windupSec"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/projectiles/arrow_skeleton_archer.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "1 基准格 16×16 画布；箭体约 11×4 px 居中，四周透明（与玩家箭同量级，命中半径沿用程序 projectileRadiusPx=3）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "素材朝右（0°）；程序按飞行方向 atan2(vy,vx) 绕锚点旋转（最近邻）。",
+      "anchor": {
+        "x": 8,
+        "y": 8,
+        "space": "canvas_px",
+        "rule": "几何中心；与弹体中心 (round(x), round(y)) 对齐。"
+      },
+      "placeholder": {
+        "summary": "保持现有程序占位：24/骨色像素箭矢（#14182a 底 + #a89f7d 箭杆 + #f5c542 箭头）",
+        "detail": "素材到位前保持 renderer.ts drawProjectiles 现有占位；敌方箭与玩家箭暂时同形。"
+      },
+      "brief": "骸骨射手的骨箭：骨白 bone2 #e8e2c8 / bone1 #a89f7d 箭杆 + red1 #8f2a3a 或 red2 #d94f4f 箭尖 + 1 px ink 描边，朝右；整体比玩家箭暗、偏红，便于敌我区分。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 画布、可见箭体 11×4 px 为建议值；旋转方式需实机确认。"
+    },
+    {
+      "id": "proj_orb_abyss_warden",
+      "category": "projectile",
+      "title": "深渊守卫弹幕圆弹（扇形 fan 与环形 ring 共用）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "bossId": "abyss_warden",
+        "bossMoves": [
+          "fan",
+          "ring"
+        ]
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/bossF1/phase1Loop/0/op",
+          "quote": "fan"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/bossF1/phase1Loop/0/count"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/bossF1/phase1Loop/2/op",
+          "quote": "ring"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/bossF1/phase1Loop/2/count"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/bossF1/phase2Loop/0/count"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/bossF1/phase2Loop/2/count"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/projectiles/orb_abyss_warden.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "1 基准格 16×16 画布；可见圆弹 8×8 px 居中（core-loop 规定 Boss 圆弹半径 4 px → 直径 8 px），四周透明。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态（无动画）。弹数变化（fan 5→7、ring 12）只改生成数量，不换素材。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（圆形对称）：程序不旋转、不翻转。",
+      "anchor": {
+        "x": 8,
+        "y": 8,
+        "space": "canvas_px",
+        "rule": "圆心；与弹体中心 (round(x), round(y)) 对齐，绘制左上角 = (round(x)-8, round(y)-8)。"
+      },
+      "placeholder": {
+        "summary": "程序绘制 8×8 圆弹：ink 底 + purple2 #8a6be0 外圈 + cyan2 #6fe3f0 芯（fillRect 像素圆）",
+        "detail": "素材到位前由程序按半径 4 px 画像素圆：3×3 中心 cyan2 #6fe3f0、外圈 purple2 #8a6be0、1 px ink #14182a 描边；不新增占位素材。"
+      },
+      "brief": "深渊守卫的弹幕圆弹：8×8 px 像素圆，芯 cyan2 #6fe3f0 或 white #f4f6fb，外圈 purple2 #8a6be0 / purple1 #4b348f，1 px ink 描边；高对比、在暗色地面上必须一眼看清（这是玩家要闪避的主要威胁）。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 画布为建议值；8×8 可见圆弹由 core-loop「圆弹（弹半径 4 px）」固定，需与程序现有弹体碰撞半径核对后实机确认。",
+      "notes": "core-loop：fan 朝玩家方向均布 count 颗、ring 自中心 360° 均布；两者同一素材。"
+    },
+    {
+      "id": "proj_wave_sword",
+      "category": "projectile",
+      "title": "剑气波（稀有祝福「剑气纵横」r_sword_wave 的投射物）",
+      "priority": "defer",
+      "priorityLabel": "可延后",
+      "designIds": {
+        "blessingId": "r_sword_wave",
+        "effectOps": [
+          "spawnWaveProjectile"
+        ]
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/13/id",
+          "quote": "r_sword_wave"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/13/effects/0/op",
+          "quote": "spawnWaveProjectile"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/13/effects/0/rangePx"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/13/effects/0/widthPx"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/13/effects/0/pierce"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/projectiles/wave_sword.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 24,
+        "height": 24,
+        "tilesW": 1.5,
+        "tilesH": 1.5,
+        "largerThanBaseTile": true,
+        "reason": "宽 widthPx=18 px（垂直飞行方向的月牙宽度）> 16 px 基准格，16×16 画不下 → 24×24 画布（1.5×1.5 基准格），月牙可见部分约 10 px（沿飞行方向）×18–20 px（垂直方向）居中，四周透明。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态（无动画）；飞行 110 px 后消失，程序可逐帧降低可见度/裁剪尾部（不改素材）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "素材朝右（0°，月牙凸面指向 +x 飞行方向）；程序按 atan2(vy,vx) 绕锚点旋转（最近邻），向下/斜向发射时同样旋转。",
+      "anchor": {
+        "x": 12,
+        "y": 12,
+        "space": "canvas_px",
+        "rule": "画布中心 = 月牙几何中心；与剑气碰撞盒中心对齐后按飞行方向旋转。"
+      },
+      "placeholder": {
+        "summary": "程序按现有挥砍弧线画法绘制白色月牙（#f4f6fb/#c8d4e6 像素点弧）",
+        "detail": "素材到位前：复用 renderer.ts drawSlashes 的像素点弧线画法，在剑气位置画一道 18 px 宽的白/钢色月牙并随飞行前进；不新增占位素材。"
+      },
+      "brief": "剑气波：月牙形能量弧，外缘 white #f4f6fb，内缘 cyan2 #6fe3f0 / steel2 #c8d4e6，1 px ink 描边；月牙厚度 3–4 px、两端尖；只用 27 色、alpha 只 0/255。",
+      "needsRuntimeConfirm": true,
+      "basis": "24×24 画布由 widthPx 18 推导（需大于 16）；月牙具体 10×18–20 px 与旋转方式为建议值，需实机确认。",
+      "notes": "r_sword_wave 仅近战武器（长剑/双刃）可出（tuning reqWeaponType=melee）；只有拿到该稀有祝福才会出现，首版可先用程序月牙弧线占位，故列为可延后。"
+    },
+    {
+      "id": "pickup_xp_gem",
+      "category": "pickup",
+      "title": "经验珠（击杀敌人掉落的经验拾取物）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "pickupId": "xp"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/flow/roomClear/sequence/1",
+          "quote": "经验珠"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/flow/roomClear/sequence/3",
+          "quote": "每颗经验珠按面值加到 xp"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/flow/roomClear/bloodOrbPersist",
+          "quote": "血珠留在当前房间内直到被拾取或离开房间"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/pickups/xp_gem.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "与现有 pickups/coin.png、heart.png 同 16×16 画布（1 基准格），透明背景、图案居中约 8–10 px。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态（无动画）；磁吸飞行由程序移动位置表达。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认格子左上角（与现有 16×16 拾取物一致）；程序以格子中心居中绘制。"
+      },
+      "placeholder": {
+        "summary": "保持现有程序占位：cyan2/cyan1 像素菱形",
+        "detail": "game/src/game/renderer.ts 现用 cyan2 #6fe3f0 / cyan1 #2b7a9b 像素菱形占位（源码注释已声明「assets/pixel 暂无独立经验珠素材」）；素材到位前不改。"
+      },
+      "brief": "经验珠：菱形小宝石约 8×10 px，芯 white #f4f6fb 或 cyan2 #6fe3f0，边 cyan2 #6fe3f0 / cyan1 #2b7a9b，1 px ink 描边；与金币（gold2 圆）、血珠（heart.png 红心）颜色和轮廓都要区分。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 画布、单帧、图案 8×10 px 为建议值；flow-ui 只在流程文字中引用「经验珠」而未给 asset 字段，本项按 roomClear 掉落物补列为缺口，尺寸需与程序现有经验珠渲染核对。",
+      "notes": "金币用现有 pickups/coin.png、血珠用现有 pickups/heart.png（flow-ui worldObjects），不重复请求。"
+    },
+    {
+      "id": "icon_c_sharp",
+      "category": "blessing_icon",
+      "title": "祝福图标：利刃（c_sharp）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_sharp"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/0/id",
+          "quote": "c_sharp"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/0/name",
+          "quote": "利刃"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_sharp.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：斜置剑刃（右下→左上）+ 右上小「+」号表示伤害提升；建议主色：steel2 #c8d4e6 剑身，gold2 #f5c542 剑柄/加号。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：攻击；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['攻击']；maxStar=3；baseWeight=100；reqWeaponType=any；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[0]）。"
+    },
+    {
+      "id": "icon_c_swift",
+      "category": "blessing_icon",
+      "title": "祝福图标：疾攻（c_swift）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_swift"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/1/id",
+          "quote": "c_swift"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/1/name",
+          "quote": "疾攻"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_swift.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：剑刃 + 左侧两道速度横线（攻速提升）；建议主色：steel2 #c8d4e6 剑身，cyan2 #6fe3f0 速度线。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：攻击；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['攻击']；maxStar=3；baseWeight=100；reqWeaponType=any；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[1]）。"
+    },
+    {
+      "id": "icon_c_boots",
+      "category": "blessing_icon",
+      "title": "祝福图标：轻足（c_boots）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_boots"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/2/id",
+          "quote": "c_boots"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/2/name",
+          "quote": "轻足"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_boots.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：侧视靴子 + 下方两颗尘点（移速提升）；建议主色：wood2 #9a6b3f 靴身，cyan2 #6fe3f0 尘点。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：机动；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['机动']；maxStar=3；baseWeight=90；reqWeaponType=any；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[2]）。"
+    },
+    {
+      "id": "icon_c_vitality",
+      "category": "blessing_icon",
+      "title": "祝福图标：体魄（c_vitality）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_vitality"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/3/id",
+          "quote": "c_vitality"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/3/name",
+          "quote": "体魄"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_vitality.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：实心心形 + 中央「+」号（最大生命提升）；建议主色：green2 #58d68d 心形，white #f4f6fb 加号。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：生存；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['生存']；maxStar=3；baseWeight=100；reqWeaponType=any；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[3]）。"
+    },
+    {
+      "id": "icon_c_vamp",
+      "category": "blessing_icon",
+      "title": "祝福图标：汲取（c_vamp）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_vamp"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/4/id",
+          "quote": "c_vamp"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/4/name",
+          "quote": "汲取"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_vamp.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：心形 + 右侧滴落血滴（击杀回血）；建议主色：red2 #d94f4f 心形与血滴，red3 #f2a08a 高光。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：生存；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['生存']；maxStar=3；baseWeight=90；reqWeaponType=any；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[4]）。"
+    },
+    {
+      "id": "icon_c_crit",
+      "category": "blessing_icon",
+      "title": "祝福图标：精准（c_crit）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_crit"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/5/id",
+          "quote": "c_crit"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/5/name",
+          "quote": "精准"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_crit.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：十字准星 + 中心点（暴击率提升）；建议主色：gold2 #f5c542 准星，white #f4f6fb 中心点。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：暴击；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['暴击']；maxStar=3；baseWeight=100；reqWeaponType=any；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[5]）。"
+    },
+    {
+      "id": "icon_c_crit_dmg",
+      "category": "blessing_icon",
+      "title": "祝福图标：弱点洞悉（c_crit_dmg）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_crit_dmg"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/6/id",
+          "quote": "c_crit_dmg"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/6/name",
+          "quote": "弱点洞悉"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_crit_dmg.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：准星 + 四角爆裂星芒（暴击伤害提升）；建议主色：red2 #d94f4f 星芒，gold2 #f5c542 准星。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：暴击；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['暴击']；maxStar=3；baseWeight=90；reqWeaponType=any；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[6]）。"
+    },
+    {
+      "id": "icon_c_dash_cd",
+      "category": "blessing_icon",
+      "title": "祝福图标：风步（c_dash_cd）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_dash_cd"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/7/id",
+          "quote": "c_dash_cd"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/7/name",
+          "quote": "风步"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_dash_cd.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：双箭头残影/旋风（冲刺冷却缩短）；建议主色：cyan2 #6fe3f0 箭头，steel2 #c8d4e6 拖尾。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：冲刺；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['冲刺']；maxStar=3；baseWeight=100；reqWeaponType=any；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[7]）。"
+    },
+    {
+      "id": "icon_c_magnet",
+      "category": "blessing_icon",
+      "title": "祝福图标：引力核心（c_magnet）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_magnet"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/8/id",
+          "quote": "c_magnet"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/8/name",
+          "quote": "引力核心"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_magnet.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：U 形磁铁 + 两枚被吸向磁极的金币点（拾取范围/额外金币）；建议主色：red2 #d94f4f 磁铁，gold2 #f5c542 金币点。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：经济；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['经济']；maxStar=3；baseWeight=80；reqWeaponType=any；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[8]）。"
+    },
+    {
+      "id": "icon_c_burn",
+      "category": "blessing_icon",
+      "title": "祝福图标：余烬（c_burn）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_burn"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/9/id",
+          "quote": "c_burn"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/9/name",
+          "quote": "余烬"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_burn.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：单簇火苗（命中附加灼烧）；建议主色：red2 #d94f4f 外焰，gold2 #f5c542 焰芯。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：火焰；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['火焰']；maxStar=3；baseWeight=100；reqWeaponType=any；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[9]）。"
+    },
+    {
+      "id": "icon_c_frost",
+      "category": "blessing_icon",
+      "title": "祝福图标：霜痕（c_frost）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_frost"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/10/id",
+          "quote": "c_frost"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/10/name",
+          "quote": "霜痕"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_frost.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：六角雪花（命中附加减速）；建议主色：cyan2 #6fe3f0 雪花，white #f4f6fb 芯。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：冰霜；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['冰霜']；maxStar=3；baseWeight=100；reqWeaponType=any；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[10]）。"
+    },
+    {
+      "id": "icon_c_pierce",
+      "category": "blessing_icon",
+      "title": "祝福图标：贯穿（c_pierce）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "c_pierce"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/11/id",
+          "quote": "c_pierce"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/11/name",
+          "quote": "贯穿"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_c_pierce.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：一支箭穿过竖线（投射物贯穿）；建议主色：steel2 #c8d4e6 箭，white #f4f6fb 竖线。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：弹道；稀有度：普通。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['弹道']；maxStar=3；baseWeight=100；reqWeaponType=ranged；exclusiveGroup=None；pool=common（全部来自 tuning-v0.1.json blessings[11]）。"
+    },
+    {
+      "id": "icon_r_multishot",
+      "category": "blessing_icon",
+      "title": "祝福图标：多重弹幕（r_multishot）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "r_multishot"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/12/id",
+          "quote": "r_multishot"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/12/name",
+          "quote": "多重弹幕"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_r_multishot.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：三支呈扇形散开的箭（每次多射 1 发）；建议主色：gold2 #f5c542 箭尖，steel2 #c8d4e6 箭杆。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：弹道；稀有度：稀有。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['弹道']；maxStar=2；baseWeight=100；reqWeaponType=ranged；exclusiveGroup=None；pool=rare（全部来自 tuning-v0.1.json blessings[12]）。"
+    },
+    {
+      "id": "icon_r_sword_wave",
+      "category": "blessing_icon",
+      "title": "祝福图标：剑气纵横（r_sword_wave）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "r_sword_wave"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/13/id",
+          "quote": "r_sword_wave"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/13/name",
+          "quote": "剑气纵横"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_r_sword_wave.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：一道月牙剑气弧（近战挥砍飞出剑气）；建议主色：cyan2 #6fe3f0 弧心，white #f4f6fb 外缘。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：近战、弹道；稀有度：稀有。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['近战', '弹道']；maxStar=2；baseWeight=100；reqWeaponType=melee；exclusiveGroup=None；pool=rare（全部来自 tuning-v0.1.json blessings[13]）。"
+    },
+    {
+      "id": "icon_r_dash_blast",
+      "category": "blessing_icon",
+      "title": "祝福图标：残影爆破（r_dash_blast）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "r_dash_blast"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/14/id",
+          "quote": "r_dash_blast"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/14/name",
+          "quote": "残影爆破"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_r_dash_blast.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：残影剪影 + 星形爆点（冲刺结束延迟爆炸）；建议主色：cyan2 #6fe3f0 残影，gold2 #f5c542 爆点。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：冲刺；稀有度：稀有。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['冲刺']；maxStar=2；baseWeight=100；reqWeaponType=any；exclusiveGroup=None；pool=rare（全部来自 tuning-v0.1.json blessings[14]）。"
+    },
+    {
+      "id": "icon_r_dash_slash",
+      "category": "blessing_icon",
+      "title": "祝福图标：瞬身斩（r_dash_slash）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "r_dash_slash"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/15/id",
+          "quote": "r_dash_slash"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/15/name",
+          "quote": "瞬身斩"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_r_dash_slash.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：斜向闪电状斩痕 + 残影线（冲刺路径伤害）；建议主色：cyan2 #6fe3f0 斩痕，white #f4f6fb 残影线。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：冲刺、近战；稀有度：稀有。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['冲刺', '近战']；maxStar=2；baseWeight=100；reqWeaponType=any；exclusiveGroup=None；pool=rare（全部来自 tuning-v0.1.json blessings[15]）。"
+    },
+    {
+      "id": "icon_r_pyro_core",
+      "category": "blessing_icon",
+      "title": "祝福图标：烈焰核心（r_pyro_core）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "r_pyro_core"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/16/id",
+          "quote": "r_pyro_core"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/16/name",
+          "quote": "烈焰核心"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_r_pyro_core.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：圆形核心 + 外环火焰（灼烧翻倍、灼烧死亡爆炸）；建议主色：red2 #d94f4f 外环火焰，gold2 #f5c542 核心。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：火焰；稀有度：稀有。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['火焰']；maxStar=1；baseWeight=90；reqWeaponType=any；exclusiveGroup=element_core；pool=rare（全部来自 tuning-v0.1.json blessings[16]）。"
+    },
+    {
+      "id": "icon_r_cryo_core",
+      "category": "blessing_icon",
+      "title": "祝福图标：寒霜核心（r_cryo_core）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "r_cryo_core"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/17/id",
+          "quote": "r_cryo_core"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/17/name",
+          "quote": "寒霜核心"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_r_cryo_core.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：圆形核心 + 六角冰晶外环（减速倍率提升、碎冰）；建议主色：cyan2 #6fe3f0 冰晶，white #f4f6fb 核心。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：冰霜；稀有度：稀有。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['冰霜']；maxStar=1；baseWeight=90；reqWeaponType=any；exclusiveGroup=element_core；pool=rare（全部来自 tuning-v0.1.json blessings[17]）。"
+    },
+    {
+      "id": "icon_r_berserk",
+      "category": "blessing_icon",
+      "title": "祝福图标：背水一战（r_berserk）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "r_berserk"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/18/id",
+          "quote": "r_berserk"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/18/name",
+          "quote": "背水一战"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_r_berserk.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：裂纹心形 + 向上箭头（半血以下增伤加速）；建议主色：red2 #d94f4f 心形，gold2 #f5c542 箭头。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：攻击、生存；稀有度：稀有。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['攻击', '生存']；maxStar=2；baseWeight=90；reqWeaponType=any；exclusiveGroup=None；pool=rare（全部来自 tuning-v0.1.json blessings[18]）。"
+    },
+    {
+      "id": "icon_r_echo_strike",
+      "category": "blessing_icon",
+      "title": "祝福图标：回响连击（r_echo_strike）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "r_echo_strike"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/19/id",
+          "quote": "r_echo_strike"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/19/name",
+          "quote": "回响连击"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_r_echo_strike.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：双剑叠影 + 两道声波弧（连续命中同一目标追加伤害）；建议主色：steel2 #c8d4e6 剑影，purple2 #8a6be0 声波弧。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：攻击；稀有度：稀有。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['攻击']；maxStar=2；baseWeight=100；reqWeaponType=any；exclusiveGroup=None；pool=rare（全部来自 tuning-v0.1.json blessings[19]）。"
+    },
+    {
+      "id": "icon_f_life_crystal",
+      "category": "blessing_icon",
+      "title": "祝福图标：生命结晶（f_life_crystal）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "blessingId": "f_life_crystal"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/note",
+          "quote": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/ui/screens/blessingDraft/cardContent/icon/rectInCard"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/20/id",
+          "quote": "f_life_crystal"
+        },
+        {
+          "file": "docs/design/tuning-v0.1.json",
+          "pointer": "/blessings/20/name",
+          "quote": "生命结晶"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/icons/blessing_f_life_crystal.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "16×16 素材画布（1 基准格）；卡面 icon rectInCard [24,37,32,32] 为 32×32 逻辑像素，素材按 2× 整数倍放大绘制正好填满（与 art-spec「只整数倍放大」一致，core-loop 亦写「中央像素图标（32×32 px 放大 2 倍）」）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态图标（无动画）。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标）。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "默认左上角；程序把 16×16 画布按 2× 绘制进卡面 icon rect [24,37,32,32]（相对卡片左上角）。"
+      },
+      "placeholder": {
+        "summary": "标签主色 32×32 色块（flow-ui 现行占位，程序绘制）",
+        "detail": "素材到位前保持 flow-ui 现行占位：在卡面 icon rect [24,37,32,32] 内画 32×32 的标签主色色块（程序绘制，不用素材）。"
+      },
+      "brief": "16×16 像素图标，单主体居中、1 px ink #14182a 描边、只用 27 色；图案：菱形水晶 + 内嵌心形芯（保底卡：最大生命 + 回血）；建议主色：green2 #58d68d 水晶，white #f4f6fb 心形芯。同一标签的图标可共享主色，但 21 张图形状必须彼此可辨（不可只靠颜色区分）。标签：生存；稀有度：保底。",
+      "needsRuntimeConfirm": true,
+      "basis": "16×16 源画布 + 2× 显示为建议值（flow-ui 只固定卡面 rect 32×32 逻辑像素；若实机觉得 16×16 表达力不足，备选 32×32 原生 1×，需 lead/程序确认）；帧数 1 由静态图标性质决定。",
+      "notes": "tags=['生存']；maxStar=999；baseWeight=0；reqWeaponType=any；exclusiveGroup=None；pool=fallback（全部来自 tuning-v0.1.json blessings[20]）。"
+    },
+    {
+      "id": "touch_btn_interact",
+      "category": "touch_button",
+      "title": "触控「交互」情境按钮 btn_interact（48×48 素材）",
+      "priority": "must_have",
+      "priorityLabel": "首版必须有",
+      "designIds": {
+        "controlId": "btn_interact"
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/touchLayout/controls/4/id",
+          "quote": "btn_interact"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/touchLayout/controls/4/note",
+          "quote": "无专用素材"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/touchLayout/controls/4/displayPx/1x"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/touchLayout/controls/4/displayPx/2x"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/touchLayout/controls/4/action",
+          "quote": "情境显示"
+        },
+        {
+          "file": "docs/design/flow-ui-f1.json",
+          "pointer": "/touchLayout/integerMultipleRule",
+          "quote": "显示宽高 = 素材像素尺寸 × 整数倍率"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/touch/btn_interact.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 48,
+        "height": 48,
+        "tilesW": 3.0,
+        "tilesH": 3.0,
+        "largerThanBaseTile": true,
+        "reason": "flow-ui displayPx 1x=[48,48]、2x=[96,96]，且 integerMultipleRule 要求「显示宽高 = 素材像素尺寸 × 整数倍率（只允许 1×/2×）」→ 素材必须为 48×48，1× 画 48×48、2× 画 96×96（与现有 btn_pause.png 48×48 同档）。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态（无动画）；按下态由程序叠加高亮/遮罩，不靠素材帧。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（正面图标，正对玩家）；手掌/感叹号图案居中，圆外透明。",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "space": "canvas_px",
+        "rule": "左上角；DOM 覆盖层按 flow-ui centerRatio [0.94,0.56] 与显示尺寸 48/96 定位矩形，素材铺满整个按钮矩形。"
+      },
+      "placeholder": {
+        "summary": "保持 flow-ui 现行占位：CSS 圆形按钮 + 文字「交互」（48 / 96 CSS px）",
+        "detail": "素材到位前按 flow-ui note：DOM 用 CSS 圆形按钮 + 文字「交互」绘制，尺寸 48 / 96 与其它 1×/2× 档对齐；仅在角色进入可交互物 32 px 内时显示。"
+      },
+      "brief": "48×48 像素圆钮：底色 ink #14182a / stone1 #1e2238 圆面 + steel2 #c8d4e6 1–2 px 外环，中央画手掌（skin #f2c9a0，轮廓 ink）或感叹号（gold2 #f5c542，1 px ink 描边）图案，圆外透明；风格对齐现有 btn_attack.png / btn_dash.png / btn_pause.png（只用 27 色，alpha 只 0/255）。core-loop 原文「手掌/感叹号像素图标」。",
+      "needsRuntimeConfirm": false,
+      "basis": "48×48 与 1×/2× 显示尺寸由 flow-ui touchLayout 固定（非建议值）；单帧静态与现有 btn_attack/btn_dash/btn_pause 同为单张 PNG，属同源推定。图案用「手掌/感叹号」来自 core-loop 第 7.2 节触控表。",
+      "notes": "flow-ui touchLayout.controls[4].asset 现为 null、assetSizePx 为 null；素材到位后需在 manifest.json 登记并回填 flow-ui 的 asset/assetSizePx（由对应负责人执行，本卡不改）。"
+    },
+    {
+      "id": "vfx_burn",
+      "category": "vfx",
+      "title": "灼烧状态指示火苗（2 帧，可延后）",
+      "priority": "defer",
+      "priorityLabel": "可延后",
+      "designIds": {
+        "effectOps": [
+          "applyBurn",
+          "burnCoreModify"
+        ],
+        "blessingIds": [
+          "c_burn",
+          "r_pyro_core"
+        ]
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/9/effects/0/op",
+          "quote": "applyBurn"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/16/effects/0/op",
+          "quote": "burnCoreModify"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/9/effects/0/dpsPerStar"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/9/effects/0/durationSec"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/vfx/burn_0.png",
+          "frame": 0,
+          "relation": "base"
+        },
+        {
+          "path": "assets/pixel/vfx/burn_1.png",
+          "frame": 1,
+          "relation": "independent_pose"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "1 基准格 16×16 画布，火苗可见约 6×8 px，透明背景。"
+      },
+      "frameCount": 2,
+      "frameRelation": "帧 0 = 基准火苗；帧 1 = 独立姿态（火舌形状左右摆动/分叉，不是整体位移帧）。两帧循环。",
+      "frameRelationKinds": [
+        "independent_pose"
+      ],
+      "frameMs": 150,
+      "loop": true,
+      "facing": "无方向（正面火苗）。",
+      "anchor": {
+        "x": 8,
+        "y": 15,
+        "space": "canvas_px",
+        "rule": "底边中心（火苗根部）对齐敌人精灵顶部中心：绘制左上角 = (round(enemyCenterX)-8, enemyTop-15)。"
+      },
+      "placeholder": {
+        "summary": "程序在敌人头顶画 2–3 px 橙红像素点（red2 #d94f4f / gold2 #f5c542）闪烁",
+        "detail": "素材到位前：灼烧持续期间在敌人精灵顶部用 fillRect 画 2×3 px 的 red2 #d94f4f 火点 + 1×1 gold2 #f5c542 芯，按 150 ms 闪烁；不新增占位素材。"
+      },
+      "brief": "灼烧指示火苗：red2 #d94f4f 外焰、gold2 #f5c542 焰芯、1 px ink 描边；小尺寸高对比，叠在敌人头顶不遮挡血条。",
+      "needsRuntimeConfirm": true,
+      "basis": "尺寸/帧数/帧间隔均为建议值（content-f1 只给灼烧数值，core-loop 文字「命中的敌人头顶冒火焰持续掉血」）。",
+      "notes": "VFX 类均为可延后增强项：不是 flow-ui/content-f1 的 asset 字段引用，而是 content-f1 祝福效果与 core-loop 反馈描述推导；首版程序可用占位绘制。"
+    },
+    {
+      "id": "vfx_frost_mark",
+      "category": "vfx",
+      "title": "冰霜减速标记覆盖层（1 帧，可延后）",
+      "priority": "defer",
+      "priorityLabel": "可延后",
+      "designIds": {
+        "effectOps": [
+          "applySlow",
+          "slowMultiplier"
+        ],
+        "blessingIds": [
+          "c_frost",
+          "r_cryo_core"
+        ]
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/10/effects/0/op",
+          "quote": "applySlow"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/17/effects/0/op",
+          "quote": "slowMultiplier"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/10/effects/0/durationSec"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/vfx/frost_mark.png",
+          "frame": 0,
+          "relation": "single_frame"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "1 基准格 16×16 画布，叠加在敌人精灵上；透明背景、只在轮廓/脚下留霜纹像素，不遮住敌人主体。"
+      },
+      "frameCount": 1,
+      "frameRelation": "单帧静态（无动画）；覆盖层随敌人移动由程序每帧重绘，不靠素材帧。",
+      "frameRelationKinds": [
+        "single_frame"
+      ],
+      "frameMs": null,
+      "loop": false,
+      "facing": "无方向（覆盖层，跟随敌人朝向由程序翻转或不翻转均可，图案近似中心对称）。",
+      "anchor": {
+        "x": 8,
+        "y": 8,
+        "space": "canvas_px",
+        "rule": "画布中心对齐敌人精灵中心；绘制左上角 = (round(cx)-8, round(cy)-8)。"
+      },
+      "placeholder": {
+        "summary": "程序在减速敌人脚下画 1 px cyan2 #6fe3f0 像素环/头顶 2×2 青点",
+        "detail": "素材到位前：减速持续期间在敌人精灵底部画 1 px 高 cyan2 #6fe3f0 像素横线/青点闪烁；不新增占位素材。"
+      },
+      "brief": "霜痕标记：cyan2 #6fe3f0 / cyan1 #2b7a9b 的 2–4 px 冰晶点 + 1 px 霜边，叠在敌人肩部/脚下；不要整块盖住敌人（需保持辨识度）。",
+      "needsRuntimeConfirm": true,
+      "basis": "尺寸/帧数为建议值（content-f1 只给减速数值，core-loop 文字「冰霜减速」）。",
+      "notes": "VFX 可延后项。"
+    },
+    {
+      "id": "vfx_explosion",
+      "category": "vfx",
+      "title": "爆炸特效（3 帧，可延后）",
+      "priority": "defer",
+      "priorityLabel": "可延后",
+      "designIds": {
+        "effectOps": [
+          "delayedExplosion",
+          "explodeAroundPosition"
+        ],
+        "blessingIds": [
+          "r_dash_blast",
+          "r_pyro_core"
+        ]
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/14/effects/0/op",
+          "quote": "delayedExplosion"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/14/effects/0/radiusPx"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/16/effects/1/op",
+          "quote": "explodeAroundPosition"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/16/effects/1/radiusPx"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/vfx/explosion_0.png",
+          "frame": 0,
+          "relation": "base"
+        },
+        {
+          "path": "assets/pixel/vfx/explosion_1.png",
+          "frame": 1,
+          "relation": "independent_pose"
+        },
+        {
+          "path": "assets/pixel/vfx/explosion_2.png",
+          "frame": 2,
+          "relation": "independent_pose"
+        }
+      ],
+      "pixelSize": {
+        "width": 48,
+        "height": 48,
+        "tilesW": 3.0,
+        "tilesH": 3.0,
+        "largerThanBaseTile": true,
+        "reason": "半径 40 px（r_dash_blast）/ 36 px（r_pyro_core）的爆炸范围直径 72–80 px；48×48 画布（3×3 基准格）画扩散的火光/烟圈，程序可按半径微调绘制尺寸；16×16 画不下。"
+      },
+      "frameCount": 3,
+      "frameRelation": "帧 0 起爆（小而亮）→ 帧 1 扩张（中圈）→ 帧 2 消散（外圈稀疏）；三帧是独立姿态（轮廓逐帧不同），不是整体位移帧。",
+      "frameRelationKinds": [
+        "independent_pose"
+      ],
+      "frameMs": 80,
+      "loop": false,
+      "facing": "无方向（中心对称爆炸）。",
+      "anchor": {
+        "x": 24,
+        "y": 24,
+        "space": "canvas_px",
+        "rule": "画布中心对齐爆炸圆心；绘制左上角 = (round(cx)-24, round(cy)-24)。"
+      },
+      "placeholder": {
+        "summary": "程序按 radiusPx 画 2 px 橙红像素环并在 0.25 s 内扩散",
+        "detail": "素材到位前：在爆炸圆心按 radiusPx 画 red2 #d94f4f / gold2 #f5c542 的 2 px 像素环，0.25 s 内从 0.4× 扩散到 1× 后消失（core-loop 写爆炸动画 0.25 s）；不新增占位素材。"
+      },
+      "brief": "爆炸特效 3 帧：白/金亮芯（white #f4f6fb / gold2 #f5c542）→ red2 #d94f4f 火环 → red1 #8f2a3a 稀疏烟圈；像素块风格、无半透明（alpha 只 0/255，可用稀疏像素表达消散）。",
+      "needsRuntimeConfirm": true,
+      "basis": "48×48 画布由半径 36–40 px 推导；3 帧 ×80 ms=240 ms 对齐 core-loop「视觉爆炸动画 0.25 s」；具体帧画法与 1× 绘制尺寸为建议值，需实机确认。",
+      "notes": "VFX 可延后项；r_dash_blast 的残影复用现有 hero 精灵（见 reuseExistingAssets），不另请求素材。"
+    },
+    {
+      "id": "vfx_shatter",
+      "category": "vfx",
+      "title": "碎冰特效（2 帧，可延后）",
+      "priority": "defer",
+      "priorityLabel": "可延后",
+      "designIds": {
+        "effectOps": [
+          "shatterOncePerTarget"
+        ],
+        "blessingIds": [
+          "r_cryo_core"
+        ]
+      },
+      "sourceRefs": [
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/17/effects/1/op",
+          "quote": "shatterOncePerTarget"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/17/effects/1/baseDamage"
+        },
+        {
+          "file": "docs/design/content-f1.json",
+          "pointer": "/blessings/17/effects/1/hpPctThreshold"
+        }
+      ],
+      "suggestedFiles": [
+        {
+          "path": "assets/pixel/vfx/shatter_0.png",
+          "frame": 0,
+          "relation": "base"
+        },
+        {
+          "path": "assets/pixel/vfx/shatter_1.png",
+          "frame": 1,
+          "relation": "independent_pose"
+        }
+      ],
+      "pixelSize": {
+        "width": 16,
+        "height": 16,
+        "tilesW": 1.0,
+        "tilesH": 1.0,
+        "largerThanBaseTile": false,
+        "reason": "1 基准格 16×16 画布，冰屑可见约 12×12 px 居中，透明背景。"
+      },
+      "frameCount": 2,
+      "frameRelation": "帧 0 = 冰晶崩裂（碎片向中心聚拢/交叉）→ 帧 1 = 碎片四散（独立姿态，轮廓不同，不是位移帧）。",
+      "frameRelationKinds": [
+        "independent_pose"
+      ],
+      "frameMs": 100,
+      "loop": false,
+      "facing": "无方向（中心对称）。",
+      "anchor": {
+        "x": 8,
+        "y": 8,
+        "space": "canvas_px",
+        "rule": "画布中心对齐敌人精灵中心；绘制左上角 = (round(cx)-8, round(cy)-8)。"
+      },
+      "placeholder": {
+        "summary": "程序在敌人中心画 cyan2 像素十字/4 个散开小方块",
+        "detail": "素材到位前：触发碎冰时在敌人中心画 2×2 px cyan2 #6fe3f0 / white #f4f6fb 像素十字，100 ms 后换成 4 个向外偏移的 1×1 小方块；不新增占位素材。"
+      },
+      "brief": "碎冰特效 2 帧：cyan2 #6fe3f0 / white #f4f6fb 的尖锐菱形碎片 + 1 px ink 描边；像素块风格、无半透明。",
+      "needsRuntimeConfirm": true,
+      "basis": "尺寸/帧数/帧间隔为建议值（content-f1 只给碎冰数值 25 点与触发阈值 30%）。",
+      "notes": "VFX 可延后项。"
+    }
+  ],
+  "existingAssetsReferenced": [
+    {
+      "path": "assets/pixel/enemies/bat_0.png",
+      "width": 16,
+      "height": 16,
+      "kind": "enemy",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/enemies/bat_1.png",
+      "width": 16,
+      "height": 16,
+      "kind": "enemy",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/enemies/skeleton_0.png",
+      "width": 16,
+      "height": 16,
+      "kind": "enemy",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/enemies/skeleton_1.png",
+      "width": 16,
+      "height": 16,
+      "kind": "enemy",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/enemies/slime_0.png",
+      "width": 16,
+      "height": 16,
+      "kind": "enemy",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/enemies/slime_1.png",
+      "width": 16,
+      "height": 16,
+      "kind": "enemy",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/pickups/chest.png",
+      "width": 16,
+      "height": 16,
+      "kind": "pickup",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/pickups/coin.png",
+      "width": 16,
+      "height": 16,
+      "kind": "pickup",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/pickups/heart.png",
+      "width": 16,
+      "height": 16,
+      "kind": "pickup",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/tiles/door_closed.png",
+      "width": 16,
+      "height": 16,
+      "kind": "tile",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/tiles/stairs_down.png",
+      "width": 16,
+      "height": 16,
+      "kind": "tile",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/touch/btn_attack.png",
+      "width": 64,
+      "height": 64,
+      "kind": "touch",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/touch/btn_dash.png",
+      "width": 64,
+      "height": 64,
+      "kind": "touch",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/touch/btn_pause.png",
+      "width": 48,
+      "height": 48,
+      "kind": "touch",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/touch/joystick_base.png",
+      "width": 96,
+      "height": 96,
+      "kind": "touch",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/touch/joystick_knob.png",
+      "width": 48,
+      "height": 48,
+      "kind": "touch",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/ui/hp_bar_fill.png",
+      "width": 64,
+      "height": 10,
+      "kind": "ui",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    },
+    {
+      "path": "assets/pixel/ui/hp_bar_frame.png",
+      "width": 64,
+      "height": 10,
+      "kind": "ui",
+      "referencedBy": [
+        "docs/design/flow-ui-f1.json"
+      ],
+      "note": "已在 assets/pixel/manifest.json 中，不列入需求"
+    }
+  ],
+  "adjudicatedNoChange": [
+    {
+      "path": "assets/pixel/tiles/door_closed.png",
+      "width": 16,
+      "height": 16,
+      "rule": "出口门/战斗房门为 2 格宽、并排两张 16×16 door_closed.png（任务 #7 已裁定）；door_closed.png 不需要改、不列入需求。",
+      "sourceRef": {
+        "file": "docs/design/flow-ui-f1.json",
+        "pointer": "/flow/roomEnterAndDoors/closedDoorResolution",
+        "quote": "并排两张：关门时门洞的 2 格各绘制一张 16×16 的 assets/pixel/tiles/door_closed.png"
+      }
+    }
+  ],
+  "programDrawnNoAsset": [
+    {
+      "element": "HUD 小地图 hud_minimap",
+      "rule": "kind=minimap，程序按 5×5 逻辑格、每格 3×3 px 点 + 1 px 间距绘制（flow-ui ui.screens.hud.elements[9]），不引用素材。",
+      "sourceRef": {
+        "file": "docs/design/flow-ui-f1.json",
+        "pointer": "/ui/screens/hud/elements/9/note",
+        "quote": "5×5 逻辑格缩略"
+      }
+    },
+    {
+      "element": "HUD 暂停图标 hud_pause_icon",
+      "rule": "kind=icon，程序绘制两条 3×10 竖条 #c8d4e6（热区 [294,0,24,20]）；触控暂停按钮另有现有 btn_pause.png。",
+      "sourceRef": {
+        "file": "docs/design/flow-ui-f1.json",
+        "pointer": "/ui/screens/hud/elements/10/note",
+        "quote": "程序绘制两条 3×10 竖条"
+      }
+    },
+    {
+      "element": "Boss 血条与名字 bossHud",
+      "rule": "全部为 rect/border/text，程序绘制，不引用素材。",
+      "sourceRef": {
+        "file": "docs/design/flow-ui-f1.json",
+        "pointer": "/ui/screens/bossHud/visibleWhen"
+      }
+    },
+    {
+      "element": "面板/按钮/标题/死亡/胜利/暂停界面",
+      "rule": "kind 为 panel/button/text/rect，程序绘制矩形与文字，不引用素材。",
+      "sourceRef": {
+        "file": "docs/design/flow-ui-f1.json",
+        "pointer": "/ui/screens/pause/elements/1/kind",
+        "quote": "button"
+      }
+    },
+    {
+      "element": "祝福卡标签色块",
+      "rule": "标签为文字/色块（程序绘制），不引用素材。",
+      "sourceRef": {
+        "file": "docs/design/flow-ui-f1.json",
+        "pointer": "/ui/screens/blessingDraft/cardContent/tags/note",
+        "quote": "标签文字/色块，最多显示 2 个标签"
+      }
+    },
+    {
+      "element": "开门后的门洞",
+      "rule": "openDoorVisual：门洞 2 格不绘制 door 素材，按普通可行走地板（floor_a/floor_b/floor_c_moss）绘制，无碰撞；不需要「开门帧」素材。",
+      "sourceRef": {
+        "file": "docs/design/flow-ui-f1.json",
+        "pointer": "/flow/roomEnterAndDoors/openDoorVisual",
+        "quote": "门洞 2 格不绘制 door 素材"
+      }
+    },
+    {
+      "element": "楼梯出现光晕",
+      "rule": "stairs_down.png 现有；appearing 用 alpha 0.35，active 全亮 + 光晕（光晕程序绘制），不另需素材。",
+      "sourceRef": {
+        "file": "docs/design/flow-ui-f1.json",
+        "pointer": "/flow/stairs/asset",
+        "quote": "assets/pixel/tiles/stairs_down.png"
+      }
+    },
+    {
+      "element": "敌人受击白闪 / 攻击前摇闪烁",
+      "rule": "程序用白色遮罩（现有 getWhiteMask 同法）叠色，不需要受击帧素材。",
+      "sourceRef": {
+        "file": "docs/design/flow-ui-f1.json",
+        "pointer": "/enemySprites/slime/frameMs"
+      }
+    },
+    {
+      "element": "Boss 阶段切换白闪（1.0 s 无敌硬直）",
+      "rule": "core-loop 写「Boss 闪白光停止攻击与移动」→ 程序白色遮罩；content-f1 phase2Overrides 不要求二阶段专属外观帧。",
+      "sourceRef": {
+        "file": "docs/design/flow-ui-f1.json",
+        "pointer": "/flow/boss/skillLoopRef",
+        "quote": "HP<=50% 转二阶段，1.0 s 无敌硬直，移速 40→55"
+      }
+    },
+    {
+      "element": "Boss 冲锋红色预警条",
+      "rule": "程序按 widthPx 26 绘制地面红条预警（telegraphSec 0.75 s），不引用素材。",
+      "sourceRef": {
+        "file": "docs/design/content-f1.json",
+        "pointer": "/bossF1/phase1Loop/1/widthPx"
+      }
+    },
+    {
+      "element": "伤害飘字 / 血条 / 经验条 / 冷却遮罩 / 瞄准线",
+      "rule": "程序绘制文字与矩形，不引用素材。",
+      "sourceRef": {
+        "file": "docs/design/flow-ui-f1.json",
+        "pointer": "/ui/screens/hud/elements/4/clip",
+        "quote": "填充宽度 round(64 * xp / xpToNext(level))"
+      }
+    }
+  ],
+  "reuseExistingAssets": [
+    {
+      "need": "闪避/冲刺残影（r_dash_blast 的残影、r_dash_slash 的瞬身残影）",
+      "reuse": [
+        "assets/pixel/hero/hero_walk_0.png",
+        "assets/pixel/hero/hero_walk_1.png",
+        "assets/pixel/hero/hero_walk_2.png",
+        "assets/pixel/hero/hero_walk_3.png"
+      ],
+      "rule": "复用现有主角行走帧，由程序按 alpha 衰减叠画（半透明是程序绘制参数，不是素材 alpha）；不请求新残影素材。"
+    },
+    {
+      "need": "金币掉落/磁吸",
+      "reuse": [
+        "assets/pixel/pickups/coin.png"
+      ],
+      "rule": "flow-ui worldObjects.coin 已引用，现有。"
+    },
+    {
+      "need": "血珠（回 10 HP / Boss 死亡回 20 HP）",
+      "reuse": [
+        "assets/pixel/pickups/heart.png"
+      ],
+      "rule": "flow-ui worldObjects.heart 已引用，现有。"
+    },
+    {
+      "need": "宝箱",
+      "reuse": [
+        "assets/pixel/pickups/chest.png"
+      ],
+      "rule": "flow-ui worldObjects.chest 已引用，现有；开启后的外观由程序切换（不再可交互），不需要开箱帧。"
+    },
+    {
+      "need": "房门/出口楼梯",
+      "reuse": [
+        "assets/pixel/tiles/door_closed.png",
+        "assets/pixel/tiles/stairs_down.png"
+      ],
+      "rule": "现有；门为 2 格并排两张（#7 裁定），不改。"
+    },
+    {
+      "need": "F1 普通敌人（slime / bat / skeleton_archer）基础精灵",
+      "reuse": [
+        "assets/pixel/enemies/slime_0.png",
+        "assets/pixel/enemies/slime_1.png",
+        "assets/pixel/enemies/bat_0.png",
+        "assets/pixel/enemies/bat_1.png",
+        "assets/pixel/enemies/skeleton_0.png",
+        "assets/pixel/enemies/skeleton_1.png"
+      ],
+      "rule": "flow-ui enemySprites 已引用，现有；精英版另见 elite_* 请求。"
+    },
+    {
+      "need": "玩家攻击/待机/行走、血条、心形、金币、触控攻击/闪避/暂停/摇杆",
+      "reuse": [
+        "assets/pixel/hero/hero_attack_0.png",
+        "assets/pixel/ui/hp_bar_fill.png",
+        "assets/pixel/ui/hp_bar_frame.png",
+        "assets/pixel/touch/btn_attack.png",
+        "assets/pixel/touch/btn_dash.png",
+        "assets/pixel/touch/btn_pause.png",
+        "assets/pixel/touch/joystick_base.png",
+        "assets/pixel/touch/joystick_knob.png"
+      ],
+      "rule": "flow-ui 已引用且 manifest 现有，不重复请求。"
+    }
+  ],
+  "notRequestedOutOfScope": [
+    {
+      "topic": "武器/装备/升级图标（含 4 把初始武器卡面图标）",
+      "reason": "flow-ui weaponSelect 的 4 张卡是 kind=card（weaponId + 文字），没有引用图标素材；art-spec §10 虽声明未做，但不属于本卡「flow-ui-f1.json 与 content-f1.json 引用而 manifest 没有」的范围。"
+    },
+    {
+      "topic": "各武器专属主角攻击帧（短弓/法杖/双刃）",
+      "reason": "flow-ui/content-f1 未引用；现有 hero_attack_0..2 是长剑挥砍，本卡不扩张到武器外观。"
+    },
+    {
+      "topic": "房间装饰（柱子、火把、陷阱）、光照遮罩、开门帧、敌人受击/死亡帧",
+      "reason": "flow-ui/content-f1 未引用这些素材（开门直接用普通地板绘制；受击用程序白闪）；art-spec §10 已声明未覆盖，留给后续批次。"
+    },
+    {
+      "topic": "Boss 死亡动画帧 / 二阶段专属外观帧",
+      "reason": "flow-ui flow.boss 写 hp<=0 立即 bossFightActive=false、门重开、1.0 s 后楼梯 active；content-f1 phase2Overrides 只改数值；无来源要求专属帧。"
+    },
+    {
+      "topic": "敌人 charger/shaman/turret 及其投射物、Boss magma_colossus/abyss_warden_nightmare/magma_colossus_overload/lord_of_abyss",
+      "reason": "tuning 中 unlockFloor 分别为 2/3/4 或 floors 不含 1，不属于 F1 首批可玩内容。"
+    },
+    {
+      "topic": "小地图房型图标",
+      "reason": "flow-ui hud_minimap 是 kind=minimap，按 3×3 px 色点程序绘制，不引用素材。"
+    }
+  ],
+  "openQuestions": [
+    "Boss 待机 2 帧、500 ms/帧、帧 1 上移 1 px；cast 姿态 1 帧仅用于 charge 前摇 0.75 s——帧数/节奏为建议值，需实机确认。",
+    "精英变体 16×16 素材由程序按 radiusMult=1.25 最近邻放大到 20×20：非整数倍放大可能出现像素宽窄不均，需实机确认观感；备选为美术直接出 20×20 原生画布、程序按 1× 绘制（画面尺寸不变，需 lead/程序确认）。",
+    "精英「紫金」调色板为本卡建议（tuning/content-f1 只写「切换精英调色板」未给具体颜色），需美术与 lead 确认；确认前美术可按 brief 配色。",
+    "投射物素材按「朝右 0°」绘制、程序按飞行方向旋转（最近邻）：与 art-spec「不旋转（翻转除外）」的旧表述不同，属本卡提出的例外，需程序确认实现方式（旋转绘制或改多朝向帧）。",
+    "法杖魔弹、短弓箭矢、Boss 圆弹、剑气波在 16×16/24×24 画布内的可见像素尺寸（8×8 / 12×4 / 8×8 / 10×18–20）为建议值，需与程序碰撞半径（projectileRadiusPx=3、Boss 圆弹半径 4）实机对齐。",
+    "祝福图标 16×16 源画布按 2× 显示进 32×32 逻辑像素卡面 icon rect：为建议值；若实机觉得表达力不足，备选 32×32 原生 1×（需 lead/程序确认）。",
+    "经验珠在 flow-ui 仅于流程文字中引用（无 asset 字段），本卡按 roomClear 掉落物补列为缺口；16×16 单帧为建议值。",
+    "VFX 4 项（burn/frost_mark/explosion/shatter）为可延后增强项：尺寸、帧数、帧间隔均为建议值；首版由程序按占位方案绘制，不阻塞 F1。",
+    "btn_interact 48×48 与 1×/2× 显示尺寸由 flow-ui 固定，不是建议值；单帧静态与现有 btn_attack/btn_dash/btn_pause 一致。"
+  ],
+  "scopeLock": {
+    "console": false,
+    "multiplayerOrOnline": false,
+    "monetizationOrIapOrAds": false,
+    "accountLoginOrCloudSave": false
+  }
+}

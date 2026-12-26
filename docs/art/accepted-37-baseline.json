@@ -1,0 +1,192 @@
+{
+  "note": "#3 验收通过的 37 个 PNG 的只读哈希基线（#9 开工前建立，重跑生成器后必须差异 0）。",
+  "createdAt": "2026-12-26T17:15:00+08:00",
+  "count": 37,
+  "files": [
+    {
+      "path": "assets/pixel/enemies/bat_0.png",
+      "sha256": "0071bec399296aa6c105535dab0150927f06b3db332dd379097d9e71df966052",
+      "bytes": 215
+    },
+    {
+      "path": "assets/pixel/enemies/bat_1.png",
+      "sha256": "3a2a504bdf5ec6d84decd4d984bb9607076690d5fb8e2db56e1800103b1c7149",
+      "bytes": 185
+    },
+    {
+      "path": "assets/pixel/enemies/skeleton_0.png",
+      "sha256": "ec38d804c533a65eba9e939410abad0590b38ec58fd04dfbed64863924d55d8a",
+      "bytes": 180
+    },
+    {
+      "path": "assets/pixel/enemies/skeleton_1.png",
+      "sha256": "0d7a3c7f527d5e4ec49d97776e0463c25785a1891d9b82a9f8f2e604af9b0581",
+      "bytes": 180
+    },
+    {
+      "path": "assets/pixel/enemies/slime_0.png",
+      "sha256": "6ae1ab98624e2efdea38b424c7aa05697ba887fdeb5c96430d1de3cf05ce9796",
+      "bytes": 166
+    },
+    {
+      "path": "assets/pixel/enemies/slime_1.png",
+      "sha256": "c38753e7d0193cba3ba150574511fe5ce7a5d9b9185d706521902fb6333a6fa6",
+      "bytes": 168
+    },
+    {
+      "path": "assets/pixel/enemies/wisp_0.png",
+      "sha256": "0029792db6915f12327d0e7c178a1a913b810665de652e1b7a550d6a40a6d713",
+      "bytes": 195
+    },
+    {
+      "path": "assets/pixel/enemies/wisp_1.png",
+      "sha256": "30fa2a9a21f349ea30d611b086b50c97728aee41025b1998e543b6e51b9cc169",
+      "bytes": 198
+    },
+    {
+      "path": "assets/pixel/hero/hero_attack_0.png",
+      "sha256": "838dcfa9c986633d786b9a3c678e64f8dd4cbe46cc160257caa22013b526a6f8",
+      "bytes": 314
+    },
+    {
+      "path": "assets/pixel/hero/hero_attack_1.png",
+      "sha256": "f6220770895fd3709b7cfd982b5f04ea4f53192f8b243ff0f51ec5528b4876a1",
+      "bytes": 298
+    },
+    {
+      "path": "assets/pixel/hero/hero_attack_2.png",
+      "sha256": "a2f8531cbcb73df35f4a31b27b3f7bf68b67550035cb20d1dba0a05978eaa5ad",
+      "bytes": 322
+    },
+    {
+      "path": "assets/pixel/hero/hero_idle_0.png",
+      "sha256": "eed01f98a55d3d103f4a956feea188622a7a35358880ab091f44c3fab58ae1ff",
+      "bytes": 249
+    },
+    {
+      "path": "assets/pixel/hero/hero_idle_1.png",
+      "sha256": "f5e18f9208b955b0f3342b993cec8b10f870a55dc14bf62434b9477824937e1e",
+      "bytes": 249
+    },
+    {
+      "path": "assets/pixel/hero/hero_walk_0.png",
+      "sha256": "43d95b20dd6e479124e455802b4ebb8d153273b2768b8affe714ddaedb4601ea",
+      "bytes": 262
+    },
+    {
+      "path": "assets/pixel/hero/hero_walk_1.png",
+      "sha256": "44d19c6e1c55ab85501ca9f6b5746728dc93f44fb0fa29990f7d7abc91c78257",
+      "bytes": 263
+    },
+    {
+      "path": "assets/pixel/hero/hero_walk_2.png",
+      "sha256": "e9d658d06a8276ee0b661e688e0fc625dc90f7b05dedc7930fb9336ca51682f0",
+      "bytes": 262
+    },
+    {
+      "path": "assets/pixel/hero/hero_walk_3.png",
+      "sha256": "42513e0ad1329763bdb71c87dc800c4c58b07eccaf5a7e458f4dae17ff8df529",
+      "bytes": 253
+    },
+    {
+      "path": "assets/pixel/pickups/chest.png",
+      "sha256": "aae2043cdcbea25608eaa2d5c9d916324d11860c764a7c29d561cf97c290da4c",
+      "bytes": 162
+    },
+    {
+      "path": "assets/pixel/pickups/coin.png",
+      "sha256": "c7b3e95e021bf01052dca1e18c3fb1ee970508020e2a1b5e9aa334af517edf3a",
+      "bytes": 165
+    },
+    {
+      "path": "assets/pixel/pickups/heart.png",
+      "sha256": "c91751bc19e1548325d116ed289ee919d36cf7e483510e726ea9ed3874341043",
+      "bytes": 188
+    },
+    {
+      "path": "assets/pixel/pickups/key.png",
+      "sha256": "31c98582bd25a2a62f9a782c0ace0f3fd9e7af68fcb5f673da6fa7cc25cc81d8",
+      "bytes": 171
+    },
+    {
+      "path": "assets/pixel/tiles/door_closed.png",
+      "sha256": "935012ea413c0e5b2e819f990960a0113532682817fd30a65ca8fcf0555d3087",
+      "bytes": 185
+    },
+    {
+      "path": "assets/pixel/tiles/floor_a.png",
+      "sha256": "64e1bbb2c18c0542e2fdbe2c8b8e6209d1f6bab0edad70d4b29c7d13818b795f",
+      "bytes": 157
+    },
+    {
+      "path": "assets/pixel/tiles/floor_b.png",
+      "sha256": "89c27f694761bf81d20e2920a7fa7512da6c5fa4d95dee6d770ac6e1ca3d8bd8",
+      "bytes": 157
+    },
+    {
+      "path": "assets/pixel/tiles/floor_c_moss.png",
+      "sha256": "7b107f419a5c0bb0b81853455ae05751bff5ca7ec58f94975e3e3112661a55e3",
+      "bytes": 191
+    },
+    {
+      "path": "assets/pixel/tiles/stairs_down.png",
+      "sha256": "9f281f3d063649fcede85c238bf7f07e021d4154e9d0004b6fe669c9cb5d1ee7",
+      "bytes": 145
+    },
+    {
+      "path": "assets/pixel/tiles/wall_front.png",
+      "sha256": "0edd4fa2c9b3d0393bc22c41865b5a6abafe3dc110fb310e8974ebb8afbd6264",
+      "bytes": 161
+    },
+    {
+      "path": "assets/pixel/tiles/wall_top.png",
+      "sha256": "c4c35be8e72e1c393fbf1d471ed18d51d8ff679a39fa667a8647f88b977e7d55",
+      "bytes": 147
+    },
+    {
+      "path": "assets/pixel/touch/btn_attack.png",
+      "sha256": "2608b9511d47b9bab8f7b3e0943679bc9be56a043180983cb597d4869af36966",
+      "bytes": 699
+    },
+    {
+      "path": "assets/pixel/touch/btn_dash.png",
+      "sha256": "1162c80c644ccab60ea226ff21926bded60acfa6ff3d03247dbd62b7df2dc488",
+      "bytes": 623
+    },
+    {
+      "path": "assets/pixel/touch/btn_pause.png",
+      "sha256": "f3abc235d05371bb59cf8bb7d231126579d866e67e10914378af99bcc811c739",
+      "bytes": 398
+    },
+    {
+      "path": "assets/pixel/touch/joystick_base.png",
+      "sha256": "6aafbd9c8ad7d55c508f17f5929de17185de7281881efc09bf35cedf049da4ef",
+      "bytes": 830
+    },
+    {
+      "path": "assets/pixel/touch/joystick_knob.png",
+      "sha256": "8c4fbb4747860468af239601c466d50d7b89095e10b6263e18d018cf0b909b99",
+      "bytes": 336
+    },
+    {
+      "path": "assets/pixel/ui/hp_bar_fill.png",
+      "sha256": "b453087b87c5cc28b92fa61596fc7cba851564b6fae2bf0c1ddf48529fb2ea95",
+      "bytes": 122
+    },
+    {
+      "path": "assets/pixel/ui/hp_bar_frame.png",
+      "sha256": "6a7dde785157a62fa5fb0e95282dba60b282dc6a4ae74cfca9e81fe41025d77d",
+      "bytes": 117
+    },
+    {
+      "path": "assets/pixel/ui/hud_heart_empty.png",
+      "sha256": "7f6f284fe8d81708faa39305ed58733f5f8ca435b753fd98cc9ad5a70aa94388",
+      "bytes": 171
+    },
+    {
+      "path": "assets/pixel/ui/hud_heart_full.png",
+      "sha256": "c91751bc19e1548325d116ed289ee919d36cf7e483510e726ea9ed3874341043",
+      "bytes": 188
+    }
+  ]
+}

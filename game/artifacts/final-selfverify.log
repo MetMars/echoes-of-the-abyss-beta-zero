@@ -1,0 +1,7 @@
+PASS F01_ALTAR_META_SAME_SOURCE: hp 实付[20,40,60,0] (规格[20,40,60,0]) rank=3；dmg 实付[25,50,75,0] (规格[25,50,75,0]) rank=3；dash 实付[20,40,60,0] (规格[20,40,60,0]) rank=3；sanitize 后 metaRanks={"hp":3,"dmg":3,"dash":0} lastUsedWeapon=longsword
+PASS F03_PYRO_CORE_ON_BURNING_KILL: 源码含 'const wasBurning = e.burning;' 且条件用 wasBurning=true；目标点燃且存活=true、补刀后目标已死=true；旁观怪 HP 38 → 22（掉血 16），explosionDamage 增量=16（r_pyro_core baseDamage=16）
+PASS F04_MULTISHOT_PER_PROJECTILE_DISCOUNT: shortbow 基础伤害=16；1星多重射击 2 发单发伤害=[14.08,14.08]（期望 14.08=16×(1-0.12)）；2星 3 发=[12.16,12.16,12.16]（期望 12.16=16×(1-0.24)）
+PASS F05_DASH_BLAST_SCALES_WITH_META_DAMAGE: 源码 1+bs.damagePct+this.metaDamagePct 出现处数=2（dashSlash/dashBlast 两处）；meta dmg rank 0 冲刺爆炸伤害=30 → rank 3 伤害=33.6（比值=1.1200，期望 1+3×0.04=1.12）
+PASS F06_GUARANTEE_WEIGHTED_RANDOM_SOURCE: blessings.ts 保底分支采用权重累计随机（含 'cRoll -= weightOf(cands[i])'=true，无固定排序取 [0] 写法=true)；运行态 30 次 rare 草稿候选组合共 28 种不同组合
+PASS NO_PAGE_ERRORS_IN_SELF_CHECK: 页面异常 0 条 
+SELF_VERIFY=PASS (6/6 PASS)

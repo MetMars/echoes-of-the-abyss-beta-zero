@@ -1,0 +1,27 @@
+
+> echoes-of-the-abyss@0.1.0 smoke
+> node scripts/dual-end-smoke.mjs
+
+预览服务已启动: http://127.0.0.1:5191/
+PASS SMOKE_DESKTOP_1280x720_TITLE_AND_ASSETS - flowState=title screens=title overlay=null 素材 44/44 failed=0
+PASS SMOKE_DESKTOP_1280x720_TOUCH_AUTO - 触控层自动判定=false（期望 false）
+PASS SMOKE_DESKTOP_1280x720_TITLE_TO_WEAPON_SELECT - flowState=weapon_select screens=weaponSelect
+PASS SMOKE_DESKTOP_1280x720_WEAPON_SELECT_TO_PLAYING - flowState=playing screens=hud weaponId=longsword（期望 longsword）
+PASS SMOKE_DESKTOP_1280x720_REAL_INPUT_MOVE_AND_ATTACK - 位移=49.46px（152.0,92.0→201.5,92.0）joyX=null attackCount 0→1
+PASS SMOKE_DESKTOP_1280x720_LAYOUT_NO_OVERLAP - 视口 1280x720 可见控件=[btn-touch-toggle/btn-restart] 重叠=[] 越界=[]
+PASS SMOKE_DESKTOP_1280x720_DRAFT_PICK_BY_INPUT - 弹窗打开=true 选后 overlay=null draftsResolved 0→1 祝福数 0→1
+PASS SMOKE_DESKTOP_1280x720_REACH_SETTLEMENT - 步进 73 帧 flowState=death screens=death overlay=null 结算={"shardsGained":5,"victory":false,"cause":"hp_zero","floor":1,"eliteKills":0,"bossKills":0,"runTimeSec":1.4000000028} 印记入账增量=5（应=5）局数增量=1
+PASS SMOKE_DESKTOP_1280x720_SETTLEMENT_TO_TITLE - flowState=title screens=title overlay=null
+PASS SMOKE_DESKTOP_1280x720_NO_RUNTIME_ERRORS - 0 errors
+PASS SMOKE_PHONE_390x844_TITLE_AND_ASSETS - flowState=title screens=title overlay=null 素材 44/44 failed=0
+PASS SMOKE_PHONE_390x844_TOUCH_AUTO - 触控层自动判定=true（期望 true）
+PASS SMOKE_PHONE_390x844_TITLE_TO_WEAPON_SELECT - flowState=weapon_select screens=weaponSelect
+PASS SMOKE_PHONE_390x844_WEAPON_SELECT_TO_PLAYING - flowState=playing screens=hud weaponId=longsword（期望 longsword）
+PASS SMOKE_PHONE_390x844_REAL_INPUT_MOVE_AND_ATTACK - 位移=52.96px（152.0,92.0→205.0,92.0）joyX=1 attackCount 0→1
+PASS SMOKE_PHONE_390x844_LAYOUT_NO_OVERLAP - 视口 390x844 可见控件=[joystick-base/btn-attack/btn-dash/btn-pause/btn-touch-toggle/btn-restart] 重叠=[] 越界=[]
+PASS SMOKE_PHONE_390x844_DRAFT_PICK_BY_INPUT - 弹窗打开=true 选后 overlay=null draftsResolved 0→1 祝福数 0→1
+PASS SMOKE_PHONE_390x844_REACH_SETTLEMENT - 步进 73 帧 flowState=death screens=death overlay=null 结算={"shardsGained":5,"victory":false,"cause":"hp_zero","floor":1,"eliteKills":0,"bossKills":0,"runTimeSec":1.5500000030999999} 印记入账增量=5（应=5）局数增量=1
+PASS SMOKE_PHONE_390x844_SETTLEMENT_TO_TITLE - flowState=title screens=title overlay=null
+PASS SMOKE_PHONE_390x844_NO_RUNTIME_ERRORS - 0 errors
+SMOKE_SUMMARY pass=20 fail=0
+DUAL_END_SMOKE=PASS

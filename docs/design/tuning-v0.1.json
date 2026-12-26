@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "0.1.0",
+  "project": "Echoes of The Abyss / 深渊回响",
+  "tunabilityLegend": {
+    "T": "核心调参旋钮（试玩迭代优先调整）",
+    "t": "次级可调参数",
+    "C": "结构常量（改动需同步检查公式与文档）"
+  },
+  "engine": {
+    "platform": "web_canvas_desktop_mobile_browser",
+    "orientation": "landscape",
+    "logicalWidth": 320,
+    "logicalHeight": 180,
+    "hudHeightPx": 20,
+    "roomOuterWidthPx": 320,
+    "roomOuterHeightPx": 160,
+    "tileSizePx": 16,
+    "roomOuterTiles": [20, 10],
+    "innerWalkablePx": { "xMin": 16, "xMax": 304, "yMin": 36, "yMax": 164, "w": 288, "h": 128, "centerX": 160, "centerY": 100 },
+    "doorWidthPx": 32,
+    "doorCentersPx": { "left": [0, 100], "right": [320, 100], "up": [160, 20], "down": [160, 180] },
+    "imageSmoothingEnabled": false,
+    "fixedDtSec": 0.0166666667,
+    "renderPositionRoundToInt": true,
+    "maxSingleStepDisplacementPx": 6.0,
+    "saveKey": "eota_save_v1",
+    "debugSeed": null,
+    "debugSeedNote": "正式局默认 null（用随机时间种子）；测试复现时填固定整数种子"
+  },
+  "player": {
+    "maxHp": { "value": 100, "tag": "T" },
+    "moveSpeedPx": { "value": 105, "tag": "T" },
+    "radiusPx": { "value": 5, "tag": "C" },
+    "hurtInvulnSec": { "value": 0.6, "tag": "T" },
+    "dashSpeedPx": { "value": 280, "tag": "T" },
+    "dashDurationSec": { "value": 0.16, "tag": "t" },
+    "dashInvulnSec": { "value": 0.2, "tag": "T" },
+    "dashCooldownSec": { "value": 1.1, "tag": "T" },
+    "dashCharges": { "value": 1, "tag": "t" },
+    "critChance": { "value": 0.05, "tag": "t" },
+    "critMult": { "value": 1.5, "tag": "t" },
+    "pickupMagnetRadiusPx": { "value": 40, "tag": "t" },
+    "pickupFlySpeedPx": { "value": 220, "tag": "t" },
+    "roomClearMagnetFlySpeedPx": { "value": 320, "tag": "t" },
+    "baseWeaponSlots": { "value": 1, "tag": "C" }
+  },
+  "formulas": {
+    "xpToNextLevel": "30 + 18 * (currentLevel - 1)",
+    "maxLevel": 10,
+    "levelXpCumulativeFromLv1": [0, 30, 78, 144, 228, 330, 450, 588, 744, 918],
+    "excessXpAtMaxLevelGoldRate": "每点经验折算 1 金币",
+    "normalEnemyHpFloorMult": "1 + 0.30 * (floor - 1)",
+    "normalEnemyDmgFloorMult": "1 + 0.12 * (floor - 1)",
+    "damagePipeline": "final = baseDmg * comboMult * (1 + damagePctTotal) * situationalMult * critMult",
+    "attackInterval": "baseInterval / min(2.0, 1 + attackSpeedPctTotal)",
+    "burnRule": "baseBurn = (burnStar > 0 ? 4*burnStar : (pyroCoreOwned ? 6 : 0)); burnDps = pyroCoreOwned ? baseBurn*2 : baseBurn; 持续3秒, 重复命中只刷新持续时间不叠DPS",
+    "frostRule": "slowPct = min(0.60, 0.12 * frostStar * (cryoCoreOwned ? 1.5 : 1.0)), 持续1.5秒, 刷新不叠乘",
+    "meleeBodyContactDamage": false,
+    "bossBodyContactDamage": false
+  },
+  "weapons": [
+    { "id": "longsword", "name": "长剑", "weaponType": "melee", "damage": { "value": 22, "tag": "T" }, "intervalSec": { "value": 0.42, "tag": "T" }, "rangePx": 46, "arcDeg": 100, "comboMults": [1.0, 1.0, 1.3], "knockbackPx": 80, "unlock": "initial" },
+    { "id": "shortbow", "name": "短弓", "weaponType": "ranged", "damage": { "value": 16, "tag": "T" }, "intervalSec": { "value": 0.38, "tag": "T" }, "projectileSpeedPx": 320, "maxRangePx": 260, "pierceBase": 0, "unlock": "initial" },
+    { "id": "staff", "name": "法杖", "weaponType": "ranged", "damage": { "value": 20, "tag": "T" }, "intervalSec": { "value": 0.55, "tag": "T" }, "projectileSpeedPx": 240, "maxRangePx": 240, "splashRadiusPx": 28, "splashRatio": 0.7, "unlock": "initial" },
+    { "id": "dualblades", "name": "双刃", "weaponType": "melee", "damage": { "value": 16, "tag": "T" }, "intervalSec": { "value": 0.26, "tag": "T" }, "rangePx": 38, "arcDeg": 80, "comboMults": [1.0, 1.0, 1.3], "knockbackPx": 55, "unlock": "initial" }
+  ],
+  "enemies": [
+    { "id": "slime", "name": "深渊史莱姆", "unlockFloor": 1, "hp": 30, "radiusPx": 6, "speedPx": 55, "attack": { "kind": "lunge", "windupSec": 0.4, "lungeSpeedPx": 120, "lungeDurationSec": 0.25, "activeRangePx": 14, "damage": 12, "cooldownSec": 1.2 }, "xp": 4, "cost": 1.0, "gold": 1 },
+    { "id": "bat", "name": "深渊蝙蝠", "unlockFloor": 1, "hp": 16, "radiusPx": 4, "speedPx": 85, "attack": { "kind": "bite", "windupSec": 0.3, "activeDurationSec": 0.15, "activeRangePx": 22, "damage": 8, "cooldownSec": 1.5 }, "xp": 3, "cost": 0.8, "gold": 1 },
+    { "id": "skeleton_archer", "name": "骸骨射手", "unlockFloor": 1, "hp": 24, "radiusPx": 6, "speedPx": 45, "preferredDistPx": [110, 160], "attack": { "kind": "shot", "windupSec": 0.5, "projectileSpeedPx": 165, "projectileCount": 1, "damage": 10, "cooldownSec": 2.4 }, "xp": 5, "cost": 1.5, "gold": 1 },
+    { "id": "charger", "name": "裂隙兽", "unlockFloor": 2, "hp": 38, "radiusPx": 7, "speedPx": 40, "aggroRangePx": 150, "attack": { "kind": "charge", "windupSec": 0.7, "telegraphWidthPx": 24, "chargeSpeedPx": 240, "chargeDurationSec": 0.45, "damage": 16, "wallStunSec": 1.0, "cooldownSec": 1.8 }, "xp": 6, "cost": 2.0, "gold": 2 },
+    { "id": "shaman", "name": "暗语祭司", "unlockFloor": 3, "hp": 26, "radiusPx": 6, "speedPx": 35, "preferredDistPx": [130, 170], "attack": { "kind": "fan", "windupSec": 0.5, "projectileCount": 3, "spreadDeg": 40, "projectileSpeedPx": 110, "damage": 9, "cooldownSec": 3.5 }, "xp": 6, "cost": 2.0, "gold": 2 },
+    { "id": "turret", "name": "晶石守卫", "unlockFloor": 4, "hp": 42, "radiusPx": 8, "speedPx": 0, "attack": { "kind": "burst_shot", "windupSec": 0.4, "shots": 2, "shotIntervalSec": 0.25, "projectileSpeedPx": 190, "damage": 11, "cooldownSec": 3.0 }, "xp": 7, "cost": 2.2, "gold": 3 }
+  ],
+  "eliteVariant": {
+    "hpMult": 3.0,
+    "damageMult": 1.3,
+    "radiusMult": 1.25,
+    "speedMult": 1.05,
+    "xp": 25,
+    "bonusGold": 15,
+    "guaranteedHealOrb": 1,
+    "sameKindMaxPerWave": 3,
+    "maxAliveEnemies": 12
+  },
+  "bosses": [
+    {
+      "id": "abyss_warden", "name": "深渊守卫", "floors": [1], "hp": 1350, "speedPx": 40,
+      "phase2HpPct": 0.5, "phaseTransitionInvulnSec": 1.0,
+      "loopPhase1": [
+        { "op": "fan", "count": 5, "angleDeg": 50, "speed": 120, "damage": 12, "restSec": 1.3 },
+        { "op": "charge", "telegraphSec": 0.75, "speed": 230, "durationSec": 0.45, "widthPx": 26, "damage": 16, "restSec": 1.3 },
+        { "op": "ring", "count": 12, "speed": 110, "damage": 12, "restSec": 1.3 },
+        { "op": "summon", "enemyId": "bat", "count": 3, "maxAliveSummons": 4, "restSec": 1.3 }
+      ],
+      "phase2Overrides": { "fanCount": 7, "restSec": 1.0, "speedPx": 55 }
+    },
+    {
+      "id": "magma_colossus", "name": "熔核巨像", "floors": [2], "hp": 2150, "speedPx": 30,
+      "phase2HpPct": 0.5, "phaseTransitionInvulnSec": 1.0,
+      "loopPhase1": [
+        { "op": "ring", "count": 14, "speed": 120, "damage": 13, "restSec": 1.4 },
+        { "op": "aoe", "zones": 3, "radiusPx": 32, "telegraphSec": 1.0, "damage": 16, "restSec": 1.4 },
+        { "op": "fan", "count": 6, "angleDeg": 60, "speed": 135, "damage": 13, "restSec": 1.4 }
+      ],
+      "phase2Overrides": { "ringCount": 18, "aoeZones": 4, "restSec": 1.15 }
+    },
+    {
+      "id": "abyss_warden_nightmare", "baseArchetype": "abyss_warden", "name": "深渊守卫·梦魇", "floors": [3], "hp": 2950, "speedPx": 48,
+      "phase2HpPct": 0.5, "phaseTransitionInvulnSec": 1.0,
+      "phase1Overrides": { "fanCount": 7, "projectileSpeedMult": 1.12, "chargeSpeed": 250, "damageScale": 1.15, "restSec": 1.05 },
+      "phase2Overrides": { "fanCount": 9, "restSec": 0.9 }
+    },
+    {
+      "id": "magma_colossus_overload", "baseArchetype": "magma_colossus", "name": "熔核巨像·超载", "floors": [4], "hp": 3700, "speedPx": 34,
+      "phase2HpPct": 0.5, "phaseTransitionInvulnSec": 1.0,
+      "phase1Overrides": { "ringCount": 16, "projectileSpeedMult": 1.08, "aoeZones": 4, "aoeTelegraphSec": 0.9, "damageScale": 1.15, "restSec": 1.15 },
+      "phase2Overrides": { "ringCount": 22, "aoeZones": 5, "restSec": 0.95 }
+    },
+    {
+      "id": "lord_of_abyss", "name": "深渊之主", "floors": [5], "hp": 6500, "speedPx": 45,
+      "phases": [
+        { "hpAbovePct": 0.6, "transitInvulnSec": 0, "restMult": 1.0, "ops": [
+          { "op": "fan", "count": 7, "angleDeg": 60, "speed": 140, "damage": 15 },
+          { "op": "charge", "telegraphSec": 0.75, "speed": 250, "durationSec": 0.45, "widthPx": 28, "damage": 18 },
+          { "op": "ring", "count": 18, "speed": 130, "damage": 15 }
+        ], "baseRestSec": 1.2 },
+        { "hpAbovePct": 0.3, "transitInvulnSec": 1.2, "restMult": 1.0, "addOps": [
+          { "op": "aoe", "zones": 4, "radiusPx": 34, "telegraphSec": 0.9, "damage": 18 }
+        ], "baseRestSec": 1.1 },
+        { "hpAbovePct": 0, "transitInvulnSec": 1.0, "restMult": 0.8, "baseRestSec": 1.1 }
+      ]
+    }
+  ],
+  "runStructure": {
+    "totalFloors": 5,
+    "floors": [
+      { "floor": 1, "totalRooms": 8, "roomQuota": { "start": 1, "normal": 3, "elite": 1, "chest": 1, "shop": 1, "boss": 1 } },
+      { "floor": 2, "totalRooms": 8, "roomQuota": { "start": 1, "normal": 3, "elite": 1, "chest": 1, "shop": 1, "boss": 1 } },
+      { "floor": 3, "totalRooms": 8, "roomQuota": { "start": 1, "normal": 3, "elite": 1, "chest": 1, "shop": 1, "boss": 1 } },
+      { "floor": 4, "totalRooms": 8, "roomQuota": { "start": 1, "normal": 3, "elite": 1, "chest": 1, "shop": 1, "boss": 1 } },
+      { "floor": 5, "totalRooms": 2, "roomQuota": { "supply": 1, "boss": 1 } }
+    ],
+    "graphGridSize": [5, 5],
+    "mainPathEdgeDistRange": [4, 5],
+    "mainPathMinNormalRooms": 2,
+    "maxGenRetries": 50,
+    "fallbackMapA": {
+      "gridSize": [5, 5],
+      "note": "四邻接双向开门；起点(0,2)到boss(4,2)最短路径4条边，主路径含2个普通房",
+      "rooms": [
+        { "pos": [0, 2], "type": "start" },
+        { "pos": [1, 2], "type": "normal" },
+        { "pos": [2, 2], "type": "normal" },
+        { "pos": [3, 2], "type": "elite" },
+        { "pos": [4, 2], "type": "boss" },
+        { "pos": [2, 1], "type": "shop" },
+        { "pos": [1, 3], "type": "chest" },
+        { "pos": [3, 3], "type": "normal" }
+      ]
+    },
+    "bossDoorCloseDelaySec": 0.6,
+    "waveIntervalSec": 1.2,
+    "wave1BudgetBase": 4.5,
+    "wave1BudgetPerFloorAdd": 0.8,
+    "wave2BudgetBase": 6.0,
+    "wave2BudgetPerFloorAdd": 1.0,
+    "normalRoomMinXpGuarantee": 30,
+    "noKeyLocks": true,
+    "minRoomLayoutTemplates": 14,
+    "roomLayoutTemplatesByType": { "normal": 6, "elite": 2, "boss": 3, "start": 1, "chest": 1, "shop": 1, "supply_in_start_template_variant": 0 },
+    "bossKillHealHp": 20,
+    "bossKillBonusGold": 25,
+    "supplySpringHealPct": 0.3
+  },
+  "lootAndShop": {
+    "normalMobGoldDrop": "见 enemies.gold（1~3 金币/只，清房时全场磁吸）",
+    "bloodOrbHealHp": 10,
+    "normalRoomBloodOrbDropChance": 0.5,
+    "bloodOrbDropFromMobChance": 0.04,
+    "healOrbPersistRule": "留在当前房间内直到被拾取或离开房间，不做跨房持久化",
+    "shopItems": [
+      { "id": "shop_heal", "name": "回血药剂", "price": 25, "effect": "回复40 HP（满血不可购买）", "perShopLimit": 1 },
+      { "id": "shop_weapon", "name": "武器箱", "price": 40, "effect": "随机掉落1把非当前手持武器，靠近按交互交换", "perShopLimit": 1 },
+      { "id": "shop_charm", "name": "生命护符", "price": 50, "effect": "+15最大生命并立即回复15 HP", "perShopLimit": 1 }
+    ]
+  },
+  "blessingDraft": {
+    "commonPoolSize": 12,
+    "rarePoolSize": 8,
+    "fallbackCardId": "f_life_crystal",
+    "choicesPerDraft": 3,
+    "freeRerollsPerDraft": 1,
+    "antiMisclickDelaySec": 0.25,
+    "tagWeightStepPerOwned": 0.15,
+    "tagWeightMultCap": 2.5,
+    "archetypeGuaranteeMinOwnedTagCount": 2,
+    "levelUpPool": "common",
+    "bossChestPool": "rare",
+    "eliteClearPool": "rare",
+    "chestRoomPool": "rare",
+    "f5SupplyPool": "rare"
+  },
+  "blessings": [
+    { "id": "c_sharp", "name": "利刃", "pool": "common", "tags": ["攻击"], "maxStar": 3, "baseWeight": 100, "reqWeaponType": "any", "exclusiveGroup": null, "effectPerStar": { "damagePct": 0.12 } },
+    { "id": "c_swift", "name": "疾攻", "pool": "common", "tags": ["攻击"], "maxStar": 3, "baseWeight": 100, "reqWeaponType": "any", "exclusiveGroup": null, "effectPerStar": { "attackSpeedPct": 0.10 } },
+    { "id": "c_boots", "name": "轻足", "pool": "common", "tags": ["机动"], "maxStar": 3, "baseWeight": 90, "reqWeaponType": "any", "exclusiveGroup": null, "effectPerStar": { "moveSpeedPct": 0.08 } },
+    { "id": "c_vitality", "name": "体魄", "pool": "common", "tags": ["生存"], "maxStar": 3, "baseWeight": 100, "reqWeaponType": "any", "exclusiveGroup": null, "effectPerStar": { "maxHpAdd": 18, "instantHeal": 18 } },
+    { "id": "c_vamp", "name": "汲取", "pool": "common", "tags": ["生存"], "maxStar": 3, "baseWeight": 90, "reqWeaponType": "any", "exclusiveGroup": null, "effectPerStar": { "killsPerHealTrigger": 15, "healAmountOnTrigger": 3 } },
+    { "id": "c_crit", "name": "精准", "pool": "common", "tags": ["暴击"], "maxStar": 3, "baseWeight": 100, "reqWeaponType": "any", "exclusiveGroup": null, "effectPerStar": { "critChanceAdd": 0.06 } },
+    { "id": "c_crit_dmg", "name": "弱点洞悉", "pool": "common", "tags": ["暴击"], "maxStar": 3, "baseWeight": 90, "reqWeaponType": "any", "exclusiveGroup": null, "effectPerStar": { "critMultAdd": 0.25 } },
+    { "id": "c_dash_cd", "name": "风步", "pool": "common", "tags": ["冲刺"], "maxStar": 3, "baseWeight": 100, "reqWeaponType": "any", "exclusiveGroup": null, "effectPerStar": { "dashCdReductionPct": 0.08 }, "note": "总冷却减免上限40%" },
+    { "id": "c_magnet", "name": "引力核心", "pool": "common", "tags": ["经济"], "maxStar": 3, "baseWeight": 80, "reqWeaponType": "any", "exclusiveGroup": null, "effectPerStar": { "pickupRadiusAddPx": 30, "goldDropBonusChance": 0.1 } },
+    { "id": "c_burn", "name": "余烬", "pool": "common", "tags": ["火焰"], "maxStar": 3, "baseWeight": 100, "reqWeaponType": "any", "exclusiveGroup": null, "effectPerStar": { "burnDpsBase": 4, "burnDurationSec": 3.0 } },
+    { "id": "c_frost", "name": "霜痕", "pool": "common", "tags": ["冰霜"], "maxStar": 3, "baseWeight": 100, "reqWeaponType": "any", "exclusiveGroup": null, "effectPerStar": { "slowPctPerStar": 0.12, "slowDurationSec": 1.5 } },
+    { "id": "c_pierce", "name": "贯穿", "pool": "common", "tags": ["弹道"], "maxStar": 3, "baseWeight": 100, "reqWeaponType": "ranged", "exclusiveGroup": null, "effectPerStar": { "pierceAdd": 1 } },
+    { "id": "r_multishot", "name": "多重弹幕", "pool": "rare", "tags": ["弹道"], "maxStar": 2, "baseWeight": 100, "reqWeaponType": "ranged", "exclusiveGroup": null, "effectPerStar": { "projectileCountAdd": 1, "perExtraProjDamagePenalty": 0.12 }, "note": "额外弹扇形均布，相邻夹角24°；单发situationalMult = 1 - 0.12*额外弹数" },
+    { "id": "r_sword_wave", "name": "剑气纵横", "pool": "rare", "tags": ["近战", "弹道"], "maxStar": 2, "baseWeight": 100, "reqWeaponType": "melee", "exclusiveGroup": null, "effectStarRatio": [0.65, 1.0], "waveRangePx": 110, "waveWidthPx": 18, "wavePierce": 1 },
+    { "id": "r_dash_blast", "name": "残影爆破", "pool": "rare", "tags": ["冲刺"], "maxStar": 2, "baseWeight": 100, "reqWeaponType": "any", "exclusiveGroup": null, "effectStarDamage": [28, 56], "blastRadiusPx": 40, "blastDelaySec": 0.35 },
+    { "id": "r_dash_slash", "name": "瞬身斩", "pool": "rare", "tags": ["冲刺", "近战"], "maxStar": 2, "baseWeight": 100, "reqWeaponType": "any", "exclusiveGroup": null, "effectStarDamage": [30, 60], "oncePerTargetPerDash": true },
+    { "id": "r_pyro_core", "name": "烈焰核心", "pool": "rare", "tags": ["火焰"], "maxStar": 1, "baseWeight": 90, "reqWeaponType": "any", "exclusiveGroup": "element_core", "effect": "余烬灼烧DPS×2（未持余烬时直接提供12 DPS灼烧）；灼烧目标死亡时对36px内敌人造成16点火焰伤害" },
+    { "id": "r_cryo_core", "name": "寒霜核心", "pool": "rare", "tags": ["冰霜"], "maxStar": 1, "baseWeight": 90, "reqWeaponType": "any", "exclusiveGroup": "element_core", "effect": "冰霜减速效果×1.5（总减速上限60%）；减速目标生命首次低于30%时受25点碎冰伤害（每怪一次）" },
+    { "id": "r_berserk", "name": "背水一战", "pool": "rare", "tags": ["攻击", "生存"], "maxStar": 2, "baseWeight": 90, "reqWeaponType": "any", "exclusiveGroup": null, "hpThresholdPct": 0.5, "effectStarBonus": [{ "damagePct": 0.25, "attackSpeedPct": 0.2 }, { "damagePct": 0.5, "attackSpeedPct": 0.4 }] },
+    { "id": "r_echo_strike", "name": "回响连击", "pool": "rare", "tags": ["攻击"], "maxStar": 2, "baseWeight": 100, "reqWeaponType": "any", "exclusiveGroup": null, "effectStarBonusRatio": [0.3, 0.6], "resetTimeoutSec": 1.2, "minHitIndex": 3 },
+    { "id": "f_life_crystal", "name": "生命结晶", "pool": "fallback", "tags": ["生存"], "maxStar": 999, "baseWeight": 0, "reqWeaponType": "any", "exclusiveGroup": null, "effect": "+15最大生命并回复25 HP（仅在可用候选不足3张时补位）" }
+  ],
+  "deathAndRestart": {
+    "deathSlowMoDurationSec": 0.8,
+    "shardFormula": "到达层数*5 + 击杀精英数*3 + 击杀层主数*10 + (通关 ? 20 : 0)",
+    "metaUpgrades": [
+      { "id": "meta_hp", "name": "生命锤炼", "maxRank": 3, "bonusPerRank": "+6 最大生命（满级+18）", "rankCosts": [20, 40, 60] },
+      { "id": "meta_dmg", "name": "利刃锤炼", "maxRank": 3, "bonusPerRank": "+4% 固定伤害加成（加法计入damagePctTotal，满级+12%）", "rankCosts": [25, 50, 75] },
+      { "id": "meta_dash", "name": "疾风步", "maxRank": 3, "bonusPerRank": "-4% 冲刺冷却（满级-12%，与风步加法合计后受总上限40%约束）", "rankCosts": [20, 40, 60] }
+    ],
+    "metaFullUpgradeTotalCost": 390,
+    "restartToPlayableHardTargetSec": 3.0,
+    "pureSystemReloadTargetSec": 1.5,
+    "typicalFullRestartWithAltarTargetSec": 30
+  },
+  "controlsMobile": {
+    "joystick": { "mode": "floating", "activationArea": { "xRatio": [0, 0.45], "yRatio": [0.3, 1.0] }, "baseRadiusRatioOfW": 0.075, "deadzoneRatio": 0.18 },
+    "attackBtn": { "cxRatio": 0.88, "cyRatio": 0.78, "radiusRatioOfW": 0.052, "slideAimDeadzonePx": 12, "cdOverlay": false },
+    "dashBtn": { "cxRatio": 0.75, "cyRatio": 0.84, "radiusRatioOfW": 0.042, "showCooldownOverlay": true },
+    "interactBtn": { "cxRatio": 0.94, "cyRatio": 0.56, "radiusRatioOfW": 0.04, "contextualVisibility": true },
+    "pauseBtn": { "cxRatio": 0.95, "cyRatio": 0.07, "minTouchBoxDp": 44 },
+    "draftCards": { "centersXRatio": [0.22, 0.5, 0.78], "cyRatio": 0.46, "cardWidthRatioOfW": 0.25, "cardHeightRatioOfH": 0.58, "rerollBtnCenterRatio": [0.5, 0.86] }
+  },
+  "mvpContentFloor": {
+    "normalEnemyTypesMin": 6,
+    "bossArchetypesMin": 3,
+    "bossEncountersConfigured": 5,
+    "weaponTypesMin": 4,
+    "blessingCardsMin": 20,
+    "blessingFallbackCards": 1,
+    "roomsPerFloorF1toF4": 8,
+    "roomsOnFloor5": 2,
+    "roomLayoutTemplatesMin": 14
+  },
+  "scopeLock": {
+    "console": false,
+    "multiplayerOrOnline": false,
+    "monetizationOrIapOrAds": false,
+    "accountLoginOrCloudSave": false
+  }
+}

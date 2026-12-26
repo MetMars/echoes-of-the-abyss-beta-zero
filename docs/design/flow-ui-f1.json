@@ -1,0 +1,511 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "tsk_01MARR4PQEJD27TMGWYS62",
+  "floor": 1,
+  "name": "深渊回响 · 首个可玩版本（F1）流程与界面规格",
+  "sources": {
+    "coreDesign": "docs/design/core-loop-and-numbers.md",
+    "tuning": "docs/design/tuning-v0.1.json",
+    "content": "docs/design/content-f1.json",
+    "contentDoc": "docs/design/content-f1.md",
+    "assetManifest": "assets/pixel/manifest.json",
+    "sha256": {
+      "docs/design/core-loop-and-numbers.md": "85e6b6c6061524767e70acb61ef21d9591faba36db1d4f642b3826faabbd402e",
+      "docs/design/tuning-v0.1.json": "9afa735b385ab7affe2db6d19697b4fa1c681c465d349ed8457603edf339229d",
+      "docs/design/content-f1.json": "9cb3152d50a9091516fb4d64ee23984f8307ac5f21538b54dd5924d1753d01ec",
+      "docs/design/content-f1.md": "09effcf4251b033dca489dca07aadbc0563da7c9ea8083c5029d49c75a19cf51",
+      "assets/pixel/manifest.json": "00e66d9e186adbdb6fb35cc199ff3f1c610631889f4085b455d3b1b0544ef353"
+    }
+  },
+  "gridSpec": {
+    "logicalWidth": 320,
+    "logicalHeight": 180,
+    "hudHeight": 20,
+    "tileSize": 16,
+    "roomCols": 20,
+    "roomRows": 10,
+    "roomOriginPx": [0, 20],
+    "tileRectFormula": "x = col*16, y = 20 + row*16, w = 16, h = 16",
+    "tileCenterFormula": "x = col*16 + 8, y = 20 + row*16 + 8",
+    "innerWalkableRect": { "x": 16, "y": 36, "w": 288, "h": 128 },
+    "fixedDtSec": 0.0166666667
+  },
+  "uiLegend": {
+    "#": "墙格（实心，不可走）",
+    ".": "地板格（可走）",
+    "S": "模板出生点标记（仅起点房开局落点使用）",
+    "E": "模板出口/传送门落点标记（层主房作 stairs_down 落点）",
+    "X": "模板敌人位",
+    "C": "模板宝箱位",
+    "M": "模板商店货架位",
+    "R0..R7": "F1 默认房间图节点编号（R0 起点，R4 层主）"
+  },
+  "flow": {
+    "stateMachine": {
+      "states": ["title", "weapon_select", "playing", "dying", "death", "victory"],
+      "overlays": ["blessing_draft", "pause", "pause_settings"],
+      "worldPausedWhen": [
+        "state == 'title'",
+        "state == 'weapon_select'",
+        "state == 'death'",
+        "state == 'victory'",
+        "overlay == 'blessing_draft'",
+        "overlay == 'pause'",
+        "overlay == 'pause_settings'"
+      ],
+      "note": "dying 状态播放 0.8 s 慢动作（timeScale 0.25），随后进入 death；其余状态见各节规则。"
+    },
+    "title": {
+      "visibleWhen": "state == 'title'",
+      "titleText": "深渊回响",
+      "subtitleText": "ECHOES OF THE ABYSS",
+      "buttons": [
+        { "id": "title_start_btn", "label": "开始游戏", "action": "state = weapon_select", "pcKey": "Enter" },
+        { "id": "title_altar_btn", "label": "深渊祭坛", "action": "open_altar", "pcKey": "A" },
+        { "id": "title_settings_btn", "label": "设置", "action": "open_settings", "pcKey": "S" }
+      ]
+    },
+    "runStart": {
+      "steps": [
+        "1. title 界面点「开始游戏」（或 PC 按 Enter）→ state = weapon_select",
+        "2. weapon_select：4 张初始武器卡横排（longsword / shortbow / staff / dualblades，全部来自 tuning.weapons 且初始解锁）；默认高亮 lastUsedWeapon（无记录时为 longsword）；PC 按 1-4 或 ←→ 移动高亮 + Enter 确认，鼠标点击卡片确认，手机点卡片确认",
+        "3. 确认武器后重置本局全部非保留状态：level=1、xp=0、gold=0、blessings=[]、pendingDrafts=[]、activePlayTime=0、房间清理/开启/掉落状态全部清空；hp = maxHp = 100 + 6 * metaRanks.hp",
+        "4. 载入 f1_default_graph；玩家进入 R0（start_01）；state = playing",
+        "5. 出生位置 = start_01 模板 S 格 (9,4) 的中心 (152,92)；起点房安全无怪，不触发关门/波次",
+        "6. R0 只有东门（通向 R1）；所有门开启（非战斗房）"
+      ],
+      "initialWeaponHighlight": "lastUsedWeapon，缺省 longsword",
+      "startingPositionPx": [152, 92],
+      "startingPositionRule": "start_01 模板 S 格 (col 9, row 4) 的中心：x=9*16+8=152, y=20+4*16+8=92",
+      "metaModifiersAppliedAtRunStart": [
+        "maxHp = 100 + 6 * metaRanks.hp（生命锤炼，每级 +6）",
+        "damagePctTotal += 0.04 * metaRanks.dmg（利刃锤炼，每级 +4%）",
+        "dashCdReductionPct += 0.04 * metaRanks.dash（疾风步，每级 +4%，与风步合计封顶 40%）"
+      ]
+    },
+    "roomGraphF1": {
+      "id": "f1_default_graph",
+      "source": "与 tuning-v0.1.json runStructure.fallbackMapA 同坐标（首个可玩版本 F1 固定使用本图，不做随机生成）",
+      "gridSize": [5, 5],
+      "roomCount": 8,
+      "roomTypeCounts": { "start": 1, "normal": 3, "elite": 1, "chest": 1, "shop": 1, "boss": 1 },
+      "mainPath": ["R0", "R1", "R2", "R3", "R4"],
+      "rooms": [
+        { "id": "R0", "order": 0, "gridPos": [0, 2], "roomType": "start", "templateId": "start_01", "doors": { "east": "R1" } },
+        { "id": "R1", "order": 1, "gridPos": [1, 2], "roomType": "normal", "templateId": "normal_01", "doors": { "west": "R0", "east": "R2", "south": "R6" } },
+        { "id": "R2", "order": 2, "gridPos": [2, 2], "roomType": "normal", "templateId": "normal_02", "doors": { "west": "R1", "east": "R3", "north": "R5" } },
+        { "id": "R3", "order": 3, "gridPos": [3, 2], "roomType": "elite", "templateId": "elite_01", "doors": { "west": "R2", "east": "R4", "south": "R7" } },
+        { "id": "R4", "order": 4, "gridPos": [4, 2], "roomType": "boss", "templateId": "boss_01", "doors": { "west": "R3" } },
+        { "id": "R5", "order": 5, "gridPos": [2, 1], "roomType": "shop", "templateId": "shop_01", "doors": { "south": "R2" } },
+        { "id": "R6", "order": 6, "gridPos": [1, 3], "roomType": "chest", "templateId": "chest_01", "doors": { "north": "R1" } },
+        { "id": "R7", "order": 7, "gridPos": [3, 3], "roomType": "normal", "templateId": "normal_03", "doors": { "north": "R3" } }
+      ],
+      "roomSequenceByOrder": ["R0:start_01", "R1:normal_01", "R2:normal_02", "R3:elite_01", "R4:boss_01", "R5:shop_01", "R6:chest_01", "R7:normal_03"],
+      "note": "order 只是编号顺序，不是强制游玩顺序；玩家从 R0 出发可自由选择岔路：R2→R5 商店、R1→R6 宝箱、R3→R7 第三间普通房、R3→R4 层主。"
+    },
+    "roomEnterAndDoors": {
+      "doorWidthTiles": 2,
+      "doorWallTiles": { "west": [[0, 4], [0, 5]], "east": [[19, 4], [19, 5]], "north": [[9, 0], [10, 0]], "south": [[9, 9], [10, 9]] },
+      "doorInnerTiles": { "west": [[1, 4], [1, 5]], "east": [[18, 4], [18, 5]], "north": [[9, 1], [10, 1]], "south": [[9, 8], [10, 8]] },
+      "doorCenterPx": { "west": [0, 100], "east": [320, 100], "north": [160, 20], "south": [160, 180] },
+      "closedDoorResolution": "并排两张：关门时门洞的 2 格各绘制一张 16×16 的 assets/pixel/tiles/door_closed.png（不拉伸、不裁切、不旋转；左右门上下叠放两张，上下门左右并排两张）。不改门宽、不改素材。",
+      "closedDoorAsset": "assets/pixel/tiles/door_closed.png",
+      "closedDoorSpriteSizePx": [16, 16],
+      "closedDoorTilesDraw": "该门方向 doorWallTiles 的两个格各画一张 door_closed.png（格左上角 = [col*16, 20+row*16]）",
+      "closedDoorCollision": "关闭时门洞 2 格为实心墙碰撞（等价 '#'），玩家与投射物不可通过",
+      "openDoorVisual": "门洞 2 格不绘制 door 素材，按普通可行走地板绘制（floor_a/floor_b/floor_c_moss），无碰撞",
+      "doorOpenClosedRule": [
+        "只有该房 doors 字典列出的方向才有门洞；未列出的墙面整面为墙（无门洞、不可通行）",
+        "非战斗房（start/chest/shop）与已清理战斗房（roomCleared == true）：相邻门始终开启",
+        "未清理战斗房（normal/elite/boss）：玩家进入前门开启，可自由进入",
+        "玩家中心首次进入未清理战斗房的内空矩形（x∈[16,304), y∈[36,164)）→ 进入 doorWarning，计时 0.6 s；预警期间门仍开启可退出",
+        "doorWarning 到期瞬间若玩家仍在该房内空：所有相邻门关闭（两格墙碰撞 + 画 door_closed）并立即按该模板 waves[0] 刷第 1 波（对应 trigger onRoomEnterDoorLocked，delaySec 0.6）；若到期前玩家已离开内空，则取消预警，房间回到未进入状态、不刷怪",
+        "战斗房最后一波清空：roomCleared = true，门立即重新开启；之后再进此房不再刷怪、不再锁门",
+        "层主房：门关闭后保持关闭直到 Boss 死亡并完成 bossDeathReward；Boss 死亡瞬间门重新开启",
+        "门关闭期间玩家不可穿越；门开启时玩家中心越过对应画布边界即切换到相邻房"
+      ],
+      "transitionTrigger": "门开启 + 玩家中心越过对应画布边界（west: x < 0；east: x > 320；north: y < 20；south: y > 180）→ 切换到 doors[dir] 指向的相邻房，玩家落点为相邻房对应方向的内侧锚点格中心",
+      "entryAnchorRule": "从方向 d 进入某房时，落点 = 该房 doorInnerTiles[d] 两格中按数组顺序第一个模板字符为 '.'（普通地板）的格中心（像素 = [col*16+8, 20+row*16+8]）；两格均非 '.' 时取第一个并在控制台提示模板冲突（本图 8 房已校验无此情况）",
+      "entryAnchorByRoom": {
+        "R0": { "east": { "tile": [18, 4], "px": [296, 92] } },
+        "R1": { "west": { "tile": [1, 4], "px": [24, 92] }, "east": { "tile": [18, 4], "px": [296, 92] }, "south": { "tile": [9, 8], "px": [152, 156] } },
+        "R2": { "west": { "tile": [1, 4], "px": [24, 92] }, "east": { "tile": [18, 4], "px": [296, 92] }, "north": { "tile": [10, 1], "px": [168, 44] } },
+        "R3": { "west": { "tile": [1, 4], "px": [24, 92] }, "east": { "tile": [18, 4], "px": [296, 92] }, "south": { "tile": [9, 8], "px": [152, 156] } },
+        "R4": { "west": { "tile": [1, 4], "px": [24, 92] } },
+        "R5": { "south": { "tile": [9, 8], "px": [152, 156] } },
+        "R6": { "north": { "tile": [9, 1], "px": [152, 44] } },
+        "R7": { "north": { "tile": [10, 1], "px": [168, 44] } }
+      },
+      "spawnTileUsage": "start_01 的开局出生用模板 S 格 (9,4) 中心 (152,92)；其余跨房一律用 entryAnchorByRoom，不使用模板 S/E 作为跨房落点。E 在非层主房仅作地板标记，不生成物件；层主房 E 作为 stairs_down 落点。",
+      "reenterClearedRoom": "再次进入已清理房：不刷怪、门保持开启；仍按 entryAnchorRule 落点"
+    },
+    "roomClear": {
+      "condition": "normal：最后一波（waveIndex = 2）敌人全灭；elite：唯一一波敌人全灭；boss：Boss hp <= 0（见 boss 节）",
+      "sequence": [
+        "1. roomCleared = true；所有相邻门立即重新开启",
+        "2. 清房磁吸：本房所有未拾取金币/经验珠/血珠以 320 px/s 无视距离飞向玩家并自动入账",
+        "3. 发放本房奖励：normal → 50% 概率掉 1 颗血珠（回 10 HP，留在本房直到拾取或离房），无三选一；elite → 必掉 1 颗血珠（回 10 HP）+ 15 额外金币 + 入队 1 次 rare 三选一；boss → 见 boss 节",
+        "4. 结算经验：每颗经验珠按面值加到 xp；当 xp >= xpToNext(level) 且 level < 10 时 level += 1、xp -= xpToNext，入队 1 次 common 三选一（一次结算可连续升级多次，逐次入队）；Lv10 后多余经验每 1 点折算 1 金币",
+        "5. 若 pendingDrafts 非空 → 打开 blessing_draft 弹窗（worldPaused = true），按队列顺序依次处理；队列清空 → 关闭弹窗、恢复 playing"
+      ],
+      "xpFormula": "xpToNext(L) = 30 + 18 * (L - 1)，L 为当前等级；Lv1→Lv2 需 30，Lv2→Lv3 需 48，Lv9→Lv10 需 174；maxLevel = 10",
+      "xpCumulativeFromLv1": [0, 30, 78, 144, 228, 330, 450, 588, 744, 918],
+      "goldPickup": "清房后本房金币自动入账（无需走过去）",
+      "bloodOrbPersist": "血珠留在当前房间内直到被拾取或离开房间；离开房间清空该房未拾取物",
+      "normalRoomDrop": { "bloodOrbChance": 0.5, "bloodOrbHealHp": 10, "draftsOnClear": 0 },
+      "eliteRoomDrop": { "bloodOrbFromElite": 1, "bonusGoldFromElite": 15, "draftsOnClear": 1, "draftPool": "rare" },
+      "draftDeferDuringCombat": "战斗中获得的升级三选一只入队 pendingDrafts，不在战斗中弹窗；当前房清空（roomCleared）且磁吸结算完成后才统一弹出"
+    },
+    "boss": {
+      "bossId": "abyss_warden",
+      "templateId": "boss_01",
+      "roomNode": "R4",
+      "spawnTile": [10, 4],
+      "spawnCenterPx": [168, 92],
+      "hp": 1350,
+      "entryRule": "玩家进入 R4 boss 房内空 → doorWarning 0.6 s → 门关闭 → 在 [10,4] 格中心 (168,92) 生成 Boss；bossFightActive = true，显示 bossHud",
+      "skillLoopRef": "content-f1.json bossF1.phase1Loop / phase2Loop（HP<=50% 转二阶段，1.0 s 无敌硬直，移速 40→55）",
+      "bossDeath": [
+        "hp <= 0 → bossFightActive = false；入队 1 次 rare 三选一；+25 金币；玩家回复 20 HP（不超过最大生命）",
+        "门立即重新开启",
+        "按 pendingDrafts 的先进先出顺序处理所有草稿（含战斗中升级积压的 common 草稿与本次 rare 草稿）",
+        "全部草稿处理完毕 → 在 bossPortalTile（boss_01 的 E 格 [16,4]）显示 stairs_down.png；portalState = appearing；1.0 s 后 portalState = active"
+      ],
+      "bossHudVisibleWhen": "bossFightActive == true",
+      "bossDeathReward": { "gold": 25, "healHp": 20, "drafts": 1, "draftPool": "rare", "activatePortal": true, "portalActivationDelaySec": 1.0 }
+    },
+    "stairs": {
+      "asset": "assets/pixel/tiles/stairs_down.png",
+      "assetSizePx": [16, 16],
+      "tile": [16, 4],
+      "tileSource": "content-f1.json boss_01.bossPortalTile（即 boss_01 模板的 E 格）",
+      "rectPx": [256, 84, 16, 16],
+      "centerPx": [264, 92],
+      "states": ["hidden（Boss 存活或奖励/草稿未结算完）", "appearing（显示但不可交互，alpha 0.35）", "active（1.0 s 后，全亮 + 光晕，可交互）"],
+      "appearsWhen": "Boss 死亡且 bossDeathReward 发放完毕且 pendingDrafts 队列清空",
+      "activationDelaySec": 1.0,
+      "blocking": false,
+      "passable": "始终不阻挡通行（16×16 地板贴图）；不是碰撞障碍，也不是门",
+      "trigger": "portalState == 'active' 且玩家中心与楼梯格中心 (264,92) 的距离 <= 32 px 且按下交互（PC：E 或 Enter；手机：情境交互按钮 btn_interact）",
+      "onTrigger": "进入 state = victory（首个可玩版本只有 F1：视为通关，发放深渊印记含通关 +20）；一次性，触发后忽略后续交互",
+      "interactionRadiusPx": 32,
+      "relationToDoorClosed": "楼梯与 door_closed 互不替代：door_closed 只画在四面墙上的门洞 2 格（关闭时为墙碰撞）；stairs_down 只画在层主房 E 地板格上（可通行）。Boss 战中楼梯隐藏且不可交互；楼梯激活不依赖任何门开启状态，也不消耗钥匙。",
+      "futureVersionNote": "后续接入 F2–F5 后，同一交互改为切换到下一层起点房；首个可玩版本直接触发 victory"
+    },
+    "death": {
+      "trigger": "hp <= 0（clamp 到 0）→ state = dying（0.8 s 慢动作 timeScale 0.25，玩家输入无效）→ state = death",
+      "causeAbandoned": "暂停面板「重新开始本局」→ 直接进入 state = death，cause = 'abandoned'，按同一印记公式结算（victory=false，无通关 +20）",
+      "shardFormula": "floor*5 + eliteKills*3 + bossKills*10 + (victory ? 20 : 0)",
+      "shardsForF1Death": "5 + eliteKills*3 + bossKills*10（死在 F1 时 floor=1）",
+      "retained": ["shards", "metaRanks", "records", "settings"],
+      "notRetained": ["floor", "roomStates", "level", "xp", "blessings", "hp", "maxHpBuffs", "gold", "weapon", "pendingDrafts", "activePlayTime"],
+      "buttons": [
+        { "id": "death_restart_btn", "label": "再来一局", "action": "restart", "pcKey": "R / Enter" },
+        { "id": "death_altar_btn", "label": "深渊祭坛", "action": "open_altar", "pcKey": "A" },
+        { "id": "death_title_btn", "label": "返回标题", "action": "state = title", "pcKey": "Esc" }
+      ]
+    },
+    "victory": {
+      "trigger": "stairs_down 处于 active 且满足 stairs.trigger",
+      "condition": "floor == 1 && bossKills == 1 && portalState == 'active' && interact",
+      "victoryDefinition": "首个可玩版本只接入 F1：击败 F1 层主并交互已激活的 stairs_down 即视为通关（victory = true）；后续版本接入 F2–F5 后通关定义恢复为击败终 Boss",
+      "shardsForF1Victory": "5 + eliteKills*3 + 10 + 20 = 35 + eliteKills*3",
+      "buttons": [
+        { "id": "victory_restart_btn", "label": "再来一局", "action": "restart", "pcKey": "R / Enter" },
+        { "id": "victory_title_btn", "label": "返回标题", "action": "state = title", "pcKey": "Esc" }
+      ]
+    },
+    "restart": {
+      "trigger": "death 或 victory 面板点击「再来一局」（PC 按 R 或 Enter）",
+      "steps": [
+        "1. 本局印记已在进入 death/victory 时结算并累加，重开不重复发放",
+        "2. 重置本局状态：hp = maxHp、level = 1、xp = 0、gold = 0、blessings = []、pendingDrafts = []、weapon = null、activePlayTime = 0、房间清理/开启/掉落状态全部清空",
+        "3. 进入 state = weapon_select（默认高亮上一局武器）；确认武器后按 runStart 流程进入 R0 start_01 出生点 (152,92)",
+        "4. 保留 shards / metaRanks / records / settings（写入 localStorage 键 eota_save_v1）"
+      ],
+      "timeBudget": { "systemReloadMaxSec": 1.5, "endToEndControllableMaxSec": 3.0, "typicalWithAltarSec": 30 },
+      "note": "重开后祝福清空、等级 Lv1；再次清完第一个普通房仍必升 Lv2 触发第一次三选一"
+    },
+    "pause": {
+      "trigger": "playing 状态下按 Esc 或 P（PC）或点击触控暂停按钮 btn_pause / HUD 暂停图标热区 [294,0,24,20]",
+      "worldPaused": true,
+      "buttons": [
+        { "id": "pause_resume_btn", "label": "继续游戏", "action": "关闭暂停 overlay，恢复 playing" },
+        { "id": "pause_restart_btn", "label": "重新开始本局", "action": "按主动放弃处理：进入 death 结算（cause='abandoned'，按印记公式结算，无通关 +20）" },
+        { "id": "pause_settings_btn", "label": "设置", "action": "打开 pause_settings 覆盖层" },
+        { "id": "pause_title_btn", "label": "返回标题", "action": "返回 title（当前局不结算印记，直接丢弃）" }
+      ],
+      "settings": ["音乐：开/关", "音效：开/关", "屏幕震动：开/关", "辅助瞄准：开/关"],
+      "note": "暂停界面打开期间所有敌人、弹幕、计时器停止推进"
+    }
+  },
+  "blessingDraft": {
+    "triggerSources": [
+      { "id": "level_up", "event": "经验累计达到 xpToNext(level) 且 level < 10", "pool": "common", "countPerTrigger": 1, "whenShown": "入队 pendingDrafts；当前房清房结算（roomClear 磁吸完成）后统一弹出；战斗中不弹窗" },
+      { "id": "elite_clear", "event": "精英房最后一波清空（roomCleared = true）且清房磁吸结算完成", "pool": "rare", "countPerTrigger": 1, "whenShown": "入队后立即按队列顺序弹出" },
+      { "id": "chest_open", "event": "宝箱房宝箱交互开启瞬间（chestReward.draftsOnOpen = 1）", "pool": "rare", "countPerTrigger": 1, "whenShown": "立即弹出" },
+      { "id": "boss_kill", "event": "F1 层主 hp <= 0 且 bossDeathReward 已发放（+25 金币、+20 HP）", "pool": "rare", "countPerTrigger": 1, "whenShown": "入队后按队列顺序弹出" }
+    ],
+    "queue": "pendingDrafts 先进先出；每次弹窗展示 1 次三选一；确认/放弃后出队；队列空则恢复游戏",
+    "poolRule": "来源决定候选池：level_up → common（12 张）；elite_clear / chest_open / boss_kill → rare（8 张）；不存在跨池混抽（单一池概率 1.0）",
+    "rarityWeightRule": "每次三选一只从单一稀有度池抽取（common 池 12 张或 rare 池 8 张，概率 1.0）；池内按 tuning.blessings[].baseWeight 加权，叠加标签倾斜；兜底卡 f_life_crystal 不参与正常抽取，仅在候选不足 3 张时补位",
+    "choicesPerDraft": 3,
+    "candidatePoolSize": { "common": 12, "rare": 8 },
+    "poolBaseWeightSum": { "common": 1150, "rare": 770 },
+    "weightFormula": "weight(card) = baseWeight(card) * min(2.5, Π_{tag ∈ card.tags} (1 + 0.15 * ownedTagCount[tag]))",
+    "tagWeightStepPerOwned": 0.15,
+    "tagWeightMultCap": 2.5,
+    "sampling": "按 weight 无放回加权抽 3 张不同 ID；候选不足 3 张时用 f_life_crystal 补足",
+    "filters": [
+      "已满星（star >= maxStar）的卡剔除",
+      "reqWeaponType 与弹窗打开瞬间手持武器类型（melee / ranged）不符的卡剔除",
+      "exclusiveGroup 已被同组其他卡占用时剔除：element_core 组只有 r_pyro_core 与 r_cryo_core，选其中一张后另一张永久不再出现",
+      "fallback 卡不参与正常抽取，仅补位"
+    ],
+    "ownedCardHandling": {
+      "duplicate": "已拥有未满星的卡可再次出现；选后该卡星级 +1（卡面显示 Lv.X→Lv.Y），数值按每星效果线性叠加，不占新卡位",
+      "maxStar": "满星卡不再进入候选",
+      "tagCount": "ownedTagCount 按已拥有不同卡 ID 计（一张卡 2 个标签则各 +1）；升星不重复增加标签计数",
+      "ownedDistinctTagCards": "某标签下已拥有不同 ID 的卡数；>= 2 时触发流派保底"
+    },
+    "archetypeGuarantee": {
+      "minOwnedDistinctTagCards": 2,
+      "rule": "若抽出的 3 张中无任何一张带保底标签 t，则从过滤后可用池中按权重随机取 1 张带 t 且不在当前 3 张内的卡，替换当前 3 张中权重最低的非 t 卡",
+      "tieBreak": "多个标签满足时取 ownedDistinctTagCards 最多的；并列取标签字典序第一个"
+    },
+    "reroll": {
+      "freeRerollsPerDraft": 1,
+      "hotkey": "R",
+      "buttonId": "draft_reroll_btn",
+      "rule": "点击后从过滤后的池按同一流程重新无放回抽 3 张（允许与刚才相同或不同）；rerollLeft 变 0；每次新三选一重置为 1",
+      "label": "刷新 (1/1) → 已刷新"
+    },
+    "decline": {
+      "allowed": true,
+      "hotkey": "X",
+      "buttonId": "draft_decline_btn",
+      "label": "放弃 (+10金)",
+      "rule": "放弃本次祝福：不获得卡牌，立即获得 10 金币，pendingDrafts 出队并继续（下一条或恢复游戏）；不返还刷新次数；不可撤销",
+      "rewardGold": 10,
+      "rewardGoldIsSuggested": true
+    },
+    "antiMisclickSec": 0.25,
+    "pauseWorld": true,
+    "timeoutSec": null,
+    "headerFormat": "选择祝福 ({index}/{total})",
+    "fallbackCardId": "f_life_crystal"
+  },
+  "ui": {
+    "coordinateSystem": "逻辑像素：原点左上角，x 向右，y 向下，画布 320×180；rect 写作 [x, y, w, h]（左上角 + 宽高）",
+    "textRendering": "逻辑画布内文本 rect 为排版区域；HUD 数字/英文用 8px 像素字体；中文菜单与祝福说明建议在屏幕空间用 DOM 覆盖层按逻辑坐标 × scale 绘制，字号 ≥14 CSS px（见已验收设计 7.3 节）",
+    "screens": {
+      "hud": {
+        "visibleWhen": "state == 'playing' 且没有打开 blessing_draft / pause / pause_settings 全屏覆盖层",
+        "heightPx": 20,
+        "elements": [
+          { "id": "hud_hp_fill", "kind": "image", "asset": "assets/pixel/ui/hp_bar_fill.png", "rect": [6, 4, 64, 10], "clip": "按 hp/maxHp 从左裁剪宽度 round(64 * hp / maxHp)；绘制在 frame 之下", "note": "满血 64×10；血条裁到 0 宽时不画" },
+          { "id": "hud_hp_frame", "kind": "image", "asset": "assets/pixel/ui/hp_bar_frame.png", "rect": [6, 4, 64, 10], "note": "叠在 fill 之上" },
+          { "id": "hud_hp_text", "kind": "text", "rect": [74, 2, 44, 8], "text": "{hp}/{maxHp}", "font": "8px pixel", "align": "left" },
+          { "id": "hud_level_text", "kind": "text", "rect": [74, 11, 44, 8], "text": "Lv.{level}", "font": "8px pixel", "align": "left" },
+          { "id": "hud_xp_bar", "kind": "rect", "rect": [6, 16, 64, 2], "fill": "#f5c542", "clip": "填充宽度 round(64 * xp / xpToNext(level))；背景轨道 #14182a" },
+          { "id": "hud_coin_icon", "kind": "image", "asset": "assets/pixel/pickups/coin.png", "rect": [148, 2, 16, 16] },
+          { "id": "hud_coin_text", "kind": "text", "rect": [166, 6, 32, 8], "text": "x{gold}", "font": "8px pixel", "align": "left" },
+          { "id": "hud_floor_text", "kind": "text", "rect": [200, 6, 20, 8], "text": "F1", "font": "8px pixel", "align": "left" },
+          { "id": "hud_room_progress_text", "kind": "text", "rect": [222, 6, 30, 8], "text": "{cleared}/8", "font": "8px pixel", "align": "left", "note": "已清理房间数 / 8" },
+          { "id": "hud_minimap", "kind": "minimap", "rect": [254, 1, 19, 19], "cellPx": 3, "gapPx": 1, "note": "5×5 逻辑格缩略：每格 3×3 px 点、间距 1 px；已访问=亮色，与已访问相邻的未访问房=暗色，其余不显示" },
+          { "id": "hud_pause_icon", "kind": "icon", "rect": [300, 4, 12, 12], "note": "程序绘制两条 3×10 竖条（#c8d4e6）；点击热区 [294, 0, 24, 20]" }
+        ]
+      },
+      "bossHud": {
+        "visibleWhen": "bossFightActive == true",
+        "elements": [
+          { "id": "boss_name_text", "kind": "text", "rect": [136, 22, 48, 8], "text": "深渊守卫", "font": "8px pixel", "align": "center" },
+          { "id": "boss_hp_back", "kind": "rect", "rect": [80, 31, 160, 6], "fill": "#14182a" },
+          { "id": "boss_hp_fill", "kind": "rect", "rect": [80, 31, 160, 6], "fill": "#d94f4f", "clip": "填充宽度 round(160 * clamp(bossHp / bossMaxHp, 0, 1))" },
+          { "id": "boss_hp_border", "kind": "border", "rect": [79, 30, 162, 8], "color": "#5f6b9c", "note": "1px 外框" }
+        ]
+      },
+      "blessingDraft": {
+        "visibleWhen": "state == 'playing' 且 pendingDrafts 非空且正在展示（worldPaused = true）",
+        "dimOverlay": { "rect": [0, 0, 320, 180], "fill": "#0b0d17", "alpha": 0.65 },
+        "antiMisclickSec": 0.25,
+        "elements": [
+          { "id": "draft_title", "kind": "text", "rect": [96, 20, 128, 8], "text": "选择祝福 ({index}/{total})", "font": "8px pixel", "align": "center" },
+          { "id": "draft_card_1", "kind": "card", "rect": [30, 32, 80, 104], "index": 0, "hotkey": "1" },
+          { "id": "draft_card_2", "kind": "card", "rect": [120, 32, 80, 104], "index": 1, "hotkey": "2" },
+          { "id": "draft_card_3", "kind": "card", "rect": [210, 32, 80, 104], "index": 2, "hotkey": "3" },
+          { "id": "draft_reroll_btn", "kind": "button", "rect": [76, 142, 88, 20], "label": "刷新 (1/1)", "hotkey": "R", "enabledWhen": "rerollLeft > 0 且 elapsedSinceOpen >= 0.25 s" },
+          { "id": "draft_decline_btn", "kind": "button", "rect": [172, 142, 72, 20], "label": "放弃 (+10金)", "hotkey": "X", "enabledWhen": "elapsedSinceOpen >= 0.25 s" }
+        ],
+        "cardContent": {
+          "note": "下列 rectInCard 相对卡片左上角，卡片尺寸 80×104",
+          "name": { "rectInCard": [4, 5, 72, 10], "font": "8px pixel", "align": "center" },
+          "tags": { "rectInCard": [4, 17, 72, 8], "note": "标签文字/色块，最多显示 2 个标签" },
+          "star": { "rectInCard": [4, 27, 72, 8], "text": "Lv.{cur}→Lv.{cur+1} 或 新获得 Lv.1", "align": "center" },
+          "icon": { "rectInCard": [24, 37, 32, 32], "note": "无专属祝福图标素材：用标签主色 32×32 色块（程序绘制）" },
+          "desc": { "rectInCard": [4, 71, 72, 22], "font": "8px pixel", "note": "效果简述 2-3 行，直接写数字" },
+          "hotkeyBadge": { "rectInCard": [60, 94, 16, 8], "note": "仅 PC 显示 [1]/[2]/[3]" }
+        }
+      },
+      "pause": {
+        "visibleWhen": "overlay == 'pause'（worldPaused = true）",
+        "dimOverlay": { "rect": [0, 0, 320, 180], "fill": "#0b0d17", "alpha": 0.65 },
+        "panel": { "rect": [70, 26, 180, 128], "fill": "#14182a", "border": "#5f6b9c" },
+        "elements": [
+          { "id": "pause_title", "kind": "text", "rect": [136, 34, 48, 8], "text": "暂停", "font": "8px pixel", "align": "center" },
+          { "id": "pause_resume_btn", "kind": "button", "rect": [100, 50, 120, 18], "label": "继续游戏" },
+          { "id": "pause_restart_btn", "kind": "button", "rect": [100, 72, 120, 18], "label": "重新开始本局" },
+          { "id": "pause_settings_btn", "kind": "button", "rect": [100, 94, 120, 18], "label": "设置" },
+          { "id": "pause_title_btn", "kind": "button", "rect": [100, 116, 120, 18], "label": "返回标题" }
+        ]
+      },
+      "pauseSettings": {
+        "visibleWhen": "overlay == 'pause_settings'",
+        "dimOverlay": { "rect": [0, 0, 320, 180], "fill": "#0b0d17", "alpha": 0.65 },
+        "panel": { "rect": [70, 26, 180, 128], "fill": "#14182a", "border": "#5f6b9c" },
+        "elements": [
+          { "id": "settings_title", "kind": "text", "rect": [136, 34, 48, 8], "text": "设置", "font": "8px pixel", "align": "center" },
+          { "id": "settings_music_btn", "kind": "button", "rect": [100, 50, 120, 16], "label": "音乐：{开|关}" },
+          { "id": "settings_sfx_btn", "kind": "button", "rect": [100, 70, 120, 16], "label": "音效：{开|关}" },
+          { "id": "settings_shake_btn", "kind": "button", "rect": [100, 90, 120, 16], "label": "屏幕震动：{开|关}" },
+          { "id": "settings_aim_btn", "kind": "button", "rect": [100, 110, 120, 16], "label": "辅助瞄准：{开|关}" },
+          { "id": "settings_back_btn", "kind": "button", "rect": [100, 132, 120, 16], "label": "返回暂停" }
+        ]
+      },
+      "death": {
+        "visibleWhen": "state == 'death'（含 dying 0.8 s 之后与暂停面板主动放弃）",
+        "dimOverlay": { "rect": [0, 0, 320, 180], "fill": "#0b0d17", "alpha": 0.65 },
+        "panel": { "rect": [48, 16, 224, 160], "fill": "#14182a", "border": "#5f6b9c" },
+        "elements": [
+          { "id": "death_title", "kind": "text", "rect": [100, 22, 120, 10], "text": "你已陨落于深渊", "font": "8px pixel", "align": "center" },
+          { "id": "death_subtitle", "kind": "text", "rect": [132, 36, 56, 8], "text": "第 1 层", "font": "8px pixel", "align": "center" },
+          { "id": "death_stat_time", "kind": "text", "rect": [64, 50, 192, 8], "text": "存活时间 {mm:ss}", "font": "8px pixel" },
+          { "id": "death_stat_kills", "kind": "text", "rect": [64, 60, 192, 8], "text": "击杀敌人 {kills}", "font": "8px pixel" },
+          { "id": "death_stat_elite", "kind": "text", "rect": [64, 70, 192, 8], "text": "击杀精英 {eliteKills}", "font": "8px pixel" },
+          { "id": "death_stat_boss", "kind": "text", "rect": [64, 80, 192, 8], "text": "击败层主 {bossKills}", "font": "8px pixel" },
+          { "id": "death_stat_level", "kind": "text", "rect": [64, 90, 192, 8], "text": "最终等级 Lv.{level}", "font": "8px pixel" },
+          { "id": "death_stat_shards", "kind": "text", "rect": [64, 100, 192, 8], "text": "本局获得深渊印记 +{shardsGained}", "font": "8px pixel" },
+          { "id": "death_stat_balance", "kind": "text", "rect": [64, 110, 192, 8], "text": "当前印记余额 {shardsBalance}", "font": "8px pixel" },
+          { "id": "death_restart_btn", "kind": "button", "rect": [84, 122, 152, 16], "label": "再来一局", "hotkey": "R / Enter" },
+          { "id": "death_altar_btn", "kind": "button", "rect": [84, 140, 152, 16], "label": "深渊祭坛", "hotkey": "A" },
+          { "id": "death_title_btn", "kind": "button", "rect": [84, 158, 152, 16], "label": "返回标题", "hotkey": "Esc" }
+        ]
+      },
+      "victory": {
+        "visibleWhen": "state == 'victory'",
+        "dimOverlay": { "rect": [0, 0, 320, 180], "fill": "#0b0d17", "alpha": 0.65 },
+        "panel": { "rect": [48, 16, 224, 160], "fill": "#14182a", "border": "#5f6b9c" },
+        "elements": [
+          { "id": "victory_title", "kind": "text", "rect": [88, 22, 144, 10], "text": "深渊回响 · 第 1 层通关", "font": "8px pixel", "align": "center" },
+          { "id": "victory_subtitle", "kind": "text", "rect": [88, 36, 144, 8], "text": "击败深渊守卫", "font": "8px pixel", "align": "center" },
+          { "id": "victory_stat_time", "kind": "text", "rect": [64, 52, 192, 8], "text": "存活时间 {mm:ss}", "font": "8px pixel" },
+          { "id": "victory_stat_kills", "kind": "text", "rect": [64, 62, 192, 8], "text": "击杀敌人 {kills}", "font": "8px pixel" },
+          { "id": "victory_stat_elite", "kind": "text", "rect": [64, 72, 192, 8], "text": "击杀精英 {eliteKills}", "font": "8px pixel" },
+          { "id": "victory_stat_boss", "kind": "text", "rect": [64, 82, 192, 8], "text": "击败层主 {bossKills}", "font": "8px pixel" },
+          { "id": "victory_stat_level", "kind": "text", "rect": [64, 92, 192, 8], "text": "最终等级 Lv.{level}", "font": "8px pixel" },
+          { "id": "victory_stat_shards", "kind": "text", "rect": [64, 102, 192, 8], "text": "本局获得深渊印记 +{shardsGained}（含通关 +20）", "font": "8px pixel" },
+          { "id": "victory_stat_balance", "kind": "text", "rect": [64, 112, 192, 8], "text": "当前印记余额 {shardsBalance}", "font": "8px pixel" },
+          { "id": "victory_restart_btn", "kind": "button", "rect": [84, 130, 152, 16], "label": "再来一局", "hotkey": "R / Enter" },
+          { "id": "victory_title_btn", "kind": "button", "rect": [84, 150, 152, 16], "label": "返回标题", "hotkey": "Esc" }
+        ]
+      },
+      "weaponSelect": {
+        "visibleWhen": "state == 'weapon_select'",
+        "dimOverlay": { "rect": [0, 0, 320, 180], "fill": "#0b0d17", "alpha": 1.0 },
+        "elements": [
+          { "id": "weapon_select_title", "kind": "text", "rect": [96, 18, 128, 10], "text": "选择初始武器", "font": "8px pixel", "align": "center" },
+          { "id": "weapon_card_1", "kind": "card", "rect": [31, 40, 60, 100], "weaponId": "longsword", "hotkey": "1" },
+          { "id": "weapon_card_2", "kind": "card", "rect": [97, 40, 60, 100], "weaponId": "shortbow", "hotkey": "2" },
+          { "id": "weapon_card_3", "kind": "card", "rect": [163, 40, 60, 100], "weaponId": "staff", "hotkey": "3" },
+          { "id": "weapon_card_4", "kind": "card", "rect": [229, 40, 60, 100], "weaponId": "dualblades", "hotkey": "4" },
+          { "id": "weapon_select_hint", "kind": "text", "rect": [56, 152, 208, 8], "text": "PC：1-4 或 ←→ + Enter；手机：点卡片", "font": "8px pixel", "align": "center" }
+        ]
+      },
+      "title": {
+        "visibleWhen": "state == 'title'",
+        "dimOverlay": { "rect": [0, 0, 320, 180], "fill": "#0b0d17", "alpha": 1.0 },
+        "elements": [
+          { "id": "title_logo", "kind": "text", "rect": [80, 38, 160, 16], "text": "深渊回响", "font": "16px pixel", "align": "center" },
+          { "id": "title_sub", "kind": "text", "rect": [80, 58, 160, 8], "text": "ECHOES OF THE ABYSS", "font": "8px pixel", "align": "center" },
+          { "id": "title_start_btn", "kind": "button", "rect": [110, 88, 100, 18], "label": "开始游戏" },
+          { "id": "title_altar_btn", "kind": "button", "rect": [110, 112, 100, 18], "label": "深渊祭坛" },
+          { "id": "title_settings_btn", "kind": "button", "rect": [110, 136, 100, 18], "label": "设置" }
+        ]
+      }
+    }
+  },
+  "touchLayout": {
+    "coordinateSpace": "屏幕空间 CSS px（设备无关像素），横屏；DOM 覆盖层浮于画布之上",
+    "orientation": "landscape",
+    "integerMultipleRule": "凡引用素材的触控图标，显示宽高 = 素材像素尺寸 × 整数倍率（本版只允许 1× 或 2×）；禁止小数倍缩放",
+    "tiers": {
+      "compact": { "viewportWidthMax": 599, "scale": 1, "note": "窄屏手机（含 568×320 横屏）" },
+      "standard": { "viewportWidthMin": 600, "viewportWidthMax": 1099, "scale": 1, "note": "常规手机横屏与普通平板（1×）" },
+      "wide": { "viewportWidthMin": 1100, "scale": 2, "note": "大屏横屏（≥1100 CSS px）才用 2×；因 2× 按钮更大，需更大视口才能保证间距 ≥8 CSS px" }
+    },
+    "controls": [
+      {
+        "id": "joystick_base", "asset": "assets/pixel/touch/joystick_base.png", "assetSizePx": [96, 96],
+        "displayPx": { "1x": [96, 96], "2x": [192, 192] },
+        "anchor": "floating：未触发时参考底座中心 = (0.14W, 0.78H)；激活后底座中心 = 手指按下点（限制在激活区内）",
+        "activationAreaRatio": { "x": [0, 0.45], "y": [0.30, 1.0] },
+        "centerRatio": [0.14, 0.78],
+        "note": "左半区下半部任意位置按下即出现底座；底座中心 clamp 在激活区内"
+      },
+      {
+        "id": "joystick_knob", "asset": "assets/pixel/touch/joystick_knob.png", "assetSizePx": [48, 48],
+        "displayPx": { "1x": [48, 48], "2x": [96, 96] },
+        "anchor": "以底座中心为原点随手指偏移；最大偏移半径 = (baseSize - knobSize) / 2（1× 为 24 px，2× 为 48 px）",
+        "deadzoneRatio": 0.18,
+        "centerRatio": null
+      },
+      {
+        "id": "btn_attack", "asset": "assets/pixel/touch/btn_attack.png", "assetSizePx": [64, 64],
+        "displayPx": { "1x": [64, 64], "2x": [128, 128] },
+        "centerRatio": [0.88, 0.78],
+        "action": "按住连续攻击；按住并滑动偏移 >12 CSS px 手动微调瞄准"
+      },
+      {
+        "id": "btn_dash", "asset": "assets/pixel/touch/btn_dash.png", "assetSizePx": [64, 64],
+        "displayPx": { "1x": [64, 64], "2x": [128, 128] },
+        "centerRatio": [0.75, 0.84],
+        "action": "点按闪避；显示冷却遮罩"
+      },
+      {
+        "id": "btn_interact", "asset": null, "assetSizePx": null,
+        "displayPx": { "1x": [48, 48], "2x": [96, 96] },
+        "centerRatio": [0.94, 0.56],
+        "action": "情境显示（32 px 内有可交互物时出现）；点击交互",
+        "note": "无专用素材（美术规范第 10 节已声明未做）；本版用 CSS 圆形按钮 + 文字「交互」绘制，尺寸 48 / 96 与其它 1× / 2× 档对齐"
+      },
+      {
+        "id": "btn_pause", "asset": "assets/pixel/touch/btn_pause.png", "assetSizePx": [48, 48],
+        "displayPx": { "1x": [48, 48], "2x": [96, 96] },
+        "centerRatio": [0.95, 0.07],
+        "action": "点击暂停（打开 pause overlay）",
+        "note": "屏幕右上角 DOM 覆盖层；与逻辑 HUD 暂停图标位置对应"
+      }
+    ],
+    "clampRule": "每个按钮的矩形（中心 ± 尺寸/2）clamp 到视口内并避让安全区 safeInset；当比例位置超出时向内平移，不缩小（保持整数倍尺寸）",
+    "minGapRule": "任意两触控按钮矩形边缘间距 ≥ 8 CSS px（同档位内检查）",
+    "referenceViewports": [
+      { "name": "phone-small-568x320", "width": 568, "height": 320, "tier": "compact", "scale": 1 },
+      { "name": "phone-844x390", "width": 844, "height": 390, "tier": "standard", "scale": 1 },
+      { "name": "tablet-1100x600", "width": 1100, "height": 600, "tier": "wide", "scale": 2 },
+      { "name": "tablet-1280x720", "width": 1280, "height": 720, "tier": "wide", "scale": 2 }
+    ],
+    "note": "触控控件是屏幕空间 DOM 覆盖层，不占 320×180 逻辑画布坐标；逻辑画布内元素坐标见 ui.screens"
+  },
+  "enemySprites": {
+    "slime": { "idle": ["assets/pixel/enemies/slime_0.png", "assets/pixel/enemies/slime_1.png"], "frameMs": 300 },
+    "bat": { "idle": ["assets/pixel/enemies/bat_0.png", "assets/pixel/enemies/bat_1.png"], "frameMs": 300 },
+    "skeleton_archer": { "idle": ["assets/pixel/enemies/skeleton_0.png", "assets/pixel/enemies/skeleton_1.png"], "frameMs": 300, "note": "美术素材 enemy 字段为 skeleton，对应 tuning 的 skeleton_archer" }
+  },
+  "worldObjects": {
+    "chest": { "asset": "assets/pixel/pickups/chest.png", "tile": [9, 4], "tileSource": "content-f1.json chest_01.chestReward.chestTile", "interactRadiusPx": 32, "onInteract": "开箱：入队 1 次 rare 三选一并立即弹出；开箱后宝箱置为已开（不再可交互）" },
+    "coin": { "asset": "assets/pixel/pickups/coin.png" },
+    "heart": { "asset": "assets/pixel/pickups/heart.png" },
+    "boss": { "asset": null, "note": "无 Boss 素材：用 32×32 占位色块（#8a6be0），见限制说明" }
+  },
+  "scopeLock": { "console": false, "multiplayerOrOnline": false, "monetizationOrIapOrAds": false, "accountLoginOrCloudSave": false }
+}

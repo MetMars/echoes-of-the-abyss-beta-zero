@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "snaps": [
+    {
+      "step": "1_death",
+      "flow": "death",
+      "overlay": null,
+      "altarOpen": false,
+      "phase": "dead"
+    },
+    {
+      "step": "2_altar_open",
+      "flow": "death",
+      "overlay": null,
+      "altarOpen": true,
+      "phase": "dead"
+    },
+    {
+      "step": "3_after_esc",
+      "flow": "death",
+      "overlay": null,
+      "altarOpen": false,
+      "phase": "dead"
+    },
+    {
+      "step": "4_after_r",
+      "flow": "weapon_select",
+      "overlay": null,
+      "altarOpen": false,
+      "phase": "dead"
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

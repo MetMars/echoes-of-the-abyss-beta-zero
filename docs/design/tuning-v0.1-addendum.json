@@ -1,0 +1,433 @@
+{
+  "addendumSchema": "eota.tuning-addendum/1.0",
+  "title": "tuning-v0.1 数值增补（只增不改）：程序已在用、tuning-v0.1.json 未单列的 11 项",
+  "status": "pending_acceptance",
+  "purpose": "补齐 game/README.md §8.2 列出的 11 项缺口：这些数值已由程序在用，但已验收冻结的 docs/design/tuning-v0.1.json 没有对应字段。本文件只登记，不改 tuning-v0.1.json，不改程序。",
+  "frozenTarget": {
+    "path": "docs/design/tuning-v0.1.json",
+    "bytes": 19186,
+    "sha256": "9afa735b385ab7affe2db6d19697b4fa1c681c465d349ed8457603edf339229d",
+    "readOnly": true
+  },
+  "conventions": [
+    "amount 是数值本体，unit 是单位（px / s / Hz）；valueText 是两者拼成的人读文本，等于 '<amount> <unit>'。",
+    "tunability 沿用 tuning-v0.1.json 的 tunabilityLegend：T=核心调参旋钮，t=次级可调参数，C=结构常量。",
+    "relation 表示本项与 tuning-v0.1.json 现有字段的关系：new_field=新增字段（tuning 里没有对应字段）；refines_existing=对现有字段的细化（tuning 有相关字段但缺这层时序或窗口信息）。",
+    "relatedExisting 用 tuning-v0.1.json 的字段路径写法，末段必须是 tuning 现有键名；它只表示相关，不表示同名。",
+    "provisional=true 表示没有设计依据、纯程序占位的建议值；false 表示取值来自已验收的设计或美术规范原文。",
+    "needsRuntimeTuning=true 表示仍是可调初值，需要实机试玩调校；本卡没有做任何真人试玩。",
+    "sourceRefs 每条给出 file、line（1 起）、quote；校验脚本逐条核对 quote 出现在该文件的该行。",
+    "params 里的 11 个 key 与程序 game/src/game/tuning.ts 的 PATTERN_PARAMS 键名完全相同，程序将来改为同源读取时可机械替换。",
+    "本文件只增不改：不修改 tuning-v0.1.json，也不覆盖其中任何现有字段；键名与 tuning 现有键名无交集（校验脚本递归检查）。"
+  ],
+  "params": [
+    {
+      "key": "slimeLungeTriggerPx",
+      "plainName": "史莱姆扑击前摇触发距离",
+      "category": "enemy_ai",
+      "amount": 48,
+      "unit": "px",
+      "tunability": "T",
+      "relation": "new_field",
+      "relationText": "新增字段：tuning 的 enemies[id=slime].attack 已有 kind/windupSec/lungeSpeedPx/lungeDurationSec/activeRangePx/damage/cooldownSec，但没有「离玩家多近才进入前摇」的距离阈值；本项补在史莱姆的 attack 行为参数里，不改任何现有字段。",
+      "relatedExisting": [
+        "enemies[id=slime].attack.windupSec",
+        "enemies[id=slime].attack.activeRangePx",
+        "enemies[id=slime].speedPx"
+      ],
+      "basis": "core-loop-and-numbers.md:359 史莱姆一行：「直线追击玩家；距玩家 < 48 px 进入 0.40 s 前摇」。48 px 是触发前摇的玩家中心距阈值，不是命中半径（命中半径另有 attack.activeRangePx=14，命中判定再叠加玩家半径 5 px → 中心距 ≤ 19 px）。",
+      "usage": "scene.ts:673 史莱姆每 tick 判断与玩家中心距离 < 48 px 且视线可见时进入前摇并锁定方向。",
+      "provisional": false,
+      "needsRuntimeTuning": true,
+      "codeRef": "game/src/game/scene.ts:673",
+      "readmeRef": "game/README.md:142",
+      "sourceRefs": [
+        {
+          "file": "docs/design/core-loop-and-numbers.md",
+          "line": 359,
+          "quote": "距玩家 `< 48 px` 进入 **0.40 s 前摇**"
+        }
+      ],
+      "programKey": "PATTERN_PARAMS.slimeLungeTriggerPx",
+      "dataType": "number",
+      "valueText": "48 px"
+    },
+    {
+      "key": "batSineAmplitudePx",
+      "plainName": "蝙蝠追击正弦摆动振幅",
+      "category": "enemy_ai",
+      "amount": 12,
+      "unit": "px",
+      "tunability": "t",
+      "relation": "new_field",
+      "relationText": "新增字段：tuning 的 enemies[id=bat] 只有 hp/radiusPx/speedPx/attack，没有追击时的摆动参数；本项描述蝙蝠沿追击线法向做正弦摆动的振幅。",
+      "relatedExisting": [
+        "enemies[id=bat].speedPx",
+        "enemies[id=bat].attack"
+      ],
+      "basis": "core-loop-and-numbers.md:360 蝙蝠一行：「带正弦左右摆动向玩家靠近（振幅 12 px、频率 3 Hz）」。",
+      "usage": "scene.ts:698 蝙蝠沿追击线法向做正弦摆动（振幅 12 px、频率 3 Hz）靠近玩家。",
+      "provisional": false,
+      "needsRuntimeTuning": true,
+      "codeRef": "game/src/game/scene.ts:698",
+      "readmeRef": "game/README.md:143",
+      "sourceRefs": [
+        {
+          "file": "docs/design/core-loop-and-numbers.md",
+          "line": 360,
+          "quote": "带正弦左右摆动向玩家靠近（振幅 12 px、频率 3 Hz）"
+        }
+      ],
+      "programKey": "PATTERN_PARAMS.batSineAmplitudePx",
+      "dataType": "number",
+      "valueText": "12 px"
+    },
+    {
+      "key": "batSineFreqHz",
+      "plainName": "蝙蝠追击正弦摆动频率",
+      "category": "enemy_ai",
+      "amount": 3,
+      "unit": "Hz",
+      "tunability": "t",
+      "relation": "new_field",
+      "relationText": "新增字段：与 batSineAmplitudePx 成对，tuning 现有字段里没有摆动频率。",
+      "relatedExisting": [
+        "enemies[id=bat].speedPx",
+        "enemies[id=bat].attack"
+      ],
+      "basis": "core-loop-and-numbers.md:360：「带正弦左右摆动向玩家靠近（振幅 12 px、频率 3 Hz）」。",
+      "usage": "scene.ts:698 蝙蝠追击时正弦摆动的频率（3 Hz）。",
+      "provisional": false,
+      "needsRuntimeTuning": true,
+      "codeRef": "game/src/game/scene.ts:698",
+      "readmeRef": "game/README.md:144",
+      "sourceRefs": [
+        {
+          "file": "docs/design/core-loop-and-numbers.md",
+          "line": 360,
+          "quote": "带正弦左右摆动向玩家靠近（振幅 12 px、频率 3 Hz）"
+        }
+      ],
+      "programKey": "PATTERN_PARAMS.batSineFreqHz",
+      "dataType": "number",
+      "valueText": "3 Hz"
+    },
+    {
+      "key": "meleeWindupSec",
+      "plainName": "近战攻击前摇",
+      "category": "melee_timing",
+      "amount": 0,
+      "unit": "s",
+      "tunability": "T",
+      "relation": "refines_existing",
+      "relationText": "对现有字段的细化：weapons[melee].intervalSec 只给两次攻击的间隔（长剑 0.42 s、双刃 0.26 s），没有说明按下后多久出判定；meleeWindupSec 是这段间隔里的前摇段，值 0 表示按下瞬间立即判定（无前摇）。",
+      "relatedExisting": [
+        "weapons[id=longsword].intervalSec",
+        "weapons[id=dualblades].intervalSec"
+      ],
+      "basis": "core-loop-and-numbers.md:346：「玩家攻击按下瞬间立即出判定（无前摇，保证跟手），随后进入 attackInterval 冷却」。",
+      "usage": "scene.ts:545、560 近战判定在按下当 tick 结算（前摇 0 s）。",
+      "provisional": false,
+      "needsRuntimeTuning": true,
+      "codeRef": "game/src/game/scene.ts:545,560",
+      "readmeRef": "game/README.md:145",
+      "sourceRefs": [
+        {
+          "file": "docs/design/core-loop-and-numbers.md",
+          "line": 346,
+          "quote": "玩家攻击**按下瞬间立即出判定**（无前摇，保证跟手）"
+        }
+      ],
+      "programKey": "PATTERN_PARAMS.meleeWindupSec",
+      "dataType": "number",
+      "valueText": "0 s"
+    },
+    {
+      "key": "meleeSlashEffectSec",
+      "plainName": "近战挥砍特效总时长",
+      "category": "melee_timing",
+      "amount": 0.12,
+      "unit": "s",
+      "tunability": "t",
+      "relation": "refines_existing",
+      "relationText": "对现有字段的细化：是 weapons[melee].intervalSec（长剑 0.42 s、双刃 0.26 s）之内的表现时长，不是新的冷却；主角攻击三帧 hero_attack_0..2 按 1:1:2 切分这 0.12 s，即 0.03 / 0.03 / 0.06 s。",
+      "relatedExisting": [
+        "weapons[id=longsword].intervalSec",
+        "weapons[id=dualblades].intervalSec"
+      ],
+      "basis": "core-loop-and-numbers.md:346：「近战挥砍特效显示 0.12 s」；pixel-art-spec.md:106 主角攻击三帧「播放比例 1 : 1 : 2」且「总时长取程序当前的攻击时长参数」，:109 写明该参数即 PATTERN_PARAMS.meleeSlashEffectSec（当前 0.12 s）。",
+      "usage": "scene.ts:268、399、546、549-550、556 挥砍动画、刀光与命中特效在 0.12 s 内播放；三帧按 1:1:2 切分。",
+      "provisional": false,
+      "needsRuntimeTuning": true,
+      "codeRef": "game/src/game/scene.ts:268,399,546,549-550,556",
+      "readmeRef": "game/README.md:146",
+      "sourceRefs": [
+        {
+          "file": "docs/design/core-loop-and-numbers.md",
+          "line": 346,
+          "quote": "近战挥砍特效显示 0.12 s"
+        },
+        {
+          "file": "docs/art/pixel-art-spec.md",
+          "line": 106,
+          "quote": "播放比例 1 : 1 : 2"
+        },
+        {
+          "file": "docs/art/pixel-art-spec.md",
+          "line": 109,
+          "quote": "PATTERN_PARAMS.meleeSlashEffectSec"
+        }
+      ],
+      "programKey": "PATTERN_PARAMS.meleeSlashEffectSec",
+      "dataType": "number",
+      "valueText": "0.12 s"
+    },
+    {
+      "key": "knockbackDurationSec",
+      "plainName": "击退持续时间",
+      "category": "melee_timing",
+      "amount": 0.12,
+      "unit": "s",
+      "tunability": "t",
+      "relation": "refines_existing",
+      "relationText": "对现有字段的细化：weapons[].knockbackPx 只给击退初速（长剑 80 px/s、双刃 55 px/s），没有给持续多久；本项补时长，程序按初速在 0.12 s 内线性衰减到 0，总位移 = 0.5 × 初速 × 0.12 s，长剑约 4.8 px、双刃约 3.3 px。",
+      "relatedExisting": [
+        "weapons[id=longsword].knockbackPx",
+        "weapons[id=dualblades].knockbackPx"
+      ],
+      "basis": "core-loop-and-numbers.md:341 长剑一行：「击退力度 80 px/s 持续 0.12 s」；:344 双刃一行：「击退力度 55 px/s 持续 0.12 s」。",
+      "usage": "scene.ts:596、788 击退速度在 0.12 s 内线性衰减。",
+      "provisional": false,
+      "needsRuntimeTuning": true,
+      "codeRef": "game/src/game/scene.ts:596,788",
+      "readmeRef": "game/README.md:147",
+      "sourceRefs": [
+        {
+          "file": "docs/design/core-loop-and-numbers.md",
+          "line": 341,
+          "quote": "击退力度 **80 px/s 持续 0.12 s**"
+        },
+        {
+          "file": "docs/design/core-loop-and-numbers.md",
+          "line": 344,
+          "quote": "击退力度 **55 px/s 持续 0.12 s**"
+        }
+      ],
+      "programKey": "PATTERN_PARAMS.knockbackDurationSec",
+      "dataType": "number",
+      "valueText": "0.12 s"
+    },
+    {
+      "key": "meleeComboResetSec",
+      "plainName": "近战连招重置窗口",
+      "category": "melee_timing",
+      "amount": 1.0,
+      "unit": "s",
+      "tunability": "T",
+      "relation": "refines_existing",
+      "relationText": "对现有字段的细化：weapons[].comboMults 只给三刀循环倍率 [1.0, 1.0, 1.3]，没有给断连窗口；超过 1.0 s 未攻击，下一刀回到第一段倍率 1.0。",
+      "relatedExisting": [
+        "weapons[id=longsword].comboMults",
+        "weapons[id=dualblades].comboMults"
+      ],
+      "basis": "core-loop-and-numbers.md:341：「3 刀循环倍率 [1.0, 1.0, 1.3]（断刀超 1.0 s 重置）」。",
+      "usage": "scene.ts:478、538 距上次攻击超过 1.0 s 时连招段数重置。",
+      "provisional": false,
+      "needsRuntimeTuning": true,
+      "codeRef": "game/src/game/scene.ts:478,538",
+      "readmeRef": "game/README.md:148",
+      "sourceRefs": [
+        {
+          "file": "docs/design/core-loop-and-numbers.md",
+          "line": 341,
+          "quote": "（断刀超 1.0 s 重置）"
+        }
+      ],
+      "programKey": "PATTERN_PARAMS.meleeComboResetSec",
+      "dataType": "number",
+      "valueText": "1.0 s"
+    },
+    {
+      "key": "projectileRadiusPx",
+      "plainName": "投射物碰撞半径",
+      "category": "projectile",
+      "amount": 3,
+      "unit": "px",
+      "tunability": "t",
+      "relation": "new_field",
+      "relationText": "新增字段：tuning 的 enemies[].attack 有 projectileSpeedPx、projectileCount，但没有碰撞半径；本项是投射物碰撞半径的基准值，目前只被骸骨射手的箭使用。",
+      "relatedExisting": [
+        "enemies[id=skeleton_archer].attack.projectileSpeedPx",
+        "enemies[id=skeleton_archer].attack.projectileCount"
+      ],
+      "basis": "没有设计依据：core-loop-and-numbers.md §6.4 只给了骸骨射手箭速 165 px/s 与伤害 10，没有给投射物碰撞半径；game/README.md:149 写明「设计文档未给数值，纯程序占位」。本卡沿用程序现值 3 px 登记，属于建议值，需设计确认或实机调校。",
+      "usage": "scene.ts:870 骸骨射手箭矢的碰撞半径；命中判定 = 箭半径 + 玩家半径。",
+      "provisional": true,
+      "needsRuntimeTuning": true,
+      "codeRef": "game/src/game/scene.ts:870",
+      "readmeRef": "game/README.md:149",
+      "sourceRefs": [
+        {
+          "file": "game/README.md",
+          "line": 149,
+          "quote": "设计文档未给数值，纯程序占位"
+        }
+      ],
+      "programKey": "PATTERN_PARAMS.projectileRadiusPx",
+      "dataType": "number",
+      "valueText": "3 px"
+    },
+    {
+      "key": "heroIdleFrameSec",
+      "plainName": "主角待机动画帧间隔",
+      "category": "animation",
+      "amount": 0.5,
+      "unit": "s",
+      "tunability": "t",
+      "relation": "new_field",
+      "relationText": "新增字段：tuning 现有字段里没有任何动画帧时长；本项是主角待机两帧（hero_idle_0..1）的帧间隔，属表现参数，不参与战斗结算。",
+      "relatedExisting": [
+        "engine.fixedDtSec"
+      ],
+      "basis": "pixel-art-spec.md:104：「主角待机 hero_idle_0..1 | 2 | 500 ms / 帧 | 上下 1 像素呼吸」。",
+      "usage": "renderer.ts:316 主角待机时每 0.5 s 切换一帧。",
+      "provisional": false,
+      "needsRuntimeTuning": true,
+      "codeRef": "game/src/game/renderer.ts:316",
+      "readmeRef": "game/README.md:150",
+      "sourceRefs": [
+        {
+          "file": "docs/art/pixel-art-spec.md",
+          "line": 104,
+          "quote": "500 ms / 帧"
+        }
+      ],
+      "programKey": "PATTERN_PARAMS.heroIdleFrameSec",
+      "dataType": "number",
+      "valueText": "0.5 s"
+    },
+    {
+      "key": "heroWalkFrameSec",
+      "plainName": "主角行走动画帧间隔",
+      "category": "animation",
+      "amount": 0.12,
+      "unit": "s",
+      "tunability": "t",
+      "relation": "new_field",
+      "relationText": "新增字段：表现参数，不参与战斗结算；主角行走四帧（hero_walk_0..3）每帧 0.12 s，折合 60 Hz 固定步长 7.2 tick（不是整数 tick，程序按累计时间取帧）。",
+      "relatedExisting": [
+        "engine.fixedDtSec"
+      ],
+      "basis": "pixel-art-spec.md:105：「主角移动 hero_walk_0..3 | 4 | 120 ms / 帧」。",
+      "usage": "renderer.ts:313 主角行走时每 0.12 s 切换一帧。",
+      "provisional": false,
+      "needsRuntimeTuning": true,
+      "codeRef": "game/src/game/renderer.ts:313",
+      "readmeRef": "game/README.md:151",
+      "sourceRefs": [
+        {
+          "file": "docs/art/pixel-art-spec.md",
+          "line": 105,
+          "quote": "120 ms / 帧"
+        }
+      ],
+      "programKey": "PATTERN_PARAMS.heroWalkFrameSec",
+      "dataType": "number",
+      "valueText": "0.12 s"
+    },
+    {
+      "key": "enemyFrameSec",
+      "plainName": "敌人动画帧间隔",
+      "category": "animation",
+      "amount": 0.3,
+      "unit": "s",
+      "tunability": "t",
+      "relation": "new_field",
+      "relationText": "新增字段：表现参数；F1 三种普通敌人两帧素材（*_0..1）每帧 0.3 s，折合 60 Hz 固定步长 18 tick。精英变体、Boss 是否沿用此值不在本卡。",
+      "relatedExisting": [
+        "engine.fixedDtSec"
+      ],
+      "basis": "pixel-art-spec.md:107：「敌人 *_0..1 | 2 | 300 ms / 帧」。",
+      "usage": "renderer.ts:242 敌人每 0.3 s 切换一帧。",
+      "provisional": false,
+      "needsRuntimeTuning": true,
+      "codeRef": "game/src/game/renderer.ts:242",
+      "readmeRef": "game/README.md:152",
+      "sourceRefs": [
+        {
+          "file": "docs/art/pixel-art-spec.md",
+          "line": 107,
+          "quote": "300 ms / 帧"
+        }
+      ],
+      "programKey": "PATTERN_PARAMS.enemyFrameSec",
+      "dataType": "number",
+      "valueText": "0.3 s"
+    }
+  ],
+  "openQuestions": [
+    {
+      "topic": "projectileRadiusPx 没有设计依据",
+      "question": "3 px 是纯程序占位值，是否作为所有投射物（骸骨射手箭、短弓箭、法杖法球、Boss 弹）的统一碰撞半径？",
+      "currentSuggestion": "增补先沿用程序现值 3 px（provisional=true）；命中判定建议为投射物半径 + 目标半径。待后续卡或实机确认。",
+      "why": "设计文档 §6.4 未给投射物碰撞半径；本卡不改程序，只登记。"
+    },
+    {
+      "topic": "动画帧时长与固定步长",
+      "question": "heroWalkFrameSec=0.12 s 折合 60 Hz 下 7.2 tick、enemyFrameSec=0.3 s 折合 18 tick、heroIdleFrameSec=0.5 s 折合 30 tick；0.12 s 不是整数 tick。",
+      "currentSuggestion": "程序按累计时间取帧，不按 tick 取整；是否需要改成整数 tick 由后续卡决定。",
+      "why": "美术规范写的是「建议帧时长」，实机观感待确认。"
+    },
+    {
+      "topic": "Boss 与精英的动画节奏",
+      "question": "enemyFrameSec=0.3 s 目前只用于 F1 三种普通敌人的两帧素材；精英变体与 Boss 是否沿用？",
+      "currentSuggestion": "增补只登记程序现用的 0.3 s；art-requests-f1.json 里 Boss 待机 500 ms/帧 是素材需求建议值，不并入本增补。",
+      "why": "Boss/精英素材尚未生成，等素材到位后由对应卡决定。"
+    },
+    {
+      "topic": "meleeWindupSec 保留为 0 的可调旋钮",
+      "question": "设计意图是「无前摇，保证跟手」，值 0；是否保留字段供后续重击型近战使用？",
+      "currentSuggestion": "保留字段与值 0，不改设计意图。",
+      "why": "当前 4 把武器都是按下即判定；后续若加蓄力/重击武器可直接复用此键。"
+    }
+  ],
+  "boundaries": {
+    "writes": [
+      "docs/design/tuning-v0.1-addendum.json",
+      "docs/design/tuning-v0.1-addendum.md",
+      "docs/design/tools/verify_tuning_addendum.py"
+    ],
+    "doesNotTouch": [
+      "docs/design/tuning-v0.1.json",
+      "docs/design/core-loop-and-numbers.md",
+      "docs/design/content-f1.json",
+      "docs/design/content-f1.md",
+      "docs/design/flow-ui-f1.json",
+      "docs/design/flow-ui-f1.md",
+      "docs/design/art-requests-f1.json",
+      "docs/design/art-requests-f1.md",
+      "assets/pixel/manifest.json",
+      "docs/art/pixel-art-spec.md",
+      "game/",
+      "assets/",
+      "docs/art/"
+    ],
+    "outOfScope": [
+      "程序改为同源读取（后续卡）",
+      "精英变体/Boss/短弓/法杖等未进入 §8.2 的数值",
+      "真人试玩调校"
+    ]
+  },
+  "baselineHashes": {
+    "docs/design/tuning-v0.1.json": "9afa735b385ab7affe2db6d19697b4fa1c681c465d349ed8457603edf339229d",
+    "docs/design/core-loop-and-numbers.md": "85e6b6c6061524767e70acb61ef21d9591faba36db1d4f642b3826faabbd402e",
+    "docs/design/content-f1.json": "9cb3152d50a9091516fb4d64ee23984f8307ac5f21538b54dd5924d1753d01ec",
+    "docs/design/content-f1.md": "09effcf4251b033dca489dca07aadbc0563da7c9ea8083c5029d49c75a19cf51",
+    "docs/design/flow-ui-f1.json": "a4149722cb3bcecabffffab2a4c05ca612b68f556e37b0032058990d06426daa",
+    "docs/design/flow-ui-f1.md": "0c00b09ea2b0a4e977c44edda596c77446a4b41d58a8702d8911a1c42520d37f",
+    "docs/design/art-requests-f1.json": "b4fec98d84066ae780cf2a6563797e33c7f8997da8a73930f36d33750cc4e849",
+    "docs/design/art-requests-f1.md": "b8234eca1342cbb4a5b5bd0045448d68c5e45d903a67cf11beb5b880310b1f87",
+    "assets/pixel/manifest.json": "00e66d9e186adbdb6fb35cc199ff3f1c610631889f4085b455d3b1b0544ef353",
+    "docs/art/pixel-art-spec.md": "99538512f6d681ac95f22a7172bc8c2aaa6ee8ec5b0c04cf685664e8a9c26d05"
+  }
+}

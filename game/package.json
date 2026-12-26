@@ -1,0 +1,20 @@
+{
+  "name": "echoes-of-the-abyss",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Echoes of The Abyss - 双端像素风肉鸽地牢网页游戏工程骨架",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "start": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "verify": "npm run build && node scripts/verify.mjs",
+    "smoke": "node scripts/dual-end-smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

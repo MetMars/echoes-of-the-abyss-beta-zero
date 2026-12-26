@@ -1,0 +1,9 @@
+
+> echoes-of-the-abyss@0.1.0 verify
+> npm run build && node scripts/verify.mjs
+
+
+> echoes-of-the-abyss@0.1.0 build
+> tsc --noEmit && vite build
+
+src/main.ts(736,7): error TS2353: Object literal may only specify known properties, and 'specSnapshot' does not exist in type '{ clearEnemies(): void; spawnEnemy(typeId: string, x: number, y: number): number; teleportPlayer(x: number, y: number): void; setPlayerHp(hp: number): void; stepFrames(n: number): void; ... 16 more ...; buyMeta(key: "dash" | ... 1 more ... | "dmg"): boolean; }'.

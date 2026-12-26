@@ -1,0 +1,140 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "browser": "159.0.4402.78",
+  "startedAt": "2026-12-26T11:58:06.812Z",
+  "checks": [
+    {
+      "id": "D-04",
+      "overlay": "pause_settings",
+      "returnTo": "title",
+      "backLabel": "返回标题",
+      "screens": [
+        "pauseSettings"
+      ],
+      "afterBack": {
+        "flowState": "title",
+        "overlay": null,
+        "screens": [
+          "title"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "D-01",
+      "before": {
+        "gold": 0,
+        "blessings": 0,
+        "declined": 0
+      },
+      "after": {
+        "gold": 10,
+        "blessings": 0,
+        "declined": 1,
+        "overlay": null
+      },
+      "pass": true
+    },
+    {
+      "id": "D-03",
+      "overlay": "pause_settings",
+      "returnTo": "pause",
+      "backLabel": "返回暂停",
+      "before": {
+        "music": true,
+        "sfx": true,
+        "shake": true,
+        "aim": true
+      },
+      "after": {
+        "music": false,
+        "sfx": false,
+        "shake": false,
+        "aim": false
+      },
+      "changedKeys": [
+        "music",
+        "sfx",
+        "shake",
+        "aim"
+      ],
+      "pass": true
+    },
+    {
+      "id": "D-02",
+      "before": {
+        "gold": 10,
+        "shards": 0,
+        "runs": 0,
+        "flowState": "playing"
+      },
+      "after": {
+        "shards": 0,
+        "runs": 0,
+        "flowState": "title",
+        "overlay": null,
+        "screens": [
+          "title"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "D-05",
+      "roomId": "R5",
+      "roomType": "shop",
+      "templateId": "shop_01",
+      "roomClear": true,
+      "aliveEnemies": 0,
+      "shopItemsSpec": [
+        {
+          "slotTile": [
+            6,
+            2
+          ],
+          "itemId": "shop_heal",
+          "price": 25
+        },
+        {
+          "slotTile": [
+            10,
+            2
+          ],
+          "itemId": "shop_weapon",
+          "price": 40
+        },
+        {
+          "slotTile": [
+            14,
+            2
+          ],
+          "itemId": "shop_charm",
+          "price": 50
+        }
+      ],
+      "shopScreenInSpec": false,
+      "pass": true
+    },
+    {
+      "id": "D-06",
+      "roomId": "R3",
+      "roomType": "elite",
+      "aliveEnemies": 5,
+      "enemyTypes": [
+        "slime",
+        "bat"
+      ],
+      "eliteEnemyTypes": [
+        "slime"
+      ],
+      "specTemplates": [
+        "slime",
+        "skeleton_archer"
+      ],
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-26T11:58:12.334Z",
+  "passCount": 6
+}
